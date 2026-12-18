@@ -2,4 +2,9 @@
 <resources>
     <string name="pizza_title">મને એક પિઝ્ઝા ખવડાવો</string>
     <string name="pizza_sub">AirBridge મફત છે, કોઈ જાહેરાત નહીં, કોઈ એકાઉન્ટ નહીં. ઉપયોગી લાગે તો તમે GitHub પર તેને સ્પોન્સર કરી શકો છો.</string>
+    <string name="upi_title">ભારતમાં છો? UPI થી મોકલો</string>
+    <string name="upi_sub">Google Pay, PhonePe, Paytm અથવા કોઈપણ UPI ઍપથી ગમે તેટલી રકમ મોકલો.</string>
+    <string name="upi_pay">મોકલો</string>
+    <string name="upi_copied">કોઈ UPI ઍપ મળી નથી. UPI ID કૉપિ થયું: %1$s</string>
+    <string name="donate_header">દાન આપો, જેથી AirBridge મફત રહે :)</string>
 </resources>
