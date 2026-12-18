@@ -68,6 +68,11 @@
 
     <!-- App names and icons for forwarded notifications (Android 11+ package visibility): launcher apps only. -->
     <queries>
+        <!-- UPI apps (Google Pay, PhonePe, Paytm…), for "In India? Pay with UPI" in Settings. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="upi" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

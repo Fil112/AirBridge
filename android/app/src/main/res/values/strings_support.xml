@@ -3,4 +3,11 @@
     <string name="sponsor_url" translatable="false">https://github.com/sponsors/ShazanZaidii</string>
     <string name="pizza_title">Buy me a pizza</string>
     <string name="pizza_sub">AirBridge is free, with no ads and no account. If it\'s useful to you, you can sponsor it on GitHub.</string>
+    <string name="upi_id" translatable="false">shazan.hussain@ptaxis</string>
+    <string name="upi_uri" translatable="false">upi://pay?pa=shazan.hussain@ptaxis&amp;pn=Shazan%20Zaidi&amp;cu=INR</string>
+    <string name="upi_title">In India? Pay with UPI</string>
+    <string name="upi_sub">Send any amount with Google Pay, PhonePe, Paytm or any UPI app.</string>
+    <string name="upi_pay">Pay</string>
+    <string name="upi_copied">No UPI app found. UPI ID copied: %1$s</string>
+    <string name="donate_header">Donate, to help keep AirBridge free :)</string>
 </resources>
