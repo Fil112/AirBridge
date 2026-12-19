@@ -159,6 +159,7 @@ namespace AirBridge.Net
                     if (addrs.Count == 0 && inst.Key != null && _sourceOf.TryGetValue(inst.Key, out var src)) addrs.Add(src);
                     var host = new DiscoveredHost(id, inst.Txt.GetValueOrDefault("name") ?? id,
                         inst.Txt.GetValueOrDefault("plat") ?? "", inst.Port, addrs, inst.LastSeen);
+                    if (host.Plat == "android") UiSettings.NoteForm(id, inst.Txt.GetValueOrDefault("form"));
                     if (!result.TryGetValue(id, out var existing) || existing.LastSeen < host.LastSeen) result[id] = host;
                 }
                 foreach (var sw in _swept.Values)

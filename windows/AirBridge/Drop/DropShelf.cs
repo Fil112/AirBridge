@@ -392,7 +392,7 @@ namespace AirBridge.Drop
                 tg.Children.Add(_lean);
                 _disc.RenderTransform = tg;
                 _disc.Children.Add(_circle);
-                _disc.Children.Add(DropUi.Glyph(DropUi.PlatformGlyph(peer.Platform), d * 0.36));
+                _disc.Children.Add(DropUi.Glyph(DropUi.PlatformGlyph(peer.Platform, peer.Id), d * 0.36));
                 SetLeft(_disc, slot.X - d / 2);
                 SetTop(_disc, slot.Y - d / 2);
                 Children.Add(_disc);

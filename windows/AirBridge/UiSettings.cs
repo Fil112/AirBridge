@@ -27,6 +27,8 @@ namespace AirBridge
             public bool ShortcutsLikeThisPc { get; set; } = true;
             /// <summary>The keyboard guide has been shown for these systems ("macos", "linux").</summary>
             public List<string> KeyGuides { get; set; } = new();
+            /// <summary>Paired devices that said they are a TV (hello / mDNS "form" = "tv", protocol §3.1, #52), by id.</summary>
+            public List<string> TvPeers { get; set; } = new();
         }
 
         /// <summary>The keyboard settings changed (open cast windows follow).</summary>
@@ -49,6 +51,23 @@ namespace AirBridge
         {
             lock (Gate) { var g = Load().KeyGuides; if (!g.Contains(platform)) { g.Add(platform); Save(); } }
         }
+
+        /// <summary>A device said whether it is a TV (#52): remembered by id, so it shows as one while offline too. Its plat stays
+        /// "android", so nothing else treats it differently.</summary>
+        public static void NoteForm(string id, string? form)
+        {
+            if (string.IsNullOrEmpty(id)) return;
+            bool tv = form == "tv";
+            lock (Gate)
+            {
+                var l = Load().TvPeers ??= new();
+                if (l.Contains(id) == tv) return;
+                if (tv) l.Add(id); else l.Remove(id);
+                Save();
+            }
+        }
+
+        public static bool IsTv(string? id) { if (string.IsNullOrEmpty(id)) return false; lock (Gate) return Load().TvPeers?.Contains(id) == true; }
 
         private static readonly string FilePath = Path.Combine(Log.Dir, "ui.json");
         private static readonly object Gate = new();

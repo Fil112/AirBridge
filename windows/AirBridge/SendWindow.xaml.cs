@@ -104,7 +104,7 @@ namespace AirBridge
                 grid.Children.Add(new Border
                 {
                     Width = 36, Height = 36, CornerRadius = new CornerRadius(8), Background = Res("AB.Muted"),
-                    Child = new TextBlock { Style = (Style)FindResource("AB.Glyph"), Text = (string)FindResource(HostDiscoveryWindow.PeerGlyphKey(p.Platform)) },
+                    Child = new TextBlock { Style = (Style)FindResource("AB.Glyph"), Text = (string)FindResource(HostDiscoveryWindow.PeerGlyphKey(p.Platform, p.Id)) },
                 });
                 var name = new TextBlock
                 {

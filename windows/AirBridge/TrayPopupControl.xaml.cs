@@ -248,8 +248,15 @@ namespace AirBridge
             bool online = peers.Port != 0 && peers.BestAddress != null;
             DeviceNameText.Text = online ? $"{peers.BestAddress}:{peers.Port}" : peers.Port == 0 ? Words.T("Starting…") : Words.T("No network");
             NetGlyph.Visibility = online ? Visibility.Visible : Visibility.Collapsed;
-            MirrorTile.IsEnabled = MirrorablePhones().Count > 0;
-            MirrorTile.ToolTip = MirrorTile.IsEnabled ? Words.T("Show your phone's screen in a window") : Words.T("Connect a phone to mirror it");
+            var mirrorable = MirrorablePhones();
+            MirrorTile.IsEnabled = mirrorable.Count > 0;
+            // Only TVs to show (#52): say TV.
+            bool tvs = mirrorable.Count > 0 && mirrorable.All(x => UiSettings.IsTv(x.Id));
+            MirrorLabel.Text = tvs ? Words.T("Mirror TV") : Words.T("Mirror phone");
+            MirrorGlyph.Text = tvs ? "\uE7F4" : "\uE8EA";
+            System.Windows.Automation.AutomationProperties.SetName(MirrorTile, MirrorLabel.Text);
+            MirrorTile.ToolTip = !MirrorTile.IsEnabled ? Words.T("Connect a phone to mirror it")
+                : tvs ? Words.T("Show the TV's screen in a window") : Words.T("Show your phone's screen in a window");
             if (RenameEdit.Visibility != Visibility.Visible) RenameName.Text = peers.Identity.Name;
             var aw = AirBridge.AirWeb.AirWebHost.Session;
             AirWebRow.Visibility = aw != null ? Visibility.Visible : Visibility.Collapsed;
@@ -343,7 +350,7 @@ namespace AirBridge
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             var tile = new Grid { Width = 28, Height = 28, VerticalAlignment = VerticalAlignment.Center };
-            tile.Children.Add(new TextBlock { Style = St("AB.Glyph"), Text = (string)FindResource(HostDiscoveryWindow.PeerGlyphKey(p.Plat)), FontSize = 18, Foreground = p.Connected ? Res("AB.Foreground") : Res("AB.MutedForeground") });
+            tile.Children.Add(new TextBlock { Style = St("AB.Glyph"), Text = (string)FindResource(HostDiscoveryWindow.PeerGlyphKey(p.Plat, p.Id)), FontSize = 18, Foreground = p.Connected ? Res("AB.Foreground") : Res("AB.MutedForeground") });
             tile.Children.Add(new Ellipse
             {
                 Width = 9, Height = 9, Fill = p.Connected ? Res("AB.Foreground") : Res("AB.Border"), Stroke = Res("AB.Background"), StrokeThickness = 1.5,

@@ -113,7 +113,7 @@ namespace AirBridge
                 var tile = new Border
                 {
                     Width = 36, Height = 36, CornerRadius = new CornerRadius(8), Background = Res("AB.Muted"),
-                    Child = new TextBlock { Style = (Style)FindResource("AB.Glyph"), Text = (string)FindResource(PeerGlyphKey(host.Plat)) },
+                    Child = new TextBlock { Style = (Style)FindResource("AB.Glyph"), Text = (string)FindResource(PeerGlyphKey(host.Plat, host.Id)) },
                 };
                 grid.Children.Add(tile);
                 var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
@@ -135,7 +135,7 @@ namespace AirBridge
             }
         }
 
-        internal static string PeerGlyphKey(string plat) => plat switch
+        internal static string PeerGlyphKey(string plat, string? id = null) => UiSettings.IsTv(id) ? "AB.G.Display" : plat switch
         {
             "android" or "ios" => "AB.G.Phone",
             "macos" => "AB.G.Laptop",
