@@ -72,16 +72,98 @@ namespace AirBridge
 
         private static string LanguageName(string code) => code.Length == 0 ? Words.T("Same as Windows") : Words.Choices.First(x => x.Code == code).Name;
 
-        private void ChangeLanguage_Click(object sender, RoutedEventArgs e)
+        // ------------------------------------------------------------------ Settings › Language
+        // A page of its own in place of Settings: the search box has the keyboard at once, ↑ ↓ move, Enter takes the language,
+        // Esc goes back. The search knows every name a language goes by (LanguageSearch).
+
+        /// <summary>One row: the language's own name, and under it its name in the language the app is shown in now.</summary>
+        private sealed class LangItem
         {
-            var menu = new ContextMenu { PlacementTarget = LanguageButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-            foreach (var (code, _) in Words.Choices)
+            public string Code { get; init; } = "";
+            public string Name { get; init; } = "";
+            public string Sub { get; init; } = "";
+            public FontWeight Weight { get; init; } = FontWeights.Normal;
+            public Visibility SubVisibility => Sub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            public Visibility CheckVisibility { get; init; } = Visibility.Collapsed;
+        }
+
+        private void ChangeLanguage_Click(object sender, RoutedEventArgs e) => ShowLanguagePage(true);
+
+        private void LanguageBack_Click(object sender, RoutedEventArgs e) => ShowLanguagePage(false);
+
+        private void ShowLanguagePage(bool open)
+        {
+            // In a window, Settings sits in the second column: the language page takes its place there.
+            Grid.SetColumn(LanguagePanel, Grid.GetColumn(SettingsPanel));
+            LanguagePanel.Margin = SettingsPanel.Margin;
+            LanguagePanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+            SettingsPanel.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
+            Enter(open ? LanguagePanel : SettingsPanel, open ? 14 : -14);
+            if (open)
             {
-                var m = new MenuItem { Header = LanguageName(code), IsCheckable = true, IsChecked = Words.Chosen == code };
-                m.Checked += (_, _) => { menu.IsOpen = false; Dispatcher.BeginInvoke(new Action(() => Words.Chosen = code)); }; // a click, the keyboard and a screen reader alike
-                menu.Items.Add(m);
+                LanguageSearchBox.Text = "";
+                FillLanguages();
+                Dispatcher.BeginInvoke(new Action(() => { LanguageSearchBox.Focus(); Keyboard.Focus(LanguageSearchBox); }), System.Windows.Threading.DispatcherPriority.Input);
             }
-            menu.IsOpen = true;
+            else LanguageButton.Focus();
+        }
+
+        private void FillLanguages()
+        {
+            string query = LanguageSearchBox.Text;
+            string system = Words.T("Same as Windows"), ui = Words.Code;
+            var items = LanguageSearch.Filter(Words.Choices.Select(c => c.Code), query, system).Select(c =>
+            {
+                string own = c.Length == 0 ? system : Words.Choices.First(x => x.Code == c).Name;
+                string? sub = c.Length == 0 ? null : LanguageSearch.NameIn(c, ui);
+                if (sub != null && LanguageSearch.Fold(sub) == LanguageSearch.Fold(own)) sub = null;
+                bool chosen = c == Words.Chosen;
+                return new LangItem { Code = c, Name = own, Sub = sub ?? "", Weight = chosen ? FontWeights.SemiBold : FontWeights.Normal,
+                                      CheckVisibility = chosen ? Visibility.Visible : Visibility.Collapsed };
+            }).ToList();
+            LanguageList.ItemsSource = items;
+            LanguageList.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            LanguageNone.Visibility = items.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
+            LanguageNone.Text = Words.T("No language matches “{0}”", query.Trim());
+            LanguageSearchHint.Visibility = query.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+            LanguageList.SelectedIndex = items.Count == 0 ? -1 : query.Trim().Length == 0 ? Math.Max(0, items.FindIndex(x => x.Code == Words.Chosen)) : 0;
+            if (LanguageList.SelectedItem != null) LanguageList.ScrollIntoView(LanguageList.SelectedItem);
+        }
+
+        private void LanguageSearch_TextChanged(object sender, TextChangedEventArgs e) { if (LanguagePanel.Visibility == Visibility.Visible) FillLanguages(); }
+
+        private void LanguageSearch_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            int n = LanguageList.Items.Count;
+            switch (e.Key)
+            {
+                case Key.Down when n > 0: LanguageList.SelectedIndex = Math.Min(LanguageList.SelectedIndex + 1, n - 1); break;
+                case Key.Up when n > 0: LanguageList.SelectedIndex = Math.Max(LanguageList.SelectedIndex - 1, 0); break;
+                case Key.Enter: if (LanguageList.SelectedItem is LangItem it) PickLanguage(it.Code); break;
+                case Key.Escape: ShowLanguagePage(false); break;
+                default: return;
+            }
+            if (LanguageList.SelectedItem != null) LanguageList.ScrollIntoView(LanguageList.SelectedItem);
+            e.Handled = true;
+        }
+
+        private void LanguageList_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && LanguageList.SelectedItem is LangItem it) { PickLanguage(it.Code); e.Handled = true; }
+            else if (e.Key == Key.Escape) { ShowLanguagePage(false); e.Handled = true; }
+        }
+
+        private void LanguageList_Click(object sender, MouseButtonEventArgs e)
+        {
+            for (var d = e.OriginalSource as DependencyObject; d != null && d != LanguageList; d = VisualTreeHelper.GetParent(d))
+                if (d is ListBoxItem { DataContext: LangItem it }) { PickLanguage(it.Code); return; }
+        }
+
+        private void PickLanguage(string code)
+        {
+            if (code == Words.Chosen) { ShowLanguagePage(false); return; }
+            // Every window is drawn again in the new language (App.OnLanguage); this one comes back with it.
+            Dispatcher.BeginInvoke(new Action(() => Words.Chosen = code));
         }
 
         private void QueueUpdate() => Dispatcher.BeginInvoke(new Action(ShowUpdate));

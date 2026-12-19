@@ -55,6 +55,7 @@
 		<!-- the browser page: identical to the phone's and the Mac's -->
 		<EmbeddedResource Include="icon.ico" LogicalName="icon.ico" />
 		<EmbeddedResource Include="Words.json" LogicalName="Words.json" />
+		<EmbeddedResource Include="Languages.json" LogicalName="Languages.json" />
 		<EmbeddedResource Include="AirWeb\airweb.html" LogicalName="airweb.html" />
 	</ItemGroup>
 
