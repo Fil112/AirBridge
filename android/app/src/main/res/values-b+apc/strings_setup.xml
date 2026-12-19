@@ -5,6 +5,6 @@
     <string name="your_pc">الكمبيوتر الخاص بك</string>
     <string name="your_computer">الكمبيوتر الخاص بك</string>
     <string name="your_other_phone">هاتفك الآخر</string>
-    <string name="setup_turn_on_short">شغّل "%1$s" في إعدادات إمكانية الوصول</string>
-    <string name="setup_turn_on_long">شغّل "%1$s" في إعدادات إمكانية الوصول ليظهر المؤشر وتصل نقراتك إلى هذا الهاتف.</string>
+    <string name="setup_turn_on_short">شغّل \"%1$s\" بإعدادات إمكانية الوصول</string>
+    <string name="setup_turn_on_long">شغّل \"%1$s\" بإعدادات إمكانية الوصول ليبيّن المؤشر وتوصل كبساتك لهالتلفون.</string>
 </resources>
