@@ -139,7 +139,7 @@ struct DockBubble: View {
 
     private var symbol: String {
         if slot.kind == .airWeb { return "qrcode.viewfinder" }
-        return platformIcon(peer?.platform ?? "")
+        return platformIcon(peer?.platform ?? "", id: peer?.id)
     }
 
     private var name: String {
