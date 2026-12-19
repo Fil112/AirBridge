@@ -29,6 +29,8 @@ namespace AirBridge
             // It runs before anything else, so a crash in graphics or Media Foundation code never touches the real app.
             if (e.Args.Contains("--mirror-selftest")) { Environment.Exit(Input.WindowsMirrorSelfTest.Run()); return; }
             if (e.Args.Contains("--decode-selftest")) { Environment.Exit(Input.WindowsDecodeSelfTest.Run(e.Args.Contains("--long"))); return; }
+            // Puts the cursors back if the real AirBridge ends while they are blank (see CursorHider).
+            if (Input.CursorHider.IsGuard(e.Args)) { Environment.Exit(Input.CursorHider.RunGuard(e.Args)); return; }
             base.OnStartup(e);
             InstallExceptionHandlers();
             UiKit.ScrollByWheelAmount();
