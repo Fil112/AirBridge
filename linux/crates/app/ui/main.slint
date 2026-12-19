@@ -16,6 +16,8 @@ export struct DeviceRow {
     name: string,
     kind: string,
     plat: string,
+    /// An Android TV (#52): its own icon, and "Mirror TV".
+    tv: bool,
     connected: bool,
     /// It shares its screen (a phone, a Mac, a PC): "Show Screen" opens it here.
     can-show: bool,
@@ -261,7 +263,7 @@ component DeviceLine inherits Rectangle {
         Rectangle {
             width: 24px;
             Image {
-                source: device.plat == "android" || device.plat == "ios" ? @image-url("../assets/phone.svg") : device.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg");
+                source: device.tv ? @image-url("../assets/tv.svg") : device.plat == "android" || device.plat == "ios" ? @image-url("../assets/phone.svg") : device.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg");
                 width: 20px;
                 height: 20px;
                 colorize: device.connected ? Ink.text : Ink.tertiary;
@@ -572,6 +574,8 @@ export component MainWindow inherits Window {
     /// A setup step is still undone ("Set Up AirBridge…" shows in Settings only then).
     in property <bool> setup-needed: true;
     in property <bool> phone-connected;
+    /// Every connected Android device is a TV (#52): "Mirror TV".
+    in property <bool> tv-only;
     in property <[NotifRow]> notifs;
     /// Ordinary notifications (the count on the tile).
     in property <int> unread;
@@ -843,7 +847,7 @@ export component MainWindow inherits Window {
                 Hairline { }
                 VerticalLayout {
                     spacing: 1px;
-                    NavRow { icon: @image-url("../assets/phone.svg"); label: W.t("Mirror phone"); enabled: root.phone-connected; clicked => { root.mirror-phone(); } }
+                    NavRow { icon: root.tv-only ? @image-url("../assets/tv.svg") : @image-url("../assets/phone.svg"); label: root.tv-only ? W.t("Mirror TV") : W.t("Mirror phone"); enabled: root.phone-connected; clicked => { root.mirror-phone(); } }
                     NavRow { icon: @image-url("../assets/send.svg"); label: W.t("Send files…"); on: root.page == "send"; clicked => { root.show("send"); } }
                     NavRow { icon: @image-url("../assets/bell.svg"); label: W.t("Notifications"); count: root.unread > 0 ? root.unread : ""; on: root.page == "notifs"; clicked => { root.reply-key = ""; root.show("notifs"); } }
                     NavRow { icon: @image-url("../assets/globe.svg"); label: "AirWeb"; count: root.aw-running ? W.t("On") : ""; on: root.page == "airweb"; clicked => { root.show("airweb"); root.aw-start(); } }
@@ -1038,7 +1042,7 @@ export component MainWindow inherits Window {
                                 padding-left: 14px;
                                 padding-right: 14px;
                                 spacing: 12px;
-                                Image { source: d.plat == "android" || d.plat == "ios" ? @image-url("../assets/phone.svg") : d.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg"); width: 18px; height: 18px; colorize: Ink.text; y: (parent.height - self.height) / 2; }
+                                Image { source: d.tv ? @image-url("../assets/tv.svg") : d.plat == "android" || d.plat == "ios" ? @image-url("../assets/phone.svg") : d.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg"); width: 18px; height: 18px; colorize: Ink.text; y: (parent.height - self.height) / 2; }
                                 Text { text: d.name; color: Ink.text; font-size: 13.5px; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
                                 Image { source: @image-url("../assets/chevron.svg"); width: 12px; height: 12px; colorize: Ink.secondary; y: (parent.height - self.height) / 2; }
                             }

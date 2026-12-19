@@ -27,6 +27,8 @@ pub struct PeerInfo {
     pub plat: String,
     pub caps: Vec<String>,
     pub hw: Option<String>,
+    /// `hello.form`: "tv" from an Android TV (protocol §3.1, #52), else None. Only for how the device is shown.
+    pub form: Option<String>,
 }
 
 /// The handshake finished: the encrypted channel and, after a pairing, the key to store under `peer.id`.
@@ -81,6 +83,7 @@ fn read_hello(m: &Value) -> Result<Hello, Fail> {
             plat: m.s("plat").unwrap_or("").into(),
             caps,
             hw: m.s("hw").filter(|h| h.len() <= 64).map(String::from),
+            form: m.s("form").filter(|f| f.len() <= 16).map(String::from),
         },
         nonce,
         pk,

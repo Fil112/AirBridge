@@ -203,7 +203,7 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
                 if !SWITCHES.with(|s| s.borrow().drop_dock) {
                     return vec![];
                 }
-                w.upgrade().map_or(vec![], |w| w.get_devices().iter().filter(|d| d.connected && d.can_send).map(|d| ShelfTarget { id: d.id, name: d.name, plat: d.plat }).collect())
+                w.upgrade().map_or(vec![], |w| w.get_devices().iter().filter(|d| d.connected && d.can_send).map(|d| ShelfTarget { id: d.id, name: d.name, plat: d.plat, tv: d.tv }).collect())
             },
             move |peer, paths| {
                 let _ = c.send(Command::SendPaths { peer: peer.into(), paths });
@@ -935,6 +935,8 @@ fn draw(w: &MainWindow, s: &AppState) {
     }
     w.set_address(local_address(s.port).into());
     w.set_phone_connected(s.devices.iter().any(|d| d.connected && d.plat == "android"));
+    let androids: Vec<_> = s.devices.iter().filter(|d| d.connected && d.plat == "android").collect();
+    w.set_tv_only(!androids.is_empty() && androids.iter().all(|d| crate::settings::is_tv(&d.id)));
     w.set_has_iphone(s.devices.iter().any(|d| d.plat == "ios"));
     w.set_device_name(SharedString::from(s.name.as_str()));
     w.set_status(SharedString::from(s.status()));
@@ -944,8 +946,9 @@ fn draw(w: &MainWindow, s: &AppState) {
         .map(|d| DeviceRow {
             id: d.id.as_str().into(),
             name: d.name.as_str().into(),
-            kind: plat_label(&d.plat).into(),
+            kind: if crate::settings::is_tv(&d.id) { "Android TV" } else { plat_label(&d.plat) }.into(),
             plat: d.plat.as_str().into(),
+            tv: crate::settings::is_tv(&d.id),
             connected: d.connected,
             can_show: d.can_show,
             can_send: d.can_send,
