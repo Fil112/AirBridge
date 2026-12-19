@@ -35,7 +35,16 @@ object AppLanguage {
         "zh-Hans" to "简体中文",
         "zh-Hant" to "繁體中文",
         "ar" to "العربية",
+        // The spoken Arabics (ISO 639-3): only when picked here; a phone set to Arabic in any country gets "ar".
+        "arz" to "العربية (مصري)",
+        "apc" to "العربية (شامي)",
+        "ary" to "العربية (الدارجة)",
+        "afb" to "العربية (خليجي)",
+        "acm" to "العربية (عراقي)",
     )
+
+    /** A spoken Arabic and the language Android falls back to for what it has nothing in that one for: Modern Standard Arabic. */
+    private val fallback = mapOf("arz" to "ar", "apc" to "ar", "ary" to "ar", "afb" to "ar", "acm" to "ar")
 
     private const val PREFS = "AirBridgePrefs"
     private const val KEY = "APP_LANGUAGE"
@@ -64,7 +73,7 @@ object AppLanguage {
     fun set(ctx: Context, tag: String, recreate: () -> Unit) {
         if (Build.VERSION.SDK_INT >= 33) {
             ctx.getSystemService(LocaleManager::class.java)?.applicationLocales =
-                if (tag.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
+                if (tag.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(listOfNotNull(tag, fallback[tag]).joinToString(","))
         } else {
             ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, tag).apply()
             recreate()
@@ -80,6 +89,7 @@ object AppLanguage {
         Locale.setDefault(locale)
         val cfg = Configuration(base.resources.configuration)
         cfg.setLocale(locale)
+        fallback[tag]?.let { cfg.setLocales(LocaleList(locale, Locale.forLanguageTag(it))) }
         return ContextWrapper(base.createConfigurationContext(cfg))
     }
 }
