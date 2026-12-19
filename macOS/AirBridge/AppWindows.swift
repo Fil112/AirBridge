@@ -193,6 +193,7 @@ private extension NSMenu {
     /// The content measured for [host] (also for replacing a host's root view later).
     static func wrap<V: View>(_ view: V, width: CGFloat, window: @escaping () -> NSWindow?) -> AnyView {
         AnyView(view
+            .wordsDirection()
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                 DispatchQueue.main.async {

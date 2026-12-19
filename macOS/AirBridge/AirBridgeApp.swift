@@ -407,7 +407,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
             window.title = tr("Send with AirBridge")
             window.isReleasedWhenClosed = false
             window.level = .floating
-            window.contentViewController = NSHostingController(rootView: TargetSelectionView(model: AppModel.shared))
+            window.contentViewController = NSHostingController(rootView: TargetSelectionView(model: AppModel.shared).wordsDirection())
             window.center()
             targetWindowController = NSWindowController(window: window)
         }
@@ -467,6 +467,7 @@ struct AirBridgeApp: App {
         Window("AirBridge Display Arrangement", id: "arrangement") {
             DisplayArrangementView()
                 .fixedSize()
+                .environment(\.layoutDirection, .leftToRight) // where the devices really sit: never mirrored
         }
         .windowResizability(.contentSize)
 
