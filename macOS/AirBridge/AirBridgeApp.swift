@@ -1227,18 +1227,23 @@ struct MenuView: View {
 // MARK: - Confirm-mode pairing prompt
 
 /// Accept/Reject (incoming) or Confirm/Cancel (outgoing) card. Used in the menu and in the floating panel.
-/// The app's language, at once and whatever the Mac's own is.
+/// The app's language, at once and whatever the Mac's own is. Change opens the searchable list in place, under the row.
 struct LanguageRow: View {
     @ObservedObject private var language = Language.shared
+    @State private var open = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        HStack(spacing: Theme.sm) {
-            Image(systemName: "globe").frame(width: 20).foregroundStyle(.secondary)
-            Text(tr("Language")).font(.callout)
-            Spacer(minLength: Theme.sm)
-            Picker("", selection: $language.chosen) { ForEach(Language.choices, id: \.code) { Text(Language.name($0.code)).tag($0.code) } }
-                .labelsHidden().pickerStyle(.menu).fixedSize().accessibilityLabel(tr("Language"))
+        VStack(alignment: .leading, spacing: Theme.xs) {
+            SettingActionRow(icon: "globe", title: tr("Language"), hint: Language.name(language.chosen),
+                             action: open ? tr("Done") : tr("Change")) { open.toggle() }
+            if open {
+                LanguagePicker(onDone: { open = false })
+                    .padding(.horizontal, Theme.xs)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
         }
-        .padding(.vertical, 2)
+        .animation(reduceMotion ? nil : Theme.motion, value: open)
     }
 }
 
