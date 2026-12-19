@@ -147,6 +147,8 @@
     <string name="allow">السماح</string>
     <string name="language">اللغة</string>
     <string name="language_system">مثل الهاتف</string>
+    <string name="language_search">ابحث عن لغة</string>
+    <string name="language_none">لا توجد لغة تطابق «%1$s»</string>
     <string name="change">تغيير</string>
     <string name="connect_from_other">يتصل %1$s بهذا الهاتف. افتح AirBridge هناك وانقر على اتصال أيضًا.</string>
     <string name="qr_none_found">لم يُعثر على رمز QR في تلك الصورة</string>

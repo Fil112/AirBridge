@@ -148,6 +148,8 @@
     <string name="allow">Allow</string>
     <string name="language">Language</string>
     <string name="language_system">Same as the phone</string>
+    <string name="language_search">Search languages</string>
+    <string name="language_none">No language matches “%1$s”</string>
     <string name="change">Change</string>
     <string name="connect_from_other">%1$s connects to this phone. Open AirBridge there and tap Connect too.</string>
     <string name="qr_none_found">No QR code found in that picture</string>
