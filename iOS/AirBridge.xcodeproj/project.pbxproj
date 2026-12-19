@@ -384,7 +384,12 @@
 			knownRegions = (
 				en,
 				Base,
+				acm,
+				afb,
+				apc,
 				ar,
+				ary,
+				arz,
 				bn,
 				de,
 				es,
