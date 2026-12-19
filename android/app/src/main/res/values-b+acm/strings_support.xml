@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by tools/i18n/build.py from values-ar and i18n/android/acm.json: change those. -->
 <resources>
-    <string name="pizza_title">اشترِ لي بيتزا</string>
-    <string name="pizza_sub">AirBridge مجاني، بلا إعلانات وبلا حساب. إذا كان مفيدًا لك، يمكنك رعايته على GitHub.</string>
-    <string name="upi_title">في الهند؟ ادفع عبر UPI</string>
-    <string name="upi_sub">أرسل أي مبلغ عبر Google Pay أو PhonePe أو Paytm أو أي تطبيق UPI.</string>
+    <string name="pizza_title">عزمني على بيتزا</string>
+    <string name="pizza_sub">AirBridge ببلاش، بلا إعلانات وبلا حساب. إذا فادك، تكدر تدعمه على GitHub.</string>
+    <string name="upi_title">بالهند؟ ادفع بـ UPI</string>
+    <string name="upi_sub">دز أي مبلغ بـ Google Pay لو PhonePe لو Paytm لو أي تطبيق UPI.</string>
     <string name="upi_pay">دفع</string>
-    <string name="upi_copied">لم يُعثر على تطبيق UPI. تم نسخ معرّف UPI: %1$s</string>
-    <string name="donate_header">تبرّع، لتساعد في إبقاء AirBridge مجانيًا :)</string>
+    <string name="upi_copied">ما لگيت تطبيق UPI. انسخ معرّف UPI: %1$s</string>
+    <string name="donate_header">تبرّع، حتى AirBridge يبقى ببلاش :)</string>
 </resources>
