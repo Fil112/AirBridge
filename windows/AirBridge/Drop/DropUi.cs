@@ -41,7 +41,7 @@ namespace AirBridge.Drop
         private static Brush Frozen(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }
         private static IEasingFunction Freeze(EasingFunctionBase e) { e.Freeze(); return e; }
 
-        public static string PlatformGlyph(string platform) => platform switch
+        public static string PlatformGlyph(string platform, string? id = null) => UiSettings.IsTv(id) ? "\uE7F4" : platform switch
         {
             "android" or "ios" => GPhone,
             "macos" => GLaptop,

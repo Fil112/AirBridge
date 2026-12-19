@@ -506,6 +506,7 @@ namespace AirBridge.Net
             PeerId = id;
             PeerName = Protocol.Str(o, "name") ?? "Unknown";
             PeerPlat = Protocol.Str(o, "plat") ?? "";
+            UiSettings.NoteForm(id, Protocol.Str(o, "form"));
             PeerHw = Protocol.Str(o, "hw") is { Length: > 0 } hwv ? (hwv.Length > 64 ? hwv[..64] : hwv) : null;
             _peerNonce = nonce;
             _t = Role == SessionRole.Outbound

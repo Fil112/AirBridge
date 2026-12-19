@@ -121,9 +121,9 @@
                 <Button x:Name="MirrorTile" Style="{StaticResource AB.Tile}" Margin="0,0,6,0" Click="Mirror_Click" ToolTip="{w:T 'Show your phone\'s screen in a window'}" AutomationProperties.Name="{w:T 'Mirror phone'}">
                     <StackPanel>
                         <Grid HorizontalAlignment="Center">
-                            <TextBlock Style="{StaticResource AB.Glyph}" Text="&#xE8EA;" FontSize="17"/>
+                            <TextBlock x:Name="MirrorGlyph" Style="{StaticResource AB.Glyph}" Text="&#xE8EA;" FontSize="17"/>
                         </Grid>
-                        <TextBlock Style="{StaticResource AB.Text}" Text="{w:T 'Mirror phone'}" FontSize="11.5" Margin="0,6,0,0" HorizontalAlignment="Center" TextWrapping="NoWrap"/>
+                        <TextBlock x:Name="MirrorLabel" Style="{StaticResource AB.Text}" Text="{w:T 'Mirror phone'}" FontSize="11.5" Margin="0,6,0,0" HorizontalAlignment="Center" TextWrapping="NoWrap"/>
                     </StackPanel>
                 </Button>
                 <Button x:Name="AirWebTile" Style="{StaticResource AB.Tile}" Margin="0,0,6,0" Click="AirWeb_Click" ToolTip="{w:T 'Send or receive files with a phone or computer that doesn\'t have AirBridge, through its browser'}" AutomationProperties.Name="AirWeb">
