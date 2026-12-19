@@ -3,8 +3,8 @@
 <resources>
     <string name="unnamed_device">جهاز بلا اسم</string>
     <string name="hub_who">%1$s (%2$s، %3$s)</string>
-    <string name="hub_wants_pair">%1$s يريد الإقران</string>
-    <string name="hub_only_accept">اقبل فقط إذا عرض %1$s. انقر لرؤية الرمز.</string>
+    <string name="hub_wants_pair">%1$s بغا يقرن</string>
+    <string name="hub_only_accept">قبل غير إلا بيّن %1$s. دق باش تشوف الكود.</string>
     <string name="hub_same_code">الرمز نفسه</string>
-    <string name="hub_turn_on_control">شغّل "%1$s" في إعدادات إمكانية الوصول ليتمكن الكمبيوتر من التحكم في هذا الهاتف</string>
+    <string name="hub_turn_on_control">شعّل \"%1$s\" فالإعدادات ديال إمكانية الوصول باش الكمبيوتر يقدر يتحكم فهاد التيليفون</string>
 </resources>
