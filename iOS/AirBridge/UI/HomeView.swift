@@ -42,7 +42,7 @@ struct HomeView: View {
         }
         .sheet(isPresented: $airWeb) { AirWebView() }
         .sheet(isPresented: $pairing) { PairSheet().presentationBackground(.ultraThinMaterial) }
-        .fullScreenCover(item: $remote) { r in RemoteView(peer: r.peer, mode: r.mode) }
+        .fullScreenCover(item: $remote) { r in RemoteView(peer: r.peer, mode: r.mode).environment(\.layoutDirection, .leftToRight) } // a trackpad and keys: never mirrored
         .onChange(of: model.openRemote) { _, _ in serveRemote() }
         .onChange(of: model.readyPeers) { _, _ in serveRemote() }
         .onAppear { serveRemote() }
