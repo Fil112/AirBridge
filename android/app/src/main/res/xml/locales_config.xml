@@ -17,4 +17,9 @@
     <locale android:name="zh-Hans" />
     <locale android:name="zh-Hant" />
     <locale android:name="ar" />
+    <locale android:name="arz" />
+    <locale android:name="apc" />
+    <locale android:name="ary" />
+    <locale android:name="afb" />
+    <locale android:name="acm" />
 </locale-config>

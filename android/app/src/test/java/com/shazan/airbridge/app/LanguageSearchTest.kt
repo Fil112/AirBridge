@@ -8,7 +8,7 @@ import java.io.File
 /** The language picker's search, on the real data (assets/languages.json) and every language the apps will have. */
 class LanguageSearchTest {
     private val data = LanguageSearch.parse(File("src/main/assets/languages.json").readText())
-    private val all = listOf("", "en", "hi", "mr", "gu", "bn", "ta", "te", "kn", "fr", "de", "es", "ru", "ko", "zh-Hans", "zh-Hant", "ar")
+    private val all = listOf("", "en", "hi", "mr", "gu", "bn", "ta", "te", "kn", "fr", "de", "es", "ru", "ko", "zh-Hans", "zh-Hant", "ar", "arz", "apc", "ary", "afb", "acm")
     private fun find(q: String) = LanguageSearch.filterIn(data, all, q, "Same as the phone")
 
     @Test fun emptyShowsEverythingInOrder() = assertEquals(all, find("  "))
@@ -23,8 +23,23 @@ class LanguageSearchTest {
         assertEquals(listOf("zh-Hans"), find("简体"))
     }
 
-    @Test fun arabic() {
-        for (q in listOf("arab", "Arabic", "عربي", "العربية", "arabiyya", "al-arabiya", "Arabisch")) assertEquals(q, listOf("ar"), find(q))
+    private val arabics = listOf("ar", "arz", "apc", "ary", "afb", "acm")
+
+    /** Any name of Arabic brings up all of them: Modern Standard first, then Egyptian, Levantine, Maghrebi, Gulf, Iraqi. */
+    @Test fun arabicByEveryNameBringsUpEveryArabic() {
+        for (q in listOf("arab", "Arab", "arabic", "Arabic", "arabi", "arabiyya", "al-arabiya", "عربي", "العربية",
+            "Arabisch", "arabe", "árabe", "арабский", "अरबी", "아랍어", "阿拉伯语", "阿拉伯文")) {
+            assertEquals(q, arabics, find(q))
+        }
+    }
+
+    @Test fun eachSpokenArabicByItsOwnNames() {
+        for (q in listOf("masri", "masry", "مصري", "egyptian")) assertEquals(q, listOf("arz"), find(q))
+        for (q in listOf("shami", "shaami", "شامي", "levantine", "lebanese")) assertEquals(q, listOf("apc"), find(q))
+        for (q in listOf("darija", "darja", "الدارجة", "maghrebi", "moroccan")) assertEquals(q, listOf("ary"), find(q))
+        for (q in listOf("khaleeji", "khaliji", "خليجي", "gulf", "saudi")) assertEquals(q, listOf("afb"), find(q))
+        for (q in listOf("iraqi", "3iraqi", "عراقي", "mesopotamian")) assertEquals(q, listOf("acm"), find(q))
+        assertEquals(listOf("arz", "apc"), find("ammiya")) // the word for a spoken Arabic in Egypt and the Levant
     }
 
     @Test fun others() {
