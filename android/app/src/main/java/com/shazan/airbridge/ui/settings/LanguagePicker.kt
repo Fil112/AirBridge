@@ -39,6 +39,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -80,6 +84,10 @@ internal fun LanguagePickerScreen(current: String, onBack: () -> Unit, onPick: (
     val tv = remember { com.shazan.airbridge.app.Tv.isTv(ctx) }
     val list = androidx.compose.foundation.lazy.rememberLazyListState()
     val currentRow = remember { FocusRequester() }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    // TV: the field only takes typing (and brings the keyboard) after OK is pressed on it.
+    var typing by remember { mutableStateOf(false) }
+    LaunchedEffect(typing) { if (typing) keyboard?.show() }
     LaunchedEffect(Unit) {
         if (!tv) { focus.requestFocus(); return@LaunchedEffect }
         val at = shownTags.indexOf(current).coerceAtLeast(0)
@@ -92,7 +100,20 @@ internal fun LanguagePickerScreen(current: String, onBack: () -> Unit, onPick: (
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = Dimens.md, vertical = Dimens.sm).focusRequester(focus),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Dimens.md, vertical = Dimens.sm).focusRequester(focus)
+                .then(if (!tv) Modifier else Modifier
+                    .onFocusChanged { if (!it.isFocused) typing = false }
+                    // With a remote the arrows leave the field instead of moving its cursor, and OK starts typing.
+                    .onPreviewKeyEvent { e ->
+                        if (e.type != androidx.compose.ui.input.key.KeyEventType.KeyDown) false
+                        else when (e.key) {
+                            androidx.compose.ui.input.key.Key.DirectionDown -> focusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Down)
+                            androidx.compose.ui.input.key.Key.DirectionUp -> focusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Up)
+                            androidx.compose.ui.input.key.Key.DirectionCenter, androidx.compose.ui.input.key.Key.Enter -> if (typing) false else { typing = true; true }
+                            else -> false
+                        }
+                    }),
+            readOnly = tv && !typing,
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
             placeholder = { Text(stringResource(R.string.language_search)) },
