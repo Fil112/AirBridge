@@ -88,9 +88,27 @@ struct TileLabel: View {
     }
 }
 
+/// Paired devices that said they are a TV (`hello.form` / mDNS `form` = "tv", protocol §3.1, #52), by id, so they show as a
+/// TV while offline too. `plat` stays "android" for them, so nothing else treats them differently.
+nonisolated enum DeviceForm {
+    private static let key = "tvPeers"
+    static func note(_ id: String, form: String?) {
+        let tv = form == "tv"
+        var s = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
+        guard s.contains(id) != tv else { return }
+        if tv { s.insert(id) } else { s.remove(id) }
+        UserDefaults.standard.set(Array(s), forKey: key)
+    }
+    static func isTV(_ id: String?) -> Bool {
+        guard let id, !id.isEmpty else { return false }
+        return (UserDefaults.standard.stringArray(forKey: key) ?? []).contains(id)
+    }
+}
+
 enum Platform {
-    static func symbol(_ plat: String) -> String {
-        switch plat {
+    static func symbol(_ plat: String, id: String? = nil) -> String {
+        if DeviceForm.isTV(id) { return "tv" }
+        return switch plat {
         case "macos": "laptopcomputer"
         case "windows": "pc"
         case "linux": "desktopcomputer"
@@ -100,8 +118,9 @@ enum Platform {
         }
     }
 
-    static func label(_ plat: String) -> String {
-        switch plat {
+    static func label(_ plat: String, id: String? = nil) -> String {
+        if DeviceForm.isTV(id) { return "Android TV" }
+        return switch plat {
         case "macos": "Mac"
         case "windows": "Windows"
         case "linux": "Linux"

@@ -141,7 +141,7 @@ struct SetupView: View {
                     Card(padding: 12) {
                         VStack(alignment: .leading, spacing: 6) {
                             ForEach(model.devices) { d in
-                                Label(d.name, systemImage: Platform.symbol(d.plat)).foregroundStyle(Ink.text)
+                                Label(d.name, systemImage: Platform.symbol(d.plat, id: d.id)).foregroundStyle(Ink.text)
                             }
                         }
                     }
