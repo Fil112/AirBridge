@@ -328,7 +328,10 @@ private fun Overview(tick: Int, autoOk: Boolean, onPick: (SetupStep) -> Unit) {
         Text(stringResource(R.string.setup_sheet_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(Dimens.lg))
         AbCard {
-            ChecklistRow(1, stringResource(R.string.setup_quick_title), stringResource(R.string.setup_quick_why), quickReady,
+            // Without a phone line (a TV, #52) the pop-ups are only these: name them instead of "phone, contacts, call logs…".
+            val quickWhy = if (com.shazan.airbridge.app.Tv.hasTelephony(ctx)) stringResource(R.string.setup_quick_why)
+                else PermissionPlan.groups.joinToString(" · ") { ctx.getString(it.title) }
+            ChecklistRow(1, stringResource(R.string.setup_quick_title), quickWhy, quickReady,
                 onClick = if (quickReady) null else ({ onPick(SetupStep.Quick) }))
             PermissionPlan.pages.forEachIndexed { i, p ->
                 RowDivider()
