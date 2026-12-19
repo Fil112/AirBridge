@@ -116,7 +116,8 @@ object PaymentPause {
     /** The services list changed: the poll loop may have something to do again. */
     private val pollWake = Channel<Unit>(Channel.CONFLATED)
 
-    fun isEnabled(ctx: Context): Boolean = prefs(ctx).getBoolean(PREF_ENABLED, true)
+    /** Off on a TV (#52): it has no UPI apps, and no usage access page to give. */
+    fun isEnabled(ctx: Context): Boolean = !com.shazan.airbridge.app.Tv.isTv(ctx) && prefs(ctx).getBoolean(PREF_ENABLED, true)
 
     fun setEnabled(ctx: Context, on: Boolean) {
         prefs(ctx).edit().putBoolean(PREF_ENABLED, on).apply()

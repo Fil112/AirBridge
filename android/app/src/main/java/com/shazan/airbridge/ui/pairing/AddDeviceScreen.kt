@@ -128,7 +128,8 @@ internal fun AddDeviceScreen(
         actions = { if (onBack == null) IconButton(onClick = onOpenSettings) { Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings)) } },
         bottomBar = {
             Row(Modifier.navigationBarsPadding().padding(Dimens.md), horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
-                SecondaryButton(stringResource(R.string.scan_qr), icon = Icons.Outlined.QrCodeScanner, modifier = Modifier.weight(1f), onClick = {
+                // No camera (a TV, #52): pair by picking the device and checking the digits, or let a phone scan "Show QR".
+                if (com.shazan.airbridge.app.Tv.hasCamera(ctx)) SecondaryButton(stringResource(R.string.scan_qr), icon = Icons.Outlined.QrCodeScanner, modifier = Modifier.weight(1f), onClick = {
                     if (granted(ctx, Manifest.permission.CAMERA)) onOpenScanner() else cameraLauncher.launch(Manifest.permission.CAMERA)
                 })
                 SecondaryButton(stringResource(R.string.show_qr), icon = Icons.Outlined.QrCode2, modifier = Modifier.weight(1f), onClick = { showQr = true })

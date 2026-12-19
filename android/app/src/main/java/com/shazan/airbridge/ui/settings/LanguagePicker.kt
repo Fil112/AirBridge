@@ -75,7 +75,18 @@ internal fun LanguagePickerScreen(current: String, onBack: () -> Unit, onPick: (
     val ui = remember(locale) { uiCode(locale) }
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    // With a TV remote (#52) the language that is set now has the focus, so OK and the arrows work at once; search is one
+    // press up and brings its keyboard only when pressed. On a phone the search field is ready to type in.
+    val tv = remember { com.shazan.airbridge.app.Tv.isTv(ctx) }
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    val currentRow = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        if (!tv) { focus.requestFocus(); return@LaunchedEffect }
+        val at = shownTags.indexOf(current).coerceAtLeast(0)
+        list.scrollToItem(at)
+        androidx.compose.runtime.withFrameNanos { }
+        runCatching { currentRow.requestFocus() }
+    }
 
     AbScaffold(title = stringResource(R.string.language), onBack = onBack) {
         OutlinedTextField(
@@ -91,7 +102,7 @@ internal fun LanguagePickerScreen(current: String, onBack: () -> Unit, onPick: (
                     Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cancel))
                 }
             },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, showKeyboardOnFocus = !tv),
             // The keyboard's search key takes the language when the search leaves only one.
             keyboardActions = KeyboardActions(onSearch = {
                 if (shownTags.size == 1) onPick(shownTags[0]) else keyboard?.hide()
@@ -113,11 +124,11 @@ internal fun LanguagePickerScreen(current: String, onBack: () -> Unit, onPick: (
                 )
             }
         } else {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalBarRoom.current + Dimens.md)) {
+            LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = LocalBarRoom.current + Dimens.md)) {
                 items(shownTags, key = { it }) { tag ->
                     val own = if (tag.isEmpty()) systemLabel else AppLanguage.choices.first { it.first == tag }.second
                     val inUi = if (tag.isEmpty()) null else LanguageSearch.nameIn(ctx, tag, ui)?.takeIf { LanguageSearch.fold(it) != LanguageSearch.fold(own) }
-                    LanguageRow(own, inUi, tag == current) { onPick(tag) }
+                    LanguageRow(own, inUi, tag == current, if (tag == current) Modifier.focusRequester(currentRow) else Modifier) { onPick(tag) }
                     if (tag.isEmpty() && query.isEmpty()) RowDivider()
                 }
             }
@@ -126,9 +137,9 @@ internal fun LanguagePickerScreen(current: String, onBack: () -> Unit, onPick: (
 }
 
 @Composable
-private fun LanguageRow(name: String, sub: String?, chosen: Boolean, onClick: () -> Unit) {
+private fun LanguageRow(name: String, sub: String?, chosen: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 64.dp)
+        modifier.fillMaxWidth().heightIn(min = 64.dp)
             .semantics { selected = chosen }
             .clickable(role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = Dimens.lg, vertical = Dimens.sm),
