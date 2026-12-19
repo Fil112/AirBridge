@@ -147,7 +147,9 @@ pub fn filter(codes: &[&str], query: &str, system_label: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
-    const ALL: [&str; 17] = ["", "en", "hi", "mr", "gu", "bn", "ta", "te", "kn", "fr", "de", "es", "ru", "ko", "zh-Hans", "zh-Hant", "ar"];
+    const ALL: [&str; 22] = [
+        "", "en", "hi", "mr", "gu", "bn", "ta", "te", "kn", "fr", "de", "es", "ru", "ko", "zh-Hans", "zh-Hant", "ar", "arz", "apc", "ary", "afb", "acm",
+    ];
 
     fn find(q: &str) -> Vec<String> {
         filter(&ALL, q, "Same as the system")
@@ -160,8 +162,11 @@ mod tests {
         }
         assert_eq!(find("putonghua"), ["zh-Hans"]);
         assert_eq!(find("guoyu"), ["zh-Hant"]);
-        for q in ["arab", "Arabic", "عربي", "العربية", "arabiyya"] {
-            assert_eq!(find(q), ["ar"], "{q}");
+        for q in ["arab", "Arabic", "عربي", "العربية", "arabiyya", "Arabisch", "arabe", "árabe", "арабский", "अरबी", "아랍어", "阿拉伯语"] {
+            assert_eq!(find(q), ["ar", "arz", "apc", "ary", "afb", "acm"], "{q}");
+        }
+        for (q, code) in [("masri", "arz"), ("مصري", "arz"), ("shami", "apc"), ("شامي", "apc"), ("darija", "ary"), ("الدارجة", "ary"), ("khaleeji", "afb"), ("خليجي", "afb"), ("iraqi", "acm"), ("عراقي", "acm")] {
+            assert_eq!(find(q), [code], "{q}");
         }
         assert_eq!(find("deu")[0], "de");
         assert_eq!(find("espanol"), ["es"]);
