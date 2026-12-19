@@ -206,7 +206,7 @@ object ConnectionHub : PeerBus.Transport {
         val old = ready.put(id, s)
         if (s.isClosed) { ready.remove(id, s); return } // finished between becomeReady and here
         if (old != null && old !== s) old.close(Outcome.Ended("replaced"), "replaced") // §3.4
-        PairStore.updateMeta(id, name = s.peerName, plat = s.peerPlat, hw = s.peerHw)
+        PairStore.updateMeta(id, name = s.peerName, plat = s.peerPlat, hw = s.peerHw, form = s.peerForm)
         // The same physical device paired under an older install (a new id each time): that entry is dead, replace it.
         for (old in com.shazan.airbridge.connection.pairing.StaleDevices.superseded(id, s.peerHw, PairStore.all(), ready.keys)) {
             Log.i(TAG, "paired entry $old is an earlier install of ${s.peerName}: removed")

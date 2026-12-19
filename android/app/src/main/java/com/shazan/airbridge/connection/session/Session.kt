@@ -107,6 +107,8 @@ class Session(
     @Volatile var peerId: String? = expectedPeerId; private set
     @Volatile var peerName: String = ""; private set
     @Volatile var peerPlat: String = ""; private set
+    /** The peer's optional `hello.form` ("tv"), "" when it sent none. */
+    @Volatile var peerForm: String = ""; private set
     /** The peer's hardware fingerprint (`hello.hw`), if it sent one: the same physical device across reinstalls. */
     @Volatile var peerHw: String? = null; private set
     @Volatile var peerCaps: Set<String> = emptySet(); private set
@@ -298,6 +300,7 @@ class Session(
         peerId = id
         peerName = m.str("name")?.take(128) ?: "Device"
         peerPlat = m.str("plat") ?: ""
+        peerForm = m.str("form")?.take(16) ?: ""
         peerHw = m.str("hw")?.take(64)?.takeIf { it.isNotBlank() }
         peerCaps = m.optJSONArray("caps")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() } ?: emptySet()
         m.optJSONObject("screen")?.let { peerScreenW = it.optInt("w"); peerScreenH = it.optInt("h") }
