@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">This TV</string>
+    <string name="aw_join_wifi_sub">Connect this TV to Wi-Fi, and the other device to the same Wi-Fi.</string>
+    <string name="aw_files_to_send">Shared by this TV</string>
+    <string name="aw_instructions">On a phone, scan this with the camera and open the link. It must be on the same Wi-Fi as this TV.</string>
+    <string name="setup_turn_on_long">Turn on \"%1$s\" in Accessibility settings so the cursor can appear and your clicks reach this TV.</string>
+    <string name="setup_a11y_why">Lets your computer move the pointer, click and type on this TV.</string>
+    <string name="setup_a11y_skip">Your computer can\'t move the pointer, click or type on this TV, so remote control stays off.</string>
+    <string name="setup_a11y_find">Android may not scroll there for you. If you don\'t see it, scroll all the way down to “%1$s” (some TVs say “%2$s”) and look for AirBridge.</string>
+    <string name="adv_sub">Tips for TVs that keep closing AirBridge in the background</string>
+    <string name="this_phone_lc">this TV</string>
+    <string name="accessibility_service_description">Lets a paired computer control this TV: shows a cursor when your mouse moves onto the TV, clicks, drags, scrolls and performs system actions (home, back, recents, volume, media). This service cannot read what is on your screen. Typing from your computer uses the separate, optional \"AirBridge Typing &amp; Clipboard\" service.</string>
+    <string name="a11y_keepalive">Service keeps turning off? Some TVs close background apps, and Android then switches their accessibility services off. Let AirBridge run in the background without limits if your TV offers that.</string>
+    <string name="cg_title">Your TV, from this keyboard</string>
+    <string name="cg_settings_sub">What a computer\'s keys and trackpad do on this TV</string>
+    <string name="pm_request_title">%1$s wants to show this TV\'s screen</string>
+    <string name="pm_ask_title">Show this TV\'s screen on %1$s?</string>
+    <string name="mt_sub_on">Your computers show this TV\'s screen right away, without Android\'s prompt. The notification still shows while it\'s on.</string>
+    <string name="hub_turn_on_control">Turn on \"%1$s\" in Accessibility settings so your computer can control this TV</string>
+    <string name="files_empty_sub">Files sent to this TV land here and in Downloads, in the folder AirBridge Transfers.</string>
+    <string name="files_delete_body">It is removed from this TV for good.</string>
+    <string name="q_nearby_what">Lets AirBridge find your computer and phones close to you over Bluetooth and Wi-Fi.</string>
+    <string name="q_nearby_skip">Pairing with a nearby phone over Bluetooth won\'t work.</string>
+    <string name="pair_again">%1$s no longer recognises this TV. Pair again.</string>
+    <string name="same_code_phones">Make sure the phone and this TV show the same code.</string>
+    <string name="incoming_pair_body">It is asking to pair with this TV. Only confirm if it shows the same code and you started this.</string>
+    <string name="looking_wifi_sub">Open AirBridge on your Mac, PC or phone. Both need to be on the same Wi-Fi.</string>
+    <string name="by_address_mine">Can\'t see it? Enter its address. This TV is %1$s</string>
+    <string name="find_nearby_sub">Not on the same Wi-Fi? Pair over Bluetooth instead. Allow it on the phone and on this TV.</string>
+    <string name="qr_need_wifi">Connect this TV to Wi-Fi first: the other device reaches it over the network.</string>
+    <string name="qr_how">On your phone: AirBridge › Add a device › Scan QR code.</string>
+    <string name="this_phone_named">This TV · %1$s</string>
+    <string name="no_devices_sub">Pair your Mac, PC or phone to share the clipboard and files.</string>
+    <string name="cant_control_yet">%1$s can\'t control this TV yet</string>
+    <string name="cant_control_body">Turn on \"AirBridge Universal Control\" in Accessibility settings so the cursor can appear and your clicks reach this TV. It can\'t read your screen.</string>
+    <string name="phone_name">TV name</string>
+    <string name="this_phone">This TV</string>
+    <string name="rename_phone">Rename this TV</string>
+    <string name="visible_nearby_sub">Lets Android phones nearby find and pair with this TV</string>
+    <string name="language_system">Same as the TV</string>
+    <string name="connect_from_other">%1$s connects to this TV. Open AirBridge there and press Connect too.</string>
+    <string name="lk_api">This TV can\'t join Wi-Fi Direct links (Android 10 or later needed)</string>
+    <string name="tk_tap_field">Select a text field on the TV to type into it</string>
+</resources>

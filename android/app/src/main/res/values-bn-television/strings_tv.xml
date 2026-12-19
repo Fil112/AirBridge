@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">এই টিভি</string>
+    <string name="aw_join_wifi_sub">এই টিভিটি Wi-Fi-তে কানেক্ট করুন, আর অন্য ডিভাইসটিও একই Wi-Fi-তে।</string>
+    <string name="aw_files_to_send">এই টিভি থেকে শেয়ার করা ফাইল</string>
+    <string name="aw_instructions">ফোনের ক্যামেরা দিয়ে এটি স্ক্যান করে লিঙ্কটি খুলুন। ফোনটিকে এই টিভির Wi-Fi-তেই থাকতে হবে।</string>
+    <string name="setup_turn_on_long">অ্যাক্সেসিবিলিটি সেটিংসে \"%1$s\" চালু করুন, যাতে কার্সর দেখা যায় এবং আপনার ক্লিক এই টিভিতে পৌঁছায়।</string>
+    <string name="setup_a11y_why">আপনার কম্পিউটারকে এই টিভিতে পয়েন্টার সরাতে, ক্লিক করতে ও টাইপ করতে দেয়।</string>
+    <string name="setup_a11y_skip">আপনার কম্পিউটার এই টিভিতে পয়েন্টার সরাতে, ক্লিক বা টাইপ করতে পারবে না, তাই রিমোট কন্ট্রোল বন্ধ থাকবে।</string>
+    <string name="setup_a11y_find">Android হয়তো নিজে থেকে সেখানে স্ক্রল করবে না। না দেখলে একদম নিচে “%1$s” (কিছু টিভিতে “%2$s”) পর্যন্ত স্ক্রল করে AirBridge খুঁজুন।</string>
+    <string name="adv_sub">যেসব টিভি AirBridge-কে ব্যাকগ্রাউন্ডে বন্ধ করে দেয়, তাদের জন্য পরামর্শ</string>
+    <string name="this_phone_lc">এই টিভি</string>
+    <string name="accessibility_service_description">পেয়ার করা কম্পিউটারকে এই টিভি নিয়ন্ত্রণ করতে দেয়: মাউস টিভিতে এলে কার্সর দেখায়, ক্লিক, টেনে আনা, স্ক্রল এবং সিস্টেমের কাজ (হোম, ফিরে যান, সাম্প্রতিক, ভলিউম, মিডিয়া) করে। এই পরিষেবা আপনার স্ক্রিনে কী আছে তা পড়তে পারে না। কম্পিউটার থেকে টাইপ করতে আলাদা, ঐচ্ছিক \"এয়ারব্রিজ টাইপিং ও ক্লিপবোর্ড\" পরিষেবা লাগে।</string>
+    <string name="a11y_keepalive">পরিষেবা বারবার বন্ধ হয়ে যাচ্ছে? কিছু টিভি ব্যাকগ্রাউন্ডের অ্যাপ বন্ধ করে দেয়, তারপর Android তাদের অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ করে। টিভিতে সুবিধা থাকলে এয়ারব্রিজকে ব্যাকগ্রাউন্ডে কোনো বাধা ছাড়া চলতে দিন।</string>
+    <string name="cg_title">আপনার টিভি, এই কীবোর্ড থেকে</string>
+    <string name="cg_settings_sub">কম্পিউটারের কী ও ট্র্যাকপ্যাড এই টিভিতে কী করে</string>
+    <string name="pm_request_title">%1$s এই টিভির স্ক্রিন দেখাতে চায়</string>
+    <string name="pm_ask_title">এই টিভির স্ক্রিন %1$s-এ দেখাবেন?</string>
+    <string name="mt_sub_on">আপনার কম্পিউটার Android-এর প্রশ্ন ছাড়াই সঙ্গে সঙ্গে এই টিভির স্ক্রিন দেখায়। চালু থাকাকালীন বিজ্ঞপ্তি দেখা যায়।</string>
+    <string name="hub_turn_on_control">অ্যাক্সেসিবিলিটি সেটিংসে \"%1$s\" চালু করুন, যাতে আপনার কম্পিউটার এই টিভি নিয়ন্ত্রণ করতে পারে</string>
+    <string name="files_empty_sub">এই টিভিতে পাঠানো ফাইল এখানে এবং ডাউনলোডের AirBridge Transfers ফোল্ডারে আসে।</string>
+    <string name="files_delete_body">এটি এই টিভি থেকে চিরতরে মুছে যাবে।</string>
+    <string name="q_nearby_what">AirBridge ব্লুটুথ ও Wi-Fi দিয়ে আপনার কাছের কম্পিউটার ও ফোন খুঁজে পায়।</string>
+    <string name="q_nearby_skip">কাছের ফোনের সঙ্গে ব্লুটুথে জোড়া লাগবে না।</string>
+    <string name="pair_again">%1$s এই টিভিটিকে আর চিনতে পারছে না। আবার পেয়ার করুন।</string>
+    <string name="same_code_phones">দেখে নিন ফোন আর এই টিভিতে একই কোড দেখাচ্ছে।</string>
+    <string name="incoming_pair_body">এটি এই টিভির সাথে পেয়ার করতে চাইছে। শুধু তখনই কনফার্ম করুন যদি একই কোড দেখায় এবং আপনি নিজে এটি শুরু করে থাকেন।</string>
+    <string name="looking_wifi_sub">আপনার Mac, PC বা ফোনে এয়ারব্রিজ খুলুন। দুটিকেই একই Wi-Fi-তে থাকতে হবে।</string>
+    <string name="by_address_mine">দেখতে পাচ্ছেন না? এর ঠিকানা লিখুন। এই টিভির ঠিকানা %1$s</string>
+    <string name="find_nearby_sub">একই Wi-Fi-তে নেই? তার বদলে Bluetooth দিয়ে পেয়ার করুন। ফোন আর এই টিভি, দুটিতেই অনুমতি দিন।</string>
+    <string name="qr_need_wifi">আগে এই টিভিটি Wi-Fi-তে কানেক্ট করুন: অন্য ডিভাইস নেটওয়ার্কের মাধ্যমে এর কাছে পৌঁছায়।</string>
+    <string name="qr_how">আপনার ফোনে: এয়ারব্রিজ › একটি ডিভাইস যোগ করুন › QR কোড স্ক্যান করুন।</string>
+    <string name="this_phone_named">এই টিভি · %1$s</string>
+    <string name="no_devices_sub">ক্লিপবোর্ড ও ফাইল শেয়ার করতে আপনার Mac, PC বা ফোন পেয়ার করুন।</string>
+    <string name="cant_control_yet">%1$s এখনও এই টিভি নিয়ন্ত্রণ করতে পারছে না</string>
+    <string name="cant_control_body">অ্যাক্সেসিবিলিটি সেটিংসে \"এয়ারব্রিজ ইউনিভার্সাল কন্ট্রোল\" চালু করুন, যাতে কার্সর দেখা যায় এবং আপনার ক্লিক এই টিভিতে পৌঁছায়। এটি আপনার স্ক্রিন পড়তে পারে না।</string>
+    <string name="phone_name">টিভির নাম</string>
+    <string name="this_phone">এই টিভি</string>
+    <string name="rename_phone">এই টিভির নাম বদলান</string>
+    <string name="visible_nearby_sub">কাছের Android ফোনকে এই টিভি খুঁজে পেয়ার করতে দেয়</string>
+    <string name="language_system">টিভির মতো</string>
+    <string name="connect_from_other">%1$s এই টিভির সঙ্গে যুক্ত হয়। সেখানে AirBridge খুলে Connect চাপুন।</string>
+    <string name="lk_api">এই টিভি Wi-Fi Direct লিঙ্কে যুক্ত হতে পারে না (Android 10 বা তার পরের সংস্করণ লাগবে)</string>
+    <string name="tk_tap_field">টাইপ করতে টিভির একটি টেক্সট ফিল্ড বেছে নিন</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">هذا التلفزيون</string>
+    <string name="aw_join_wifi_sub">اربط هذا التلفزيون بشبكة Wi-Fi، واربط الجهاز الآخر بالشبكة نفسها.</string>
+    <string name="aw_files_to_send">شاركه هذا التلفزيون</string>
+    <string name="aw_instructions">على الهاتف، امسح هذا بالكاميرا وافتح الرابط. يجب أن يكون على شبكة Wi-Fi نفسها التي يتصل بها هذا التلفزيون.</string>
+    <string name="setup_turn_on_long">شغّل "%1$s" في إعدادات إمكانية الوصول ليظهر المؤشر وتصل نقراتك إلى هذا التلفزيون.</string>
+    <string name="setup_a11y_why">يتيح للكمبيوتر تحريك المؤشر والنقر والكتابة على هذا التلفزيون.</string>
+    <string name="setup_a11y_skip">لا يستطيع الكمبيوتر تحريك المؤشر أو النقر أو الكتابة على هذا التلفزيون، لذا يبقى التحكم عن بُعد متوقفًا.</string>
+    <string name="setup_a11y_find">قد لا يمرّر Android إلى هناك نيابة عنك. إذا لم تره، فمرّر لأسفل حتى “%1$s” (في بعض أجهزة التلفزيون “%2$s”) وابحث عن AirBridge.</string>
+    <string name="adv_sub">نصائح لأجهزة التلفزيون التي تغلق AirBridge باستمرار في الخلفية</string>
+    <string name="this_phone_lc">هذا التلفزيون</string>
+    <string name="accessibility_service_description">تتيح لكمبيوتر مقترن التحكم في هذا التلفزيون: تعرض مؤشرًا عندما ينتقل الماوس إلى التلفزيون، وتنقر وتسحب وتمرّر وتنفّذ إجراءات النظام (الرئيسية، والرجوع، والتطبيقات الأخيرة، ومستوى الصوت، والوسائط). لا تستطيع هذه الخدمة قراءة ما على شاشتك. الكتابة من الكمبيوتر تستخدم خدمة "AirBridge Typing &amp; Clipboard" المنفصلة والاختيارية.</string>
+    <string name="a11y_keepalive">هل تتوقف الخدمة باستمرار؟ تغلق بعض أجهزة التلفزيون التطبيقات في الخلفية، ثم يوقف Android خدمات إمكانية الوصول الخاصة بها. اسمح لـ AirBridge بالعمل في الخلفية دون قيود إذا كان تلفزيونك يتيح ذلك.</string>
+    <string name="cg_title">تلفزيونك، من لوحة المفاتيح هذه</string>
+    <string name="cg_settings_sub">ما تفعله مفاتيح الكمبيوتر ولوحة التتبع على هذا التلفزيون</string>
+    <string name="pm_request_title">%1$s يريد عرض شاشة هذا التلفزيون</string>
+    <string name="pm_ask_title">عرض شاشة هذا التلفزيون على %1$s؟</string>
+    <string name="mt_sub_on">تعرض أجهزة الكمبيوتر شاشة هذا التلفزيون فورًا، دون طلب Android. يظل الإشعار ظاهرًا أثناء تشغيله.</string>
+    <string name="hub_turn_on_control">شغّل "%1$s" في إعدادات إمكانية الوصول ليتمكن الكمبيوتر من التحكم في هذا التلفزيون</string>
+    <string name="files_empty_sub">الملفات المرسلة إلى هذا التلفزيون تصل إلى هنا وإلى التنزيلات، في مجلد AirBridge Transfers.</string>
+    <string name="files_delete_body">سيُزال من هذا التلفزيون نهائيًا.</string>
+    <string name="q_nearby_what">يتيح لـ AirBridge العثور على الكمبيوتر والهواتف القريبة منك عبر البلوتوث وWi-Fi.</string>
+    <string name="q_nearby_skip">لن يعمل الإقران مع هاتف قريب عبر البلوتوث.</string>
+    <string name="pair_again">لم يعد %1$s يتعرف على هذا التلفزيون. أقرن مرة أخرى.</string>
+    <string name="same_code_phones">تأكد أن الهاتف وهذا التلفزيون يعرضان الرمز نفسه.</string>
+    <string name="incoming_pair_body">يطلب الإقران مع هذا التلفزيون. لا تؤكد إلا إذا عرض الرمز نفسه وكنت أنت من بدأ ذلك.</string>
+    <string name="looking_wifi_sub">افتح AirBridge على جهاز Mac أو الكمبيوتر أو الهاتف. يجب أن يكونا على شبكة Wi-Fi نفسها.</string>
+    <string name="by_address_mine">لا تراه؟ أدخل عنوانه. عنوان هذا التلفزيون %1$s</string>
+    <string name="find_nearby_sub">لستما على شبكة Wi-Fi نفسها؟ أقرن عبر البلوتوث بدلًا من ذلك. اسمح بذلك على الهاتف وعلى هذا التلفزيون.</string>
+    <string name="qr_need_wifi">اربط هذا التلفزيون بشبكة Wi-Fi أولًا: يصل إليه الجهاز الآخر عبر الشبكة.</string>
+    <string name="qr_how">على هاتفك: AirBridge › إضافة جهاز › مسح رمز QR.</string>
+    <string name="this_phone_named">هذا التلفزيون · %1$s</string>
+    <string name="no_devices_sub">أقرن جهاز Mac أو الكمبيوتر أو هاتفك لمشاركة الحافظة والملفات.</string>
+    <string name="cant_control_yet">لا يستطيع %1$s التحكم في هذا التلفزيون بعد</string>
+    <string name="cant_control_body">شغّل "AirBridge Universal Control" في إعدادات إمكانية الوصول ليظهر المؤشر وتصل نقراتك إلى هذا التلفزيون. لا يستطيع قراءة شاشتك.</string>
+    <string name="phone_name">اسم التلفزيون</string>
+    <string name="this_phone">هذا التلفزيون</string>
+    <string name="rename_phone">إعادة تسمية هذا التلفزيون</string>
+    <string name="visible_nearby_sub">يتيح لهواتف Android القريبة العثور على هذا التلفزيون والإقران معه</string>
+    <string name="language_system">مثل التلفزيون</string>
+    <string name="connect_from_other">يتصل %1$s بهذا التلفزيون. افتح AirBridge هناك واضغط على اتصال أيضًا.</string>
+    <string name="lk_api">لا يستطيع هذا التلفزيون الانضمام إلى اتصالات Wi-Fi Direct (يلزم Android 10 أو أحدث)</string>
+    <string name="tk_tap_field">اختر حقل نص في التلفزيون للكتابة فيه</string>
+</resources>
