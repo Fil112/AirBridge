@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/apc.json: change those. -->
+<resources>
+    <string name="svc_waiting">في انتظار الأجهزة</string>
+    <string name="svc_open_to_pair">افتح AirBridge للإقران</string>
+    <plurals name="svc_not_connected">
+        <item quantity="zero">%1$s غير متصل</item>
+        <item quantity="one">%1$s غير متصل</item>
+        <item quantity="two">%1$s غير متصلين</item>
+        <item quantity="few">%1$s غير متصلة</item>
+        <item quantity="many">%1$s غير متصلة</item>
+        <item quantity="other">%1$s غير متصلة</item>
+    </plurals>
+    <plurals name="svc_paired_none">
+        <item quantity="zero">لا توجد أجهزة مقترنة</item>
+        <item quantity="one">جهاز واحد مقترن، ولا يمكن الوصول إليه الآن</item>
+        <item quantity="two">جهازان مقترنان، ولا يمكن الوصول إلى أي منهما الآن</item>
+        <item quantity="few">%1$d أجهزة مقترنة، ولا يمكن الوصول إلى أي منها الآن</item>
+        <item quantity="many">%1$d جهازًا مقترنًا، ولا يمكن الوصول إلى أي منها الآن</item>
+        <item quantity="other">%1$d جهاز مقترن، ولا يمكن الوصول إلى أي منها الآن</item>
+    </plurals>
+</resources>

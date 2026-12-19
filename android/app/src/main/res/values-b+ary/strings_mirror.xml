@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <string name="mi_no_picture">لا توجد صورة من الكمبيوتر</string>
+    <string name="mi_no_decoder">لا يحتوي هذا الهاتف على مفكك ترميز فيديو H.264/HEVC</string>
+    <string name="mi_unsupported">بث غير مدعوم (%1$s)</string>
+    <string name="mi_stopped">أوقف %1$s مشاركة شاشته. إذا تكرر ذلك، فاسمح بتسجيل الشاشة لـ AirBridge على %1$s.</string>
+    <string name="mi_permission">اسمح بتسجيل الشاشة لـ AirBridge على %1$s، ثم حاول مرة أخرى.</string>
+    <string name="mi_codec">لا يستطيع %1$s الترميز بتنسيق فيديو يفكه هذا الهاتف.</string>
+    <string name="mi_decoder_failed">تعذّر بدء مفكك ترميز الفيديو</string>
+</resources>

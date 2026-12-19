@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/arz.json: change those. -->
+<resources>
+    <string name="lk_no_go">لا يستطيع هذا الكمبيوتر استضافة اتصال Wi-Fi Direct</string>
+    <string name="lk_hotspot">أوقف نقطة الاتصال المحمولة على الكمبيوتر لاستخدام اتصال مباشر</string>
+    <string name="lk_radio_off">شغّل Wi-Fi لاستخدام اتصال مباشر</string>
+    <string name="lk_join_failed">تعذّر الانضمام إلى شبكة Wi-Fi المباشرة الخاصة بالكمبيوتر</string>
+    <string name="lk_no_ip">لم يحصل اتصال Wi-Fi المباشر على عنوان</string>
+    <string name="lk_denied">رُفض طلب الاتصال بشبكة Wi-Fi</string>
+    <string name="lk_vpn">شبكة VPN تحظر الاتصال المباشر</string>
+    <string name="lk_api">لا يستطيع هذا الهاتف الانضمام إلى اتصالات Wi-Fi Direct (يلزم Android 10 أو أحدث)</string>
+    <string name="lk_timeout">استغرق إعداد الاتصال المباشر وقتًا طويلًا</string>
+    <string name="lk_busy">يجري إعداد اتصال مباشر آخر بالفعل</string>
+    <string name="lk_user">أُلغي الاتصال المباشر</string>
+    <string name="lk_unavailable">الاتصال المباشر غير متاح</string>
+    <string name="lk_fallback">%1$s. جارٍ الإرسال عبر الاتصال الحالي.</string>
+</resources>

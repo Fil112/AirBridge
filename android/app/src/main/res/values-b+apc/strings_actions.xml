@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/apc.json: change those. -->
+<resources>
+    <string name="sa_brightness_perm">امنح AirBridge إذن "تعديل إعدادات النظام" لتغيير السطوع</string>
+    <string name="sa_auto_brightness">السطوع التلقائي مفعّل، لذا يضبط AirBridge السطوع اليدوي فقط</string>
+    <string name="sa_no_assistant">لم يُعثر على تطبيق مساعد</string>
+    <string name="sa_dnd_perm">امنح AirBridge إذن "الوصول إلى عدم الإزعاج" في إعدادات Android</string>
+    <string name="sa_dnd_on">عدم الإزعاج مفعّل</string>
+    <string name="sa_dnd_off">عدم الإزعاج متوقف</string>
+</resources>

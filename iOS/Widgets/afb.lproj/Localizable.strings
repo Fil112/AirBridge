@@ -1,0 +1,8 @@
+"AirBridge Trackpad" = "لوحة تتبع AirBridge";
+"Content" = "المحتوى";
+"Opens AirBridge and sends what you copied to your devices." = "يفتح AirBridge ويرسل ما نسخته إلى أجهزتك.";
+"Opens AirBridge as a trackpad for your computer." = "يفتح AirBridge كلوحة تتبع للكمبيوتر.";
+"Send ${content} with AirBridge" = "إرسال ${content} باستخدام AirBridge";
+"Send Clipboard" = "إرسال الحافظة";
+"Send Clipboard with AirBridge" = "إرسال الحافظة باستخدام AirBridge";
+"Sends what you copied to the computers and phones AirBridge is connected to." = "يرسل ما نسخته إلى أجهزة الكمبيوتر والهواتف المتصل بها AirBridge.";

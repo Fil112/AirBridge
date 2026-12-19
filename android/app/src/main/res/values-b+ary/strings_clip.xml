@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <string name="clip_auto">إرسال المنسوخ إلى أجهزة الكمبيوتر تلقائيًا</string>
+    <string name="clip_auto_sub">كل ما تنسخه أثناء عمل AirBridge في الخلفية يذهب إلى أجهزة الكمبيوتر. كلمات المرور والنصوص الأخرى المصنّفة حساسة لا تُرسل تلقائيًا أبدًا.</string>
+    <string name="clip_shots">لقطات الشاشة</string>
+    <string name="clip_shots_on">التقط واحدة وستكون جاهزة للصق على أجهزة الكمبيوتر</string>
+    <string name="clip_shots_off">اختر مجلد لقطات الشاشة مرة واحدة. يقرأ AirBridge ذلك المجلد فقط.</string>
+    <string name="clip_needs_perm">يحتاج إلى إذن</string>
+    <string name="clip_needs_perm_sub">تحتاج مزامنة النسخ التلقائية إلى إذن "العرض فوق التطبيقات الأخرى"</string>
+    <string name="clip_help">إذا تعذّر إرسال نسخة تلقائيًا، تعرض الفقاعة نقطة. انقر عليها للإرسال. بعض الهواتف لا تسمح لـ AirBridge بملاحظة النسخ إلا أثناء تشغيل خدمة "الكتابة والحافظة" الاختيارية. إذا لم تعمل المزامنة التلقائية، فاسمح بـ "عرض النوافذ المنبثقة أثناء العمل في الخلفية" لـ AirBridge في أذونات التطبيقات على هاتفك.</string>
+    <string name="app_permissions">أذونات التطبيق</string>
+</resources>

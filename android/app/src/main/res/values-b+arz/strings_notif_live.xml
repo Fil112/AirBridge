@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/arz.json: change those. -->
+<resources>
+    <string name="ch_live">عمليات النقل الجارية</string>
+    <string name="xn_file_of">الملف %1$d من %2$d</string>
+    <string name="xn_sec_left">متبقٍّ %1$d ث</string>
+    <string name="xn_min_left">متبقٍّ %1$d د</string>
+</resources>

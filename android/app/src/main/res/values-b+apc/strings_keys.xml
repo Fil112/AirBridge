@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/apc.json: change those. -->
+<resources>
+    <string name="tk_turn_on_typing">شغّل "%1$s" للكتابة من الكمبيوتر</string>
+    <string name="tk_tap_field">انقر على حقل نص في الهاتف للكتابة فيه</string>
+</resources>

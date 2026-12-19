@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/acm.json: change those. -->
+<resources>
+    <string name="kind_android">هاتف Android</string>
+    <string name="kind_linux">كمبيوتر Linux</string>
+    <string name="kind_unknown">جهاز غير معروف</string>
+</resources>
