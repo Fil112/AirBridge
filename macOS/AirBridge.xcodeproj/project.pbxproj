@@ -275,6 +275,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ar,
 				bn,
 				de,
 				es,

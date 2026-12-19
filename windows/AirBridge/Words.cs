@@ -20,8 +20,11 @@ namespace AirBridge
         {
             ("", ""), ("en", "English"), ("hi", "हिन्दी"), ("bn", "বাংলা"), ("ta", "தமிழ்"), ("te", "తెలుగు"),
             ("mr", "मराठी"), ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("ru", "Русский"), ("ko", "한국어"),
-            ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"),
+            ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("ar", "العربية"),
         };
+
+        /// <summary>Arabic reads right to left, so the windows of words mirror (App.MirrorForLanguage).</summary>
+        public static System.Windows.FlowDirection Flow => Code is "ar" ? System.Windows.FlowDirection.RightToLeft : System.Windows.FlowDirection.LeftToRight;
 
         private static Dictionary<string, string>? _list;
         private static string? _loaded;

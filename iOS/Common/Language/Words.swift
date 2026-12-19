@@ -20,7 +20,7 @@ final class Language: ObservableObject {
     nonisolated static let choices: [(code: String, name: String)] = [
         ("", ""), ("en", "English"), ("hi", "हिन्दी"), ("bn", "বাংলা"), ("ta", "தமிழ்"), ("te", "తెలుగు"),
         ("mr", "मराठी"), ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("ru", "Русский"), ("ko", "한국어"),
-        ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"),
+        ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("ar", "العربية"),
     ]
     @Published var chosen: String = Words.chosen {
         didSet {
@@ -44,6 +44,9 @@ nonisolated enum Words {
     nonisolated(unsafe) private static var list: [String: String]?
 
     static var chosen: String { SharedKeychain.string(service: chosenKey, account: "app") ?? "" }
+
+    /// Arabic reads right to left.
+    static var rtl: Bool { code == "ar" }
 
     static var code: String {
         let c = chosen
@@ -104,5 +107,11 @@ private extension String { nonisolated var capitalizedFirst: String { prefix(1).
 struct LanguageRoot<Content: View>: View {
     @ObservedObject private var language = Language.shared
     @ViewBuilder let content: () -> Content
-    var body: some View { content().id(language.chosen) }
+    var body: some View { content().id(language.chosen).wordsDirection() }
+}
+
+extension View {
+    /// Right to left in Arabic, left to right in the other languages, whatever the system is set to. What shows where things
+    /// physically are (the screen edges, a trackpad, keys) stays left to right: `.environment(\.layoutDirection, .leftToRight)`.
+    func wordsDirection() -> some View { environment(\.layoutDirection, Words.rtl ? .rightToLeft : .leftToRight) }
 }

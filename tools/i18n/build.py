@@ -42,6 +42,8 @@ def here(lang, k, t, device):
         t = re.sub('(?<![A-Za-z])' + device + old + '(?![\u0900-\u0963\u0966-\u0d7f])', device + new, t)
     if lang == 'es': t = re.sub(r'\b([Ee])ste (?=PC|Mac)', r'\1sta ', re.sub(r'\b([Ee])sta (?=iPhone)', r'\1ste ', t))
     if lang == 'ru': t = re.sub(r'(?<![A-Za-z])PC(?![A-Za-z])', 'ПК', t)
+    # Arabic writes "this PC" as جهاز PC هذا, so every device fits the same words; a PC is then called الكمبيوتر.
+    if lang == 'ar': t = re.sub(r'(?<![A-Za-z])PC(?![A-Za-z])', 'الكمبيوتر', t)
     return t
 for out, device in (('windows/AirBridge/Words.json', 'PC'), ('macOS/Widgets/Shared/Language/Words.json', 'Mac'), ('iOS/Common/Language/Words.json', 'iPhone'), ('linux/crates/app/assets/words.json', 'PC')):
     all_ = {l: {norm(k): glue(l, here(l, k, t, device)) for k, t in d.items()} for l, d in lists.items()}

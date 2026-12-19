@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="tile_sync_n">
+        <item quantity="zero">مزامنة</item>
+        <item quantity="one">مزامنة جهاز واحد</item>
+        <item quantity="two">مزامنة جهازين</item>
+        <item quantity="few">مزامنة %1$d أجهزة</item>
+        <item quantity="many">مزامنة %1$d جهازًا</item>
+        <item quantity="other">مزامنة %1$d جهاز</item>
+    </plurals>
+</resources>

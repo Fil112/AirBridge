@@ -101,7 +101,7 @@ class FloatingBubble(private val ctx: Context) {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
-        ).apply { gravity = Gravity.TOP or Gravity.START; x = 0; y = px(110f) }
+        ).apply { gravity = Gravity.TOP or Gravity.LEFT; x = 0; y = px(110f) } // LEFT: x is a screen position, also right to left
 
         var startX = 0; var startY = 0; var touchX = 0f; var touchY = 0f
         var isClick = false
@@ -255,7 +255,8 @@ class FloatingBubble(private val ctx: Context) {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
             PixelFormat.TRANSLUCENT,
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
+            // x is a screen position: LEFT, not START, so it stays the same when the app reads right to left.
+            gravity = Gravity.TOP or Gravity.LEFT
             // The menu is 48 + 2 × 10 dp wide (see the padding above).
             x = if (left) lp.x + SIZE + dp(6) else lp.x - dp(68) - dp(6)
             y = lp.y - dp(12)

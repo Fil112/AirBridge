@@ -34,6 +34,7 @@ object AppLanguage {
         "ko" to "한국어",
         "zh-Hans" to "简体中文",
         "zh-Hant" to "繁體中文",
+        "ar" to "العربية",
     )
 
     private const val PREFS = "AirBridgePrefs"

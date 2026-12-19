@@ -33,6 +33,7 @@ namespace AirBridge
             if (Input.CursorHider.IsGuard(e.Args)) { Environment.Exit(Input.CursorHider.RunGuard(e.Args)); return; }
             base.OnStartup(e);
             InstallExceptionHandlers();
+            EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(MirrorForLanguage));
             UiKit.ScrollByWheelAmount();
             // The one-file download installs itself and starts the installed copy; Installed apps' Uninstall lands here too.
             if (AirBridge.Install.Handle(e.Args)) { Shutdown(); return; }
@@ -163,6 +164,18 @@ namespace AirBridge
             if (!UiSettings.SetupShown)
                 Dispatcher.BeginInvoke(new Action(() => { try { SetupWindow.ShowIfFirstRun(); } catch (Exception ex) { Log.Warn($"setup guide: {ex.Message}"); } }),
                     System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        }
+
+        /// <summary>
+        /// Windows of words read right to left in Arabic. The screen arrangement, mirrored screens, file previews and the overlays
+        /// on the screen edges keep their real left and right: they show where things physically are.
+        /// </summary>
+        private static void MirrorForLanguage(object sender, RoutedEventArgs e)
+        {
+            if (sender is AirBridge.MainWindow or SetupWindow or GuideWindow or TrayPopupWindow or ClipboardFiltersWindow or HostDiscoveryWindow
+                or NetworkCheckWindow or PairPromptWindow or SendWindow or ScreenTimeWindow or KeyboardGuideWindow
+                or AirWeb.AirWebWindow or Phone.PhoneNotifsWindow or Phone.CallWindow or Phone.ProMirrorSetupWindow)
+                ((Window)sender).FlowDirection = Words.Flow;
         }
 
         /// <summary>The language changed: what is open closes, and the window it was changed in comes back in the new one.</summary>
