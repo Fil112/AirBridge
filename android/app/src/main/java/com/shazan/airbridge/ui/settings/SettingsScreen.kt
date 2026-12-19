@@ -123,31 +123,14 @@ internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: (
         )
     }
 
+    // Settings › Language takes the whole page, with its search.
     if (pickingLanguage) {
-        AlertDialog(
-            onDismissRequest = { pickingLanguage = false },
-            title = { Text(stringResource(R.string.language)) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    for ((tag, label) in AppLanguage.choices) {
-                        val shown = if (tag.isEmpty()) stringResource(R.string.language_system) else label
-                        Row(
-                            Modifier.fillMaxWidth().heightIn(min = Dimens.touch).clickable {
-                                pickingLanguage = false
-                                language = tag
-                                AppLanguage.set(ctx, tag) { (ctx as? android.app.Activity)?.recreate() }
-                            },
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = tag == language, onClick = null)
-                            Spacer(Modifier.width(Dimens.md))
-                            Text(shown, style = MaterialTheme.typography.bodyLarge)
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { pickingLanguage = false }) { Text(stringResource(R.string.cancel)) } },
-        )
+        LanguagePickerScreen(current = language, onBack = { pickingLanguage = false }) { tag ->
+            pickingLanguage = false
+            language = tag
+            AppLanguage.set(ctx, tag) { (ctx as? android.app.Activity)?.recreate() }
+        }
+        return
     }
 
     // Long-press the title: hidden Wi-Fi Direct test screen (device tests S-W2/S-W3/S-W4).

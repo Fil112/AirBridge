@@ -147,6 +147,8 @@
     <string name="allow">允许</string>
     <string name="language">语言</string>
     <string name="language_system">与手机相同</string>
+    <string name="language_search">搜索语言</string>
+    <string name="language_none">没有与“%1$s”匹配的语言</string>
     <string name="change">更改</string>
     <string name="connect_from_other">%1$s 正在连接这部手机。请在那里打开 AirBridge，也点按“连接”。</string>
     <string name="qr_none_found">该图片中未找到二维码</string>

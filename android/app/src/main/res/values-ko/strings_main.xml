@@ -147,6 +147,8 @@
     <string name="allow">허용</string>
     <string name="language">언어</string>
     <string name="language_system">휴대폰과 동일</string>
+    <string name="language_search">언어 검색</string>
+    <string name="language_none">“%1$s”와(과) 일치하는 언어가 없어요</string>
     <string name="change">변경</string>
     <string name="connect_from_other">%1$s이(가) 이 휴대폰에 연결해요. 그 기기에서 AirBridge를 열고 거기서도 연결을 탭하세요.</string>
     <string name="qr_none_found">그 사진에서 QR 코드를 찾지 못했어요</string>

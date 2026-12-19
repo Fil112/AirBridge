@@ -447,6 +447,8 @@
     </plurals>
     <string name="language">ভাষা</string>
     <string name="language_system">ফোনের মতো</string>
+    <string name="language_search">ভাষা খুঁজুন</string>
+    <string name="language_none">“%1$s”-এর সঙ্গে কোনো ভাষা মেলেনি</string>
     <string name="change">বদলান</string>
     <string name="connect_from_other">%1$s এই ফোনের সঙ্গে যুক্ত হয়। সেখানে AirBridge খুলে Connect চাপুন।</string>
     <string name="qr_none_found">ওই ছবিতে কোনো QR কোড পাওয়া যায়নি</string>
