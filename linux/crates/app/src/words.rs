@@ -262,6 +262,24 @@ mod tests {
     }
 
     #[test]
+    fn spoken_arabic_says_the_rest_in_modern_standard_arabic() {
+        let ar = super::load("ar");
+        let own = "nothing here yet. when {0} or anyone else adds a file, it shows up for you";
+        for code in ["arz", "apc", "ary", "afb", "acm"] {
+            let d = super::load(code);
+            assert_eq!(d.len(), ar.len(), "{code} has a text for every one Modern Standard Arabic has");
+            assert_ne!(d[own], ar[own], "{code} says this its own way");
+            // Not said differently there: the Modern Standard text, never the English.
+            assert_eq!(d["settings"], ar["settings"], "{code}");
+            assert_ne!(d["settings"], "Settings", "{code}");
+        }
+        // A desktop set to Arabic in any country gets Modern Standard Arabic; a spoken one is only ever picked by hand.
+        for locale in ["ar_EG.UTF-8", "ar_SA.UTF-8", "ar_MA", "ar_IQ.UTF-8", "ar_LB.UTF-8"] {
+            assert_eq!(super::list_for(locale), "ar", "{locale}");
+        }
+    }
+
+    #[test]
     fn chinese_goes_by_its_script() {
         for (locale, list) in [("zh_CN.UTF-8", "zh-Hans"), ("zh_SG.UTF-8", "zh-Hans"), ("zh_TW.UTF-8", "zh-Hant"), ("zh_HK.UTF-8", "zh-Hant"), ("zh_MO", "zh-Hant"), ("zh", "zh-Hans"), ("de_DE.UTF-8", "de")] {
             assert_eq!(super::list_for(locale), list, "{locale}");
