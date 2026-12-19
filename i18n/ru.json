@@ -39,6 +39,7 @@
 "Accepted": "Принято",
 "Accepted. Waiting for {0} to confirm…": "Принято. Ожидание подтверждения от {0}…",
 "Accessibility": "Универсальный доступ",
+"Accessibility was turned off for AirBridge, so the mouse and keyboard are back on this Mac.": "Универсальный доступ для AirBridge выключен, поэтому мышь и клавиатура снова работают на этом Mac.",
 "Across {0} devices": "Устройств: {0}",
 "Action Button": "Кнопка действия",
 "adb isn't on this PC.": "adb не установлен на этом ПК.",

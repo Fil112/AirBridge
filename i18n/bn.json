@@ -38,6 +38,7 @@
 "Accepted": "গ্রহণ করা হয়েছে",
 "Accepted. Waiting for {0} to confirm…": "গ্রহণ করা হয়েছে। {0}-এর নিশ্চিতকরণের অপেক্ষা…",
 "Accessibility": "অ্যাক্সেসিবিলিটি",
+"Accessibility was turned off for AirBridge, so the mouse and keyboard are back on this Mac.": "এয়ারব্রিজের জন্য অ্যাক্সেসিবিলিটি বন্ধ করা হয়েছে, তাই মাউস আর কীবোর্ড এই কম্পিউটারে ফেরত এসেছে।",
 "Across {0} devices": "{0}টি ডিভাইসে",
 "Action Button": "অ্যাকশন বোতাম",
 "adb isn't on this PC.": "adb এই PC-তে নেই।",
