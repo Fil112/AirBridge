@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <string name="cg_title">هاتفك، من لوحة المفاتيح هذه</string>
+    <string name="cg_intro">انقر على حقل نص واكتب فقط. أما الباقي:</string>
+    <string name="cg_mac">لوحة مفاتيح Mac</string>
+    <string name="cg_windows">لوحة مفاتيح Windows</string>
+    <string name="cg_done">فهمت</string>
+    <string name="cg_around">التنقل</string>
+    <string name="cg_home">الرئيسية</string>
+    <string name="cg_back">رجوع</string>
+    <string name="cg_open_apps">التطبيقات المفتوحة</string>
+    <string name="cg_not_typing">عندما لا تكتب</string>
+    <string name="cg_last_app">التطبيق السابق</string>
+    <string name="cg_all_apps">كل التطبيقات</string>
+    <string name="cg_notifs">الإشعارات</string>
+    <string name="cg_shade">مرة أخرى للإعدادات السريعة</string>
+    <string name="cg_hand">لوحة التتبع أو الماوس</string>
+    <string name="cg_scroll">التمرير، وتقليب الصفحات</string>
+    <string name="cg_scroll_how">إصبعان، أو العجلة. حرّك بسرعة، ويواصل الانزلاق.</string>
+    <string name="cg_hold">ضغط مطوّل</string>
+    <string name="cg_hold_how">أو انقر بالزر الأيمن</string>
+    <string name="cg_drag">سحب</string>
+    <string name="cg_drag_how">أو اضغط الزر مطولًا</string>
+    <string name="cg_go_home">العودة إلى الكمبيوتر</string>
+    <string name="cg_go_home_how">ادفع للخلف عبر الجانب الذي دخلت منه</string>
+    <string name="cg_sound">الصوت والإضاءة</string>
+    <string name="cg_volume">مستوى الصوت</string>
+    <string name="cg_brightness">السطوع</string>
+    <string name="cg_music">السابق، تشغيل، التالي</string>
+    <string name="cg_dnd">عدم الإزعاج</string>
+    <string name="cg_write">الكتابة</string>
+    <string name="cg_word">حذف كلمة</string>
+    <string name="cg_line">حذف السطر</string>
+    <string name="cg_copy">نسخ، لصق</string>
+    <string name="cg_undo">تراجع</string>
+    <string name="cg_settings">اختصارات لوحة المفاتيح</string>
+    <string name="cg_settings_sub">ما تفعله مفاتيح الكمبيوتر ولوحة التتبع على هذا الهاتف</string>
+</resources>

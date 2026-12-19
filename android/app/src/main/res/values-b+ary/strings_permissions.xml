@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <string name="setup_title">جهّز AirBridge</string>
+    <string name="setup_sub">أعدّ كل شيء دفعة واحدة بخطوات موجّهة. سنشرح كل خطوة قبل حدوثها.</string>
+    <string name="setup_progress">جاهز %1$d من %2$d</string>
+    <string name="setup_done_title">تم إعداد كل شيء</string>
+    <string name="setup_done_sub">لدى AirBridge كل الأذونات التي يحتاج إليها.</string>
+    <string name="setup_review">مراجعة</string>
+    <string name="setup_sheet_title">إليك ما سنعدّه</string>
+    <string name="setup_sheet_intro">سترى بضع نوافذ منبثقة، ثم بعض صفحات إعدادات Android. في كل صفحة، ابحث عن AirBridge وشغّله. تخطَّ أي شيء لا تريده. لا يُشغَّل أي شيء لم تختره.</string>
+    <string name="setup_start">بدء</string>
+    <string name="setup_step">الخطوة %1$d من %2$d</string>
+    <string name="setup_open">فتح الإعدادات</string>
+    <string name="setup_skip">تخطٍّ</string>
+    <string name="setup_what_to_do">ما يجب فعله</string>
+    <string name="setup_quick_title">أذونات سريعة</string>
+    <string name="setup_quick_why">الهاتف وجهات الاتصال وسجلات المكالمات والإشعارات والأجهزة القريبة: للمكالمات وأسماء المتصلين والعثور على الكمبيوتر.</string>
+    <string name="setup_notif_title">الوصول إلى الإشعارات</string>
+    <string name="setup_notif_why">يعرض إشعارات هاتفك ومكالماته على الكمبيوتر.</string>
+    <string name="setup_notif_how">انقر على AirBridge، ثم شغّل الوصول إلى الإشعارات.</string>
+    <string name="setup_usage_why">يلاحظ عندما يُفتح تطبيق دفع، ليتوقف التحكم عن بُعد مؤقتًا من أجله.</string>
+    <string name="setup_usage_how">انقر على AirBridge، ثم شغّل الوصول إلى الاستخدام.</string>
+    <string name="setup_overlay_why">يعرض فقاعة الحافظة فوق التطبيقات الأخرى.</string>
+    <string name="setup_overlay_how">انقر على AirBridge، ثم شغّل “السماح بالعرض فوق التطبيقات الأخرى”.</string>
+    <string name="setup_dnd_why">يتيح للكمبيوتر تشغيل عدم الإزعاج وإيقافه.</string>
+    <string name="setup_dnd_how">انقر على AirBridge، ثم شغّل الوصول إلى عدم الإزعاج.</string>
+    <string name="setup_write_why">يتيح لمفاتيح السطوع في الكمبيوتر تغيير سطوع هذا الهاتف.</string>
+    <string name="setup_write_how">انقر على AirBridge، ثم شغّل “السماح بتعديل إعدادات النظام”.</string>
+    <string name="setup_a11y_why">يتيح للكمبيوتر تحريك المؤشر والنقر والكتابة على هذا الهاتف.</string>
+    <string name="setup_a11y_how">انقر على %1$s، ثم شغّله. هل تريد الكتابة من الكمبيوتر؟ شغّل %2$s أيضًا.</string>
+    <string name="perm_all_done">كل شيء مسموح</string>
+    <string name="perm_all_partial">لا تزال بعض المفاتيح متوقفة</string>
+    <string name="setup_continue">متابعة</string>
+    <string name="setup_optional">اختياري</string>
+    <string name="setup_quick_how">انقر على السماح في كل نافذة منبثقة تظهر.</string>
+    <string name="setup_a11y_find">قد لا يمرّر Android إلى هناك نيابة عنك. إذا لم تره، فمرّر لأسفل حتى “%1$s” (في بعض الهواتف “%2$s”) وابحث عن AirBridge.</string>
+    <string name="setup_a11y_group_a">التطبيقات المثبتة</string>
+    <string name="setup_a11y_group_b">التطبيقات التي تم تنزيلها</string>
+    <string name="setup_label_for">الغرض منه</string>
+    <string name="setup_label_skip">إذا تخطيته</string>
+    <string name="setup_quick_skip">لا يمكن عرض المكالمات أو الرد عليها على الكمبيوتر، ويظهر المتصلون بدون اسم، ولا يستطيع الكمبيوتر العثور على هذا الهاتف بالقرب منه.</string>
+    <string name="setup_notif_skip">لن يعرض الكمبيوتر إشعارات هذا الهاتف، وقد تظهر المكالمات بدون اسم المتصل.</string>
+    <string name="setup_usage_skip">لا يستطيع AirBridge معرفة متى يكون تطبيق بنك أو دفع مفتوحًا. ترفض تلك التطبيقات الدفع أثناء عمل التحكم عن بُعد، لذا قد تُحظر دفعاتك.</string>
+    <string name="setup_overlay_skip">لا يمكن لفقاعة الحافظة الظهور، ولا يُرسل النص المنسوخ إلى الكمبيوتر تلقائيًا.</string>
+    <string name="setup_dnd_skip">لا يستطيع الكمبيوتر تشغيل عدم الإزعاج أو إيقافه لهذا الهاتف.</string>
+    <string name="setup_write_skip">لن تغيّر مفاتيح السطوع في الكمبيوتر سطوع هذا الهاتف.</string>
+    <string name="setup_a11y_skip">لا يستطيع الكمبيوتر تحريك المؤشر أو النقر أو الكتابة على هذا الهاتف، لذا يبقى التحكم عن بُعد متوقفًا.</string>
+    <string name="adv_title">متقدم</string>
+    <string name="adv_sub">نصائح للهواتف التي تغلق AirBridge باستمرار في الخلفية</string>
+</resources>

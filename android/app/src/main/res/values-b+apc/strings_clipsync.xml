@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/apc.json: change those. -->
+<resources>
+    <string name="cs_cant_read">تعذّرت قراءة الحافظة. افتح AirBridge وحاول مرة أخرى.</string>
+    <string name="cs_no_text">لا يوجد نص في الحافظة</string>
+    <string name="cs_too_large">الحافظة أكبر من أن تتزامن (الحد الأقصى 512 KB)</string>
+    <string name="cs_copied_to">نُسخ إلى %1$s</string>
+    <string name="cs_text_too_large">النص أكبر من أن يُرسل (الحد الأقصى 512 KB)</string>
+    <plurals name="cs_copied_n">
+        <item quantity="zero">لم يُنسخ إلى أي جهاز</item>
+        <item quantity="one">نُسخ إلى جهاز واحد</item>
+        <item quantity="two">نُسخ إلى جهازين</item>
+        <item quantity="few">نُسخ إلى %1$d أجهزة</item>
+        <item quantity="many">نُسخ إلى %1$d جهازًا</item>
+        <item quantity="other">نُسخ إلى %1$d جهاز</item>
+    </plurals>
+</resources>

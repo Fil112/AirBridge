@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/apc.json: change those. -->
+<resources>
+    <string name="xf_device">جهاز</string>
+    <string name="xf_failed_detail">فشل: %1$s</string>
+    <string name="xf_cant_read">تعذّرت قراءة الملف (%1$s)</string>
+    <string name="xf_wfd_setup">جارٍ إعداد اتصال Wi-Fi مباشر…</string>
+    <string name="xf_no_answer">لا إجابة من %1$s</string>
+    <string name="xf_no_space">لا توجد مساحة على %1$s</string>
+    <string name="xf_rejected">مرفوض (%1$s)</string>
+    <string name="xf_changed">تغيّر %1$s أثناء الإرسال</string>
+    <string name="xf_stopped">توقف %1$s عن الاستجابة</string>
+    <string name="xf_no_confirm">لا تأكيد من %1$s</string>
+    <string name="xf_cant_save">تعذّر على %1$s حفظ الملفات</string>
+    <string name="xf_failed_word">فشل</string>
+    <string name="xf_send_failed">فشل الإرسال إلى %1$s</string>
+    <string name="xf_no_space_in">لا توجد مساحة كافية لاستلام الملفات من %1$s</string>
+    <string name="xf_ended_early">انتهى النقل مبكرًا</string>
+    <string name="xf_interrupted">انقطع: انقطع اتصال %1$s</string>
+    <string name="xf_cancelled_by">ألغاه %1$s</string>
+    <string name="xf_in_failed">فشل النقل من %1$s</string>
+    <string name="xf_received_from">تم الاستلام من %1$s</string>
+    <string name="xfer_tap_open">انقر للفتح</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/arz.json: change those. -->
+<resources>
+    <string name="aw_this_phone">هذا الهاتف</string>
+    <string name="aw_cant_read_one">تعذّرت قراءة الملف</string>
+    <string name="aw_cant_read_some">تعذّرت قراءة بعض الملفات</string>
+    <string name="aw_stop">إيقاف</string>
+    <string name="aw_join_wifi">انضم إلى شبكة Wi-Fi</string>
+    <string name="aw_join_wifi_sub">اربط هذا الهاتف بشبكة Wi-Fi، أو شغّل نقطة الاتصال فيه واربط الهاتف الآخر بها.</string>
+    <string name="aw_wifi_settings">فتح إعدادات Wi-Fi</string>
+    <string name="aw_start_failed">تعذّر بدء AirWeb</string>
+    <string name="aw_start_failed_sub">قد يكون تطبيق آخر يستخدم منافذ الشبكة. حاول مرة أخرى.</string>
+    <string name="aw_try_again">حاول مرة أخرى</string>
+    <string name="aw_files_to_send">شاركه هذا الهاتف</string>
+    <string name="aw_nothing_added">لم يُضف شيء</string>
+    <string name="aw_nothing_added_sub">يمكن لكل المتصلين إضافة ملفات أيضًا. أضف بعضها هنا لمشاركتها.</string>
+    <string name="aw_downloaded_ago">تم التنزيل: %1$s</string>
+    <string name="aw_remove">إزالة %1$s</string>
+    <string name="aw_received">أضافها آخرون</string>
+    <string name="aw_nothing_yet">لا شيء بعد</string>
+    <string name="aw_nothing_yet_sub">الملفات التي يضيفها الآخرون تظهر هنا وفي %1$s.</string>
+    <string name="aw_tap_to_open">انقر للفتح</string>
+    <string name="aw_didnt_finish">لم يكتمل</string>
+    <string name="aw_receiving_pct">جارٍ الاستلام · %1$d%%</string>
+    <string name="aw_link_copied">تم نسخ الرابط</string>
+    <string name="aw_copy_link">نسخ الرابط</string>
+    <string name="aw_instructions">على الهاتف الآخر، امسح هذا بالكاميرا وافتح الرابط. يجب أن يكون الهاتفان على شبكة Wi-Fi نفسها، أو اربطه بنقطة الاتصال في هذا الهاتف.</string>
+    <string name="aw_another_address">استخدام عنوان آخر</string>
+    <string name="aw_qr_desc">رمز QR لرابط AirWeb</string>
+    <string name="aw_no_app">لا يوجد تطبيق يمكنه فتح هذا الملف</string>
+    <string name="aw_add_files">إضافة ملفات</string>
+    <string name="aw_connected_none">لم يتصل أحد بعد</string>
+    <string name="aw_connected_none_sub">كل من ينضم يرى الملفات نفسها ويمكنه الإضافة أو التنزيل.</string>
+    <string name="aw_from">من %1$s</string>
+    <string name="aw_stop_sharing">إيقاف مشاركة %1$s</string>
+    <string name="aw_not_shared">غير مُشارَك</string>
+    <plurals name="aw_connected">
+        <item quantity="zero">لا توجد أجهزة متصلة</item>
+        <item quantity="one">جهاز واحد متصل</item>
+        <item quantity="two">جهازان متصلان</item>
+        <item quantity="few">%d أجهزة متصلة</item>
+        <item quantity="many">%d جهازًا متصلًا</item>
+        <item quantity="other">%d جهاز متصل</item>
+    </plurals>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <string name="pn_listener_name">إشعارات AirBridge</string>
+    <string name="pn_section">الإشعارات والمكالمات</string>
+    <string name="pn_notifs_title">إظهار إشعارات الهاتف على أجهزة الكمبيوتر</string>
+    <string name="pn_notifs_sub">شاهدها ورد عليها وامسحها من جهاز Mac أو الكمبيوتر المقترن. تذهب إلى أجهزتك فقط، مشفّرة.</string>
+    <string name="pn_access_off_title">الوصول إلى الإشعارات متوقف</string>
+    <string name="pn_access_off_sub">شغّل “%1$s” في إعدادات النظام. إذا كان المفتاح رماديًا، فافتح معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة أولًا، ثم حاول مرة أخرى.</string>
+    <string name="pn_app_info">معلومات التطبيق</string>
+    <string name="pn_access_dialog_title">الإشعارات على أجهزة الكمبيوتر</string>
+    <string name="pn_access_dialog_body">سيقرأ AirBridge الإشعارات على هذا الهاتف ويعرضها على أجهزة الكمبيوتر التي أقرنتها، لتتمكن من الرد عليها أو مسحها هناك.\n\nتُرسل فقط إلى أجهزتك المقترنة، مشفّرة، ولا تُرفع إلى أي مكان أبدًا. لا يُرسل أي شيء أثناء إيقاف هذا المفتاح.\n\nفي الشاشة التالية، شغّل “%1$s”. إذا كان المفتاح رماديًا، فعُد، وافتح معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، وحاول مرة أخرى.</string>
+    <string name="pn_continue">متابعة</string>
+    <string name="pn_apps_title">التطبيقات</string>
+    <string name="pn_apps_all">كل التطبيقات</string>
+    <plurals name="pn_apps_muted">
+        <item quantity="zero">لا توجد تطبيقات مخفية</item>
+        <item quantity="one">تطبيق واحد مخفي</item>
+        <item quantity="two">تطبيقان مخفيان</item>
+        <item quantity="few">%1$d تطبيقات مخفية</item>
+        <item quantity="many">%1$d تطبيقًا مخفيًا</item>
+        <item quantity="other">%1$d تطبيق مخفي</item>
+    </plurals>
+    <string name="pn_apps_header">الإشعارات من التطبيقات المفعّلة تصل إلى أجهزة الكمبيوتر. التطبيقات التي نشرت مؤخرًا تأتي أولًا.</string>
+    <string name="pn_apps_loading">جارٍ تحميل التطبيقات…</string>
+    <string name="pn_private_hint">عندما تخفي شاشة القفل المحتوى الحساس، تنتظر الإشعارات حتى تفتح قفل الهاتف.</string>
+    <string name="pn_calls_title">المكالمات على الكمبيوتر</string>
+    <string name="pn_calls_sub">شاهد من يتصل، ثم رد أو ارفض أو أنهِ المكالمة من الكمبيوتر. يبقى صوت المكالمة على هاتفك.</string>
+    <string name="pn_calls_dialog_body">لعرض المكالمات والرد عليها أو إنهائها، يحتاج AirBridge إلى إذن الهاتف. جهات الاتصال اختيارية وتُستخدم فقط لعرض الأسماء للأرقام.\n\nتبقى المكالمة نفسها على هاتفك: تحدث عبر مكبر صوته أو سماعة الأذن أو سماعة بلوتوث. لا يسمح Android للتطبيقات بنقل صوت المكالمة إلى كمبيوتر.\n\nتُرسل تفاصيل المكالمات إلى أجهزتك المقترنة فقط، مشفّرة.</string>
+    <string name="pn_calls_limited_title">إذن الهاتف متوقف</string>
+    <string name="pn_calls_limited_sub">تصل إلى الكمبيوتر فقط المكالمات التي يعرضها تطبيق الهاتف في إشعار، وقد لا يعمل الرد. اسمح بإذن الهاتف في أذونات التطبيق.</string>
+</resources>

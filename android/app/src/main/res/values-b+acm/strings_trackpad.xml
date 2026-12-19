@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/acm.json: change those. -->
+<resources>
+    <string name="tp_mode_trackpad">لوحة التتبع</string>
+    <string name="tp_mode_keyboard">لوحة المفاتيح</string>
+    <string name="tp_mode_screen">الشاشة</string>
+    <string name="tp_controlled_by">يتحكم فيه %1$s</string>
+    <string name="tp_not_connected_to">غير متصل بـ %1$s</string>
+    <string name="tp_no_computer">لا يوجد كمبيوتر متصل</string>
+    <string name="tp_controlled_body">يتحكم %1$s في هذا الهاتف، لذا لا يستطيع هذا الهاتف التحكم فيه بالمقابل.</string>
+    <string name="tp_stop_controlled">إيقاف التحكم بهذا الهاتف</string>
+    <string name="tp_not_connected_body">افتح AirBridge على %1$s وتأكد أن كليهما على شبكة Wi-Fi نفسها. يُرسل الإدخال فقط أثناء الاتصال.</string>
+    <string name="tp_no_computer_body">اربط كمبيوترًا من الشاشة الرئيسية في AirBridge.</string>
+    <string name="tp_help_phone">انقر للنقر · اضغط مطولًا ثم حرّك للسحب · إصبعان للتمرير\nمن ثلاثة إلى خمسة أصابع: اسحب لأعلى للتطبيقات الأخيرة، ولأسفل للإشعارات، وجانبيًا للتطبيق السابق، واقرص لكل التطبيقات، وباعد للشاشة الرئيسية</string>
+    <string name="tp_help_computer">انقر للنقر · نقرة بإصبعين للنقر بالزر الأيمن · اضغط مطولًا ثم حرّك للسحب · اضغط بقوة للنقر القوي\nإصبعان: التمرير، والقرص للتكبير · من ثلاثة إلى خمسة أصابع: اسحب لأعلى لـ Mission Control، ولأسفل لـ App Exposé، ويسارًا / يمينًا للمساحات · أربعة أو خمسة: اقرص لـ Launchpad، وباعد لسطح المكتب</string>
+    <string name="tp_os_took_touch">استولى هاتفك على تلك اللمسة لنفسه</string>
+    <string name="tp_os_took_touch_body">يستخدم AirBridge أربعة وخمسة أصابع. إذا كانت محجوزة أيضًا، فابحث في الإعدادات عن “ثلاثة أصابع” وأوقف إيماءات لقطة الشاشة وتقسيم الشاشة.</string>
+    <string name="tp_open_settings">فتح الإعدادات</string>
+    <string name="tp_dont_show">عدم الإظهار مرة أخرى</string>
+    <string name="tp_used_by">يستخدمه %1$s</string>
+    <string name="tp_firm">ضغط قوي</string>
+    <string name="tp_firm_desc">ضغط قوي للنقر القوي</string>
+    <string name="tp_natural">التمرير الطبيعي</string>
+    <string name="tp_natural_desc">التمرير الطبيعي</string>
+    <string name="tp_hide_kb">إخفاء لوحة المفاتيح</string>
+    <string name="tp_show_kb">إظهار لوحة المفاتيح</string>
+    <string name="tp_full_screen">ملء الشاشة</string>
+    <string name="tp_exit_full_screen">الخروج من ملء الشاشة</string>
+    <string name="tp_exit_full_short">خروج</string>
+    <string name="tp_layout_hybrid">الصورة مع لوحة التتبع</string>
+    <string name="tp_layout_rails">الصورة مع الاختصارات</string>
+    <string name="tp_close">إغلاق</string>
+    <string name="tp_chip_desc">%1$s. انقر لاختيار جهاز</string>
+    <string name="tp_controlling">التحكم في %1$s</string>
+    <string name="tp_no_device">لا يوجد جهاز</string>
+    <string name="tp_none_paired">لا توجد أجهزة كمبيوتر أو هواتف مقترنة بعد. أقرن واحدًا من الشاشة الرئيسية في AirBridge.</string>
+    <string name="tp_controlling_this">يتحكم في هذا الهاتف</string>
+    <string name="tp_needs_service">شغّل AirBridge Universal Control عليه</string>
+    <string name="tp_offline">غير متصل</string>
+    <string name="tp_selected">محدد</string>
+    <string name="tp_toggle_desc">%1$s، %2$s</string>
+    <string name="tp_on">مفعّل</string>
+    <string name="tp_off">متوقف</string>
+</resources>
