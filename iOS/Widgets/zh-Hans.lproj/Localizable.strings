@@ -1,0 +1,8 @@
+"AirBridge Trackpad" = "AirBridge 触控板";
+"Content" = "内容";
+"Opens AirBridge and sends what you copied to your devices." = "打开 AirBridge，并将你复制的内容发送到你的设备。";
+"Opens AirBridge as a trackpad for your computer." = "将 AirBridge 作为电脑的触控板打开。";
+"Send ${content} with AirBridge" = "用 AirBridge 发送 ${content}";
+"Send Clipboard" = "发送剪贴板";
+"Send Clipboard with AirBridge" = "用 AirBridge 发送剪贴板";
+"Sends what you copied to the computers and phones AirBridge is connected to." = "将你复制的内容发送到 AirBridge 已连接的电脑和手机。";
