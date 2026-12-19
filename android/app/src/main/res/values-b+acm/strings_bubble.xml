@@ -2,8 +2,8 @@
 <!-- Made by tools/i18n/build.py from values-ar and i18n/android/acm.json: change those. -->
 <resources>
     <string name="bubble_locked">تم قفل موضع الفقاعة</string>
-    <string name="bubble_hidden">الفقاعة مخفية. أعد تفعيلها في إعدادات AirBridge.</string>
-    <string name="bubble_pending">لم تُرسل الحافظة بعد. انقر للإرسال.</string>
+    <string name="bubble_hidden">الفقاعة مخفية. رجعها من إعدادات AirBridge.</string>
+    <string name="bubble_pending">الحافظة بعد ما اندزت. دوس حتى تدز.</string>
     <string name="bubble_send">إرسال الحافظة</string>
     <string name="bubble_control">التحكم في جهاز</string>
     <string name="bubble_move">نقل الفقاعة</string>
