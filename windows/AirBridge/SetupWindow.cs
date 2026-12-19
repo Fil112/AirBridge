@@ -242,7 +242,7 @@ namespace AirBridge
             {
                 if (App.Peers?.PairingUri is string uri)
                 {
-                    var qr = new Image { Source = UiKit.RenderQr(uri, 6), Width = 196, Height = 196 };
+                    var qr = new Image { Source = UiKit.RenderQr(uri, 6), Width = 196, Height = 196, FlowDirection = FlowDirection.LeftToRight };
                     RenderOptions.SetBitmapScalingMode(qr, BitmapScalingMode.HighQuality);
                     p.Children.Add(new Border { Background = Brushes.White, CornerRadius = new CornerRadius(12), Padding = new Thickness(10), Margin = new Thickness(0, 16, 0, 0), HorizontalAlignment = HorizontalAlignment.Center, Child = qr });
                 }

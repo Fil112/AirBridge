@@ -164,7 +164,7 @@
                         </Grid.ColumnDefinitions>
                         <Border Background="White" CornerRadius="10" Padding="6">
                             <Grid Width="148" Height="148">
-                                <Image x:Name="QrCodeImage" RenderOptions.BitmapScalingMode="HighQuality"
+                                <Image x:Name="QrCodeImage" FlowDirection="LeftToRight" RenderOptions.BitmapScalingMode="HighQuality"
                                        AutomationProperties.Name="{w:T 'Pairing QR code'}"/>
                                 <TextBlock x:Name="QrPlaceholder" Text="{w:T 'Starting…'}" Foreground="#45454C" FontSize="12"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
