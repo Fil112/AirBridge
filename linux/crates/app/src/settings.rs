@@ -5,6 +5,10 @@ use std::path::{Path, PathBuf};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Settings {
+    /// Paired devices that said they are a TV (`hello.form` = "tv", protocol §3.1, #52), by id: shown as a TV while offline
+    /// too. Their plat stays "android", so nothing else treats them differently.
+    #[serde(default)]
+    pub tv_peers: Vec<String>,
     /// The first-run guide was shown (finished or skipped).
     #[serde(default)]
     pub setup_shown: bool,
@@ -127,6 +131,7 @@ fn yes() -> bool {
 impl Default for Settings {
     fn default() -> Self {
         Settings {
+            tv_peers: Vec::new(),
             setup_shown: false,
             firewall_opened: false,
             capture_keyboard: true,
@@ -158,6 +163,32 @@ impl Default for Settings {
 
 pub fn path(dir: &Path) -> PathBuf {
     dir.join("settings.json")
+}
+
+/// The TV list, read once and kept in step with what is saved.
+fn tvs() -> &'static std::sync::Mutex<std::collections::HashSet<String>> {
+    static TVS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<String>>> = std::sync::OnceLock::new();
+    TVS.get_or_init(|| std::sync::Mutex::new(load(&net::store::default_dir()).tv_peers.into_iter().collect()))
+}
+
+/// A device said (in its hello) whether it is a TV: remember it by id.
+pub fn note_form(id: &str, form: Option<&str>) {
+    let tv = form == Some("tv");
+    let mut set = tvs().lock().unwrap_or_else(|e| e.into_inner());
+    if set.contains(id) == tv {
+        return;
+    }
+    if tv { set.insert(id.to_string()); } else { set.remove(id); }
+    let dir = net::store::default_dir();
+    let mut s = load(&dir);
+    s.tv_peers = set.iter().cloned().collect();
+    s.tv_peers.sort();
+    save(&dir, &s);
+}
+
+/// The device with this id said it is a TV.
+pub fn is_tv(id: &str) -> bool {
+    tvs().lock().unwrap_or_else(|e| e.into_inner()).contains(id)
 }
 
 pub fn load(dir: &Path) -> Settings {
