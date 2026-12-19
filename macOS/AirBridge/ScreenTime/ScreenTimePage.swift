@@ -925,7 +925,7 @@ private struct DeviceLine: View {
         let on = model.device == d.id
         Button { withAnimation(.easeOut(duration: 0.2)) { model.device = on ? nil : d.id } } label: {
             HStack(spacing: 12) {
-                Image(systemName: Fmt.symbol(platform: d.platform))
+                Image(systemName: DeviceForm.isTV(d.id) ? "tv" : Fmt.symbol(platform: d.platform))
                     .font(.system(size: 14))
                     .foregroundStyle(Ink.secondary)
                     .frame(width: 34, height: 34)

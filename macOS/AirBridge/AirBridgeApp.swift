@@ -479,7 +479,25 @@ struct AirBridgeApp: App {
     }
 }
 
-func platformIcon(_ plat: String) -> String {
+/// Paired devices that said they are a TV (`hello.form` / mDNS `form` = "tv", protocol §3.1, #52), by id, so they show as a
+/// TV while offline too. `plat` stays "android" for them, so nothing else treats them differently.
+nonisolated enum DeviceForm {
+    private static let key = "tvPeers"
+    static func note(_ id: String, form: String?) {
+        let tv = form == "tv"
+        var s = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
+        guard s.contains(id) != tv else { return }
+        if tv { s.insert(id) } else { s.remove(id) }
+        UserDefaults.standard.set(Array(s), forKey: key)
+    }
+    static func isTV(_ id: String?) -> Bool {
+        guard let id, !id.isEmpty else { return false }
+        return (UserDefaults.standard.stringArray(forKey: key) ?? []).contains(id)
+    }
+}
+
+func platformIcon(_ plat: String, id: String? = nil) -> String {
+    if DeviceForm.isTV(id) { return "tv" }
     switch plat {
     case "android", "ios": return "iphone"
     case "macos": return "laptopcomputer"
@@ -488,7 +506,8 @@ func platformIcon(_ plat: String) -> String {
     }
 }
 
-func platformName(_ plat: String) -> String {
+func platformName(_ plat: String, id: String? = nil) -> String {
+    if DeviceForm.isTV(id) { return "Android TV" }
     switch plat {
     case "android": return "Android"
     case "ios": return "iOS"
@@ -745,7 +764,7 @@ struct MenuView: View {
             if showMirrorPick && connectedPhones.count > 1 {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(connectedPhones) { p in
-                        Button { showMirrorPick = false; mirror(p) } label: { Label(p.name, systemImage: "iphone.gen3") }
+                        Button { showMirrorPick = false; mirror(p) } label: { Label(p.name, systemImage: DeviceForm.isTV(p.id) ? "tv" : "iphone.gen3") }
                     }
                 }
                 .buttonStyle(MenuRowButtonStyle())
@@ -806,13 +825,15 @@ struct MenuView: View {
     private var actionBar: some View {
         HStack(spacing: Theme.sm) {
             let phones = connectedPhones
+            // Only TVs connected (#52): say TV.
+            let tvs = !phones.isEmpty && phones.allSatisfy { DeviceForm.isTV($0.id) }
             Button {
                 if phones.count == 1, let p = phones.first { mirror(p) } else { showMirrorPick.toggle() }
-            } label: { ActionTile(title: tr("Mirror phone"), icon: "iphone.gen3") }
+            } label: { ActionTile(title: tvs ? tr("Mirror TV") : tr("Mirror phone"), icon: tvs ? "tv" : "iphone.gen3") }
                 .buttonStyle(.plain)
                 .disabled(phones.isEmpty)
                 .opacity(phones.isEmpty ? 0.45 : 1)
-                .help(phones.isEmpty ? tr("Connect a phone to mirror it") : tr("Show your phone's screen in a window"))
+                .help(phones.isEmpty ? tr("Connect a phone to mirror it") : (tvs ? tr("Show the TV's screen in a window") : tr("Show your phone's screen in a window")))
             Button { AirWebWindow.shared.show() } label: { ActionTile(title: "AirWeb", icon: "qrcode.viewfinder") }
                 .buttonStyle(.plain)
                 .help(tr("Send files to a phone or computer without the app"))
@@ -998,7 +1019,7 @@ struct MenuView: View {
             : nil
         return HStack(spacing: 10) {
             ZStack(alignment: .bottomTrailing) {
-                Image(systemName: platformIcon(d.plat))
+                Image(systemName: platformIcon(d.plat, id: d.id))
                     .font(.system(size: 18))
                     .frame(width: 28, height: 28)
                     .foregroundStyle(d.connected ? .primary : .secondary)
@@ -1113,10 +1134,10 @@ struct MenuView: View {
             }
             ForEach(model.hosts) { h in
                 HStack(spacing: 10) {
-                    Image(systemName: platformIcon(h.plat)).frame(width: 28)
+                    Image(systemName: platformIcon(h.plat, id: h.id)).frame(width: 28)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(h.name).lineLimit(1)
-                        Text(h.status ?? platformName(h.plat)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                        Text(h.status ?? platformName(h.plat, id: h.id)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
                     }
                     Spacer()
                     Button(tr("Pair")) { PeerManager.shared.pairConfirm(hostId: h.id) }
@@ -1390,7 +1411,7 @@ struct TargetSelectionView: View {
                 ForEach(targets) { peer in
                     let on = chosen.contains(peer.id)
                     HStack {
-                        Image(systemName: platformIcon(peer.platform))
+                        Image(systemName: platformIcon(peer.platform, id: peer.id))
                         Text(peer.name)
                         Spacer()
                         if picking {

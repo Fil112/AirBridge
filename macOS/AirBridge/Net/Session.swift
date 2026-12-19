@@ -391,6 +391,7 @@ nonisolated final class Session: @unchecked Sendable {
         remoteNonce = nonce
         peerName = String((msg.str("name") ?? "Unknown").prefix(100))
         peerPlat = String((msg.str("plat") ?? "").prefix(20))
+        DeviceForm.note(id, form: msg.str("form"))
         peerHw = msg.str("hw").map { String($0.prefix(64)) }.flatMap { $0.isEmpty ? nil : $0 }
         peerCaps = Set((msg["caps"] as? [Any])?.compactMap { $0 as? String } ?? [])
         if let screen = msg["screen"] as? [String: Any] {
