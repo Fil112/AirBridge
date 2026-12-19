@@ -13,6 +13,7 @@ mod words;
 #[cfg(target_os = "linux")]
 mod iphone;
 mod instance;
+mod langsearch;
 #[cfg(target_os = "linux")]
 mod tray;
 #[cfg(target_os = "linux")]
