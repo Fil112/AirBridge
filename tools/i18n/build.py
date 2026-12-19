@@ -147,6 +147,14 @@ for d, base in DIALECTS.items():
         x = re.sub(r'<plurals name="([^"]+)"[^>]*>.*?</plurals>', many, x, flags=re.S)
         x = x.replace('<resources', f'<!-- Made by tools/i18n/build.py from values-{base} and i18n/android/{d}.json: change those. -->\n<resources', 1)
         io.open(f'{out}/{os.path.basename(f)}', 'w', encoding='utf-8', newline='').write(x)
+    # Each variant of values-<base> too (values-ar-television on a TV…): Modern Standard Arabic there, as Android won't fall back to it.
+    for vdir in sorted(glob.glob(f'{RES}/values-{base}-*')):
+        q = vdir[len(f'{RES}/values-{base}-'):]
+        vout = f'{RES}/values-b+{d}-{q}'; os.makedirs(vout, exist_ok=True)
+        for f in glob.glob(f'{vout}/*.xml'): os.remove(f)
+        for f in sorted(glob.glob(f'{vdir}/*.xml')):
+            x = io.open(f, encoding='utf-8').read().replace('<resources', f'<!-- Made by tools/i18n/build.py from values-{base}-{q}: change that. -->\n<resources', 1)
+            io.open(f'{vout}/{os.path.basename(f)}', 'w', encoding='utf-8', newline='').write(x)
     unknown = sorted(set(mine) - used)
     assert not unknown, f'{path}: not in values-{base}: {unknown[:5]}'
     print(f'Android {d}', len(used), 'of its own')
