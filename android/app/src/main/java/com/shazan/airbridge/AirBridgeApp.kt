@@ -19,6 +19,7 @@ class AirBridgeApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Identity.init(this)
+        if (com.shazan.airbridge.app.Tv.isTv(this)) com.shazan.airbridge.connection.session.Protocol.form = "tv"
         PairStore.init(this)
         com.shazan.airbridge.control.target.ControlGuide.decide(this, usedBefore = !PairStore.isEmpty())
         Notifs.init(this)

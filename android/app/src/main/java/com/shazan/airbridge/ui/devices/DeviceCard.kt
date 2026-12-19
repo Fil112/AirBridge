@@ -81,11 +81,11 @@ internal fun DeviceCard(
             Modifier.fillMaxWidth().padding(start = Dimens.md, top = Dimens.md, bottom = Dimens.md, end = Dimens.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PlatformAvatar(peer.plat)
+            PlatformAvatar(peer.plat, form = peer.form)
             Spacer(Modifier.width(Dimens.md))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.xs)) {
                 Text(peer.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${platformLabel(peer.plat)} · ${if (peer.via == "nearby") "Nearby" else "Wi-Fi"}",
+                Text("${platformLabel(peer.plat, peer.form)} · ${if (peer.via == "nearby") "Nearby" else "Wi-Fi"}",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     StatusChip(label, tone, modifier = Modifier.weight(1f, fill = false))
