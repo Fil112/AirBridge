@@ -20,6 +20,7 @@ namespace AirBridge
         {
             ("", ""), ("en", "English"), ("hi", "हिन्दी"), ("bn", "বাংলা"), ("ta", "தமிழ்"), ("te", "తెలుగు"),
             ("mr", "मराठी"), ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("ru", "Русский"), ("ko", "한국어"),
+            ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"),
         };
 
         private static Dictionary<string, string>? _list;
@@ -39,11 +40,21 @@ namespace AirBridge
             get
             {
                 string c = UiSettings.Language;
-                if (c.Length == 0) c = CultureInfo.InstalledUICulture.TwoLetterISOLanguageName is var w && Choices.Any(x => x.Code == CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName : w;
+                if (c.Length == 0) c = FromCulture(CultureInfo.InstalledUICulture) is var w && Choices.Any(x => x.Code == FromCulture(CultureInfo.CurrentUICulture)) ? FromCulture(CultureInfo.CurrentUICulture) : w;
                 return Choices.Any(x => x.Code == c) ? c : "en";
             }
         }
 
+        /// <summary>The list for a Windows language: "de-IN" is "de"; Chinese goes by its script (zh-TW, zh-HK and zh-MO are
+        /// Traditional, zh-CN and zh-SG Simplified).</summary>
+        private static string FromCulture(CultureInfo c)
+        {
+            if (c.TwoLetterISOLanguageName != "zh") return c.TwoLetterISOLanguageName;
+            for (var p = c; p.Name.Length > 0; p = p.Parent)
+                if (p.Name is "zh-Hant" or "zh-CHT") return "zh-Hant";
+                else if (p.Name is "zh-Hans" or "zh-CHS") return "zh-Hans";
+            return c.Name.EndsWith("-TW") || c.Name.EndsWith("-HK") || c.Name.EndsWith("-MO") ? "zh-Hant" : "zh-Hans";
+        }
         private static Dictionary<string, string> List()
         {
             string c = Code;
@@ -71,9 +82,9 @@ namespace AirBridge
             var d = List();
             // One translation for "this PC" and "this Mac", for "Send Files…" and "Send files".
             if (d.Count == 0 || !d.TryGetValue(Regex.Replace(english, @"\b([Tt])his (PC|Mac|iPhone)\b", "$1his computer").TrimEnd('.', '…').Trim().ToLowerInvariant(), out var t)) return english;
-            string bare = t.TrimEnd('.', '…', '।');
+            string bare = t.TrimEnd('.', '…', '।', '。');
             if (english.EndsWith('…')) return bare + "…";
-            return english.EndsWith('.') ? (t.Length > bare.Length && !t.EndsWith('…') ? t : bare + (Code is "hi" or "bn" ? "।" : ".")) : bare;
+            return english.EndsWith('.') ? (t.Length > bare.Length && !t.EndsWith('…') ? t : bare + (Code is "hi" or "bn" ? "।" : Code.StartsWith("zh") ? "。" : ".")) : bare;
         }
     }
 
