@@ -21,6 +21,8 @@ final class Language: ObservableObject {
         ("", ""), ("en", "English"), ("hi", "हिन्दी"), ("bn", "বাংলা"), ("ta", "தமிழ்"), ("te", "తెలుగు"),
         ("mr", "मराठी"), ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("ru", "Русский"), ("ko", "한국어"),
         ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("ar", "العربية"),
+        // The spoken Arabics (ISO 639-3): only when picked here; a system set to Arabic in any country gets "ar".
+        ("arz", "العربية (مصري)"), ("apc", "العربية (شامي)"), ("ary", "العربية (الدارجة)"), ("afb", "العربية (خليجي)"), ("acm", "العربية (عراقي)"),
     ]
     @Published var chosen: String = Words.chosen {
         didSet {
@@ -45,8 +47,9 @@ nonisolated enum Words {
 
     static var chosen: String { SharedKeychain.string(service: chosenKey, account: "app") ?? "" }
 
-    /// Arabic reads right to left.
-    static var rtl: Bool { code == "ar" }
+    /// Arabic, Modern Standard and spoken, reads right to left.
+    static let rightToLeft: Set<String> = ["ar", "arz", "apc", "ary", "afb", "acm"]
+    static var rtl: Bool { rightToLeft.contains(code) }
 
     static var code: String {
         let c = chosen
