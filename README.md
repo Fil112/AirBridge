@@ -18,6 +18,15 @@ Everything goes over your own Wi-Fi. There's no account, no cloud, and nothing i
 
 ## Download
 
+<p align="center">
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Android.apk"><img src="docs/download/android.png" width="280" alt="Get it for Android"></a>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Windows-x64.exe"><img src="docs/download/windows.png" width="280" alt="Download for Windows"></a>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-macOS.dmg"><img src="docs/download/macos.png" width="280" alt="Download for macOS"></a>
+  <br>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Linux-x86_64.AppImage"><img src="docs/download/linux.png" width="280" alt="Download for Linux"></a>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-iOS-unsigned.ipa"><img src="docs/download/iphone.png" width="280" alt="Get it for iPhone and iPad"></a>
+</p>
+
 | | | First time you open it |
 |---|---|---|
 | **Android** | [APK](https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Android.apk) | Allow installs from your browser if it asks. If Play Protect blocks it, see below |
