@@ -87,3 +87,11 @@ strings('iOS/AirBridge', 'InfoPlist', 'iPhone', 'iphone')
 strings('iOS/AirBridge', 'Localizable', 'iPhone', 'iphoneIntents')
 strings('iOS/AirBridge', 'AppShortcuts', 'iPhone', 'siri')
 strings('iOS/Widgets', 'Localizable', 'iPhone', 'iphoneIntents')
+
+# The language picker's search (i18n/languages.json): every language's own name, its name in each of ours and the ways people
+# type it, the same for every app. The note at its top stays behind.
+langs = {k: v for k, v in json.load(io.open('i18n/languages.json', encoding='utf-8')).items() if not k.startswith('_')}
+for out in ('android/app/src/main/assets/languages.json', 'macOS/Widgets/Shared/Language/Languages.json', 'iOS/Common/Language/Languages.json',
+            'windows/AirBridge/Languages.json', 'linux/crates/app/assets/languages.json'):
+    json.dump(langs, io.open(out, 'w', encoding='utf-8', newline=''), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+print('Languages', len(langs), 'for the picker\'s search')
