@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -75,6 +76,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shazan.airbridge.control.trackpad.Tp
@@ -359,7 +361,8 @@ fun RemoteKeyboard(
 
     BoxWithConstraints(modifier.background(Tp.KeyboardBg).padding(horizontal = PAD_H.dp, vertical = PAD_V.dp)) {
     val dense = (maxHeight - (GAP * 5).dp) / 6 < DENSE_ROW
-    CompositionLocalProvider(LocalDense provides dense) {
+    // A keyboard is a physical layout: esc on the left and the arrows as printed, also when the app reads right to left.
+    CompositionLocalProvider(LocalDense provides dense, LocalLayoutDirection provides LayoutDirection.Ltr) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(GAP.dp)) {
         KeyRow {
             // esc in the corner where it belongs; the media / F-keys switch sits at the far end, by lock.

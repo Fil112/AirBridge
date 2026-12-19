@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tk_turn_on_typing">شغّل "%1$s" للكتابة من الكمبيوتر</string>
+    <string name="tk_tap_field">انقر على حقل نص في الهاتف للكتابة فيه</string>
+</resources>

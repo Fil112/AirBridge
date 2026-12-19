@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="promirror_notif_title">تشغيل تصحيح الأخطاء اللاسلكي</string>
+    <string name="promirror_notif_text">انقر لفتح خيارات المطور من أجل الانعكاس الاحترافي</string>
+</resources>
