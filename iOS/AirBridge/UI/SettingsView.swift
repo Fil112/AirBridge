@@ -13,6 +13,8 @@ struct SettingsView: View {
     @State private var muted: [String] = []
     @ObservedObject private var language = Language.shared
     @State private var clips = 0
+    /// Test hook: `-AirBridgeLanguage <search>` opens Settings › Language with that search typed (with `-AirBridgeTab 3`).
+    @State private var testLanguageQuery = UserDefaults.standard.string(forKey: "AirBridgeLanguage")
 
     var body: some View {
         NavigationStack {
@@ -26,8 +28,8 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Picker(tr("Language"), selection: $language.chosen) {
-                        ForEach(Language.choices, id: \.code) { Text(Language.name($0.code)).tag($0.code) }
+                    NavigationLink { LanguagePickerView() } label: {
+                        LabeledContent(tr("Language"), value: Language.name(language.chosen))
                     }
                 }
 
@@ -124,6 +126,9 @@ struct SettingsView: View {
             .tint(Ink.toggleOn)
             .navigationTitle(tr("Settings"))
             .onAppear { name = model.deviceName; muted = NotifCenter.mutedApps; clips = Surfaces.clipCount }
+            .navigationDestination(isPresented: Binding(get: { testLanguageQuery != nil }, set: { if !$0 { testLanguageQuery = nil } })) {
+                LanguagePickerView(query: testLanguageQuery ?? "")
+            }
         }
     }
 
