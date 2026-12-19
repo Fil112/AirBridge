@@ -47,6 +47,9 @@ async fn run(mut rx: mpsc::UnboundedReceiver<Cmd>, mut on: On) {
             Ok(()) => return,
             Err(e) => {
                 eprintln!("airbridge: input capture: {e}");
+                // The desktop has the pointer back by now; if it was on another device, say so, or this computer would
+                // still think it controls that device. Nothing happens when it wasn't.
+                on(Ev::Lost);
                 // Try again when the layout changes (the user may have allowed it meanwhile).
                 edges.clear();
             }
