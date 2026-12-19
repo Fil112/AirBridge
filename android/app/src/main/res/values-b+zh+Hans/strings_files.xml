@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files">文件</string>
+    <string name="files_received">已接收</string>
+    <string name="files_empty">还没有文件</string>
+    <string name="files_empty_sub">发送到这部手机的文件会出现在这里，以及“下载”中的 AirBridge Transfers 文件夹里。</string>
+    <string name="files_from">来自 %1$s</string>
+    <string name="files_more">%1$s 的更多选项</string>
+    <string name="files_share">分享</string>
+    <string name="files_open_folder">打开文件夹</string>
+    <string name="files_delete">删除</string>
+    <string name="files_delete_q">要删除 %1$s 吗？</string>
+    <string name="files_delete_body">它将从这部手机上永久删除。</string>
+    <string name="files_delete_failed">无法删除</string>
+</resources>

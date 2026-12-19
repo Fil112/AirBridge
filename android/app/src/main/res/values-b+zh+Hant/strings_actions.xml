@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sa_brightness_perm">請為 AirBridge 授予「修改系統設定」權限以更改亮度</string>
+    <string name="sa_auto_brightness">自動亮度已開啟，因此 AirBridge 只能調整手動亮度</string>
+    <string name="sa_no_assistant">未找到助理應用程式</string>
+    <string name="sa_dnd_perm">請在 Android 設定中為 AirBridge 授予「零打擾」存取權</string>
+    <string name="sa_dnd_on">零打擾已開啟</string>
+    <string name="sa_dnd_off">零打擾已關閉</string>
+</resources>

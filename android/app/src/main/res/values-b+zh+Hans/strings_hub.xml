@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unnamed_device">未命名设备</string>
+    <string name="hub_who">%1$s（%2$s，%3$s）</string>
+    <string name="hub_wants_pair">%1$s 想要配对</string>
+    <string name="hub_only_accept">仅当它显示 %1$s 时才接受。点按即可查看代码。</string>
+    <string name="hub_same_code">相同的代码</string>
+    <string name="hub_turn_on_control">请在无障碍设置中开启“%1$s”，让电脑可以控制这部手机</string>
+</resources>

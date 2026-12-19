@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aw_this_phone">這部手機</string>
+    <string name="aw_cant_read_one">無法讀取該檔案</string>
+    <string name="aw_cant_read_some">無法讀取部分檔案</string>
+    <string name="aw_stop">停止</string>
+    <string name="aw_join_wifi">加入 Wi-Fi 網路</string>
+    <string name="aw_join_wifi_sub">將這部手機連線到 Wi-Fi，或開啟它的熱點並讓另一部手機連線。</string>
+    <string name="aw_wifi_settings">開啟 Wi-Fi 設定</string>
+    <string name="aw_start_failed">無法啟動 AirWeb</string>
+    <string name="aw_start_failed_sub">可能有其他應用程式正在使用網路連接埠。請重試。</string>
+    <string name="aw_try_again">重試</string>
+    <string name="aw_files_to_send">由這部手機共享</string>
+    <string name="aw_nothing_added">未新增任何內容</string>
+    <string name="aw_nothing_added_sub">所有已連線的人也可以新增檔案。在這裡新增檔案即可共享。</string>
+    <string name="aw_downloaded_ago">已下載：%1$s</string>
+    <string name="aw_remove">移除 %1$s</string>
+    <string name="aw_received">由他人新增</string>
+    <string name="aw_nothing_yet">還沒有</string>
+    <string name="aw_nothing_yet_sub">其他人新增的檔案會出現在這裡以及 %1$s 中。</string>
+    <string name="aw_tap_to_open">輕觸即可開啟</string>
+    <string name="aw_didnt_finish">未完成</string>
+    <string name="aw_receiving_pct">正在接收 · %1$d%%</string>
+    <string name="aw_link_copied">連結已複製</string>
+    <string name="aw_copy_link">複製連結</string>
+    <string name="aw_instructions">在另一部手機上用相機掃描此QR 碼並開啟連結。兩部手機必須連線同一 Wi-Fi，或者連線到這部手機的熱點。</string>
+    <string name="aw_another_address">使用其他位址</string>
+    <string name="aw_qr_desc">AirWeb 連結的QR 碼</string>
+    <string name="aw_no_app">沒有應用程式可以開啟此檔案</string>
+    <string name="aw_add_files">新增檔案</string>
+    <string name="aw_connected_none">還沒有人連線</string>
+    <string name="aw_connected_none_sub">加入的每個人都會看到相同的檔案，並且可以新增或下載。</string>
+    <string name="aw_from">來自 %1$s</string>
+    <string name="aw_stop_sharing">停止共享 %1$s</string>
+    <string name="aw_not_shared">未共享</string>
+    <plurals name="aw_connected">
+        <item quantity="other">已連線 %d 台裝置</item>
+    </plurals>
+</resources>

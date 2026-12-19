@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_service">連線狀態</string>
+    <string name="ch_background">後台連線</string>
+    <string name="ch_xfer">檔案傳輸進度</string>
+    <string name="ch_result">檔案傳輸結果</string>
+    <string name="ch_pair">配對請求</string>
+    <string name="ch_control">遠端控制設定</string>
+</resources>

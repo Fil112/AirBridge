@@ -32,6 +32,8 @@ object AppLanguage {
         "es" to "Español",
         "ru" to "Русский",
         "ko" to "한국어",
+        "zh-Hans" to "简体中文",
+        "zh-Hant" to "繁體中文",
     )
 
     private const val PREFS = "AirBridgePrefs"
@@ -41,10 +43,20 @@ object AppLanguage {
     fun current(ctx: Context): String {
         if (Build.VERSION.SDK_INT >= 33) {
             val list = ctx.getSystemService(LocaleManager::class.java)?.applicationLocales
-            val tag = if (list == null || list.isEmpty) "" else list[0].language
+            val tag = if (list == null || list.isEmpty) "" else tagOf(list[0])
             return if (choices.any { it.first == tag }) tag else ""
         }
         return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "").orEmpty()
+    }
+
+    /** The entry for [locale] in [choices]: its language, and for Chinese its script (zh-TW, zh-HK, zh-MO are Traditional). */
+    private fun tagOf(locale: Locale): String {
+        if (locale.language != "zh") return locale.language
+        return when (locale.script) {
+            "Hant" -> "zh-Hant"
+            "Hans" -> "zh-Hans"
+            else -> if (locale.country in setOf("TW", "HK", "MO")) "zh-Hant" else "zh-Hans"
+        }
     }
 
     /** Switches the language. On Android 13+ the system recreates the screens; before that, [recreate] is called. */

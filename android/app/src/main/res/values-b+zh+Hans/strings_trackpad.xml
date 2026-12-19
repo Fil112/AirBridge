@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tp_mode_trackpad">触控板</string>
+    <string name="tp_mode_keyboard">键盘</string>
+    <string name="tp_mode_screen">屏幕</string>
+    <string name="tp_controlled_by">正被 %1$s 控制</string>
+    <string name="tp_not_connected_to">未连接到 %1$s</string>
+    <string name="tp_no_computer">没有连接电脑</string>
+    <string name="tp_controlled_body">%1$s 正在控制这部手机，因此这部手机无法反过来控制它。</string>
+    <string name="tp_stop_controlled">停止被控制</string>
+    <string name="tp_not_connected_body">在 %1$s 上打开 AirBridge，并确保两者连接同一 Wi-Fi。只有在连接时才会发送输入。</string>
+    <string name="tp_no_computer_body">从 AirBridge 主屏幕连接一台电脑。</string>
+    <string name="tp_help_phone">轻点即点按 · 按住后移动即拖动 · 两指滚动\n三到五指：向上轻扫打开最近使用的应用，向下打开通知，左右轻扫回到上一个应用，捏合打开所有应用，张开回到主屏幕</string>
+    <string name="tp_help_computer">轻点即点击 · 两指轻点即右键点击 · 按住后移动即拖动 · 用力按即用力点按\n两指：滚动，捏合缩放 · 三到五指：向上轻扫打开调度中心，向下打开 App Exposé，左 / 右切换空间 · 四或五指：捏合打开启动台，张开显示桌面</string>
+    <string name="tp_os_took_touch">你的手机自己处理了那次触摸</string>
+    <string name="tp_os_took_touch_body">AirBridge 使用四指和五指。如果它们也被占用，请在“设置”中搜索“三指”，然后关闭截屏和分屏手势。</string>
+    <string name="tp_open_settings">打开设置</string>
+    <string name="tp_dont_show">不再显示</string>
+    <string name="tp_used_by">正被 %1$s 使用</string>
+    <string name="tp_firm">用力按</string>
+    <string name="tp_firm_desc">用力按即用力点按</string>
+    <string name="tp_natural">自然滚动</string>
+    <string name="tp_natural_desc">自然滚动</string>
+    <string name="tp_hide_kb">隐藏键盘</string>
+    <string name="tp_show_kb">显示键盘</string>
+    <string name="tp_full_screen">全屏</string>
+    <string name="tp_exit_full_screen">退出全屏</string>
+    <string name="tp_exit_full_short">退出</string>
+    <string name="tp_layout_hybrid">画面加触控板</string>
+    <string name="tp_layout_rails">画面加快捷键</string>
+    <string name="tp_close">关闭</string>
+    <string name="tp_chip_desc">%1$s。点按即可选择设备</string>
+    <string name="tp_controlling">正在控制 %1$s</string>
+    <string name="tp_no_device">没有设备</string>
+    <string name="tp_none_paired">还没有配对的电脑或手机。请从 AirBridge 主屏幕配对一台。</string>
+    <string name="tp_controlling_this">正在控制这部手机</string>
+    <string name="tp_needs_service">在它上面开启 AirBridge Universal Control</string>
+    <string name="tp_offline">未连接</string>
+    <string name="tp_selected">已选择</string>
+    <string name="tp_toggle_desc">%1$s，%2$s</string>
+    <string name="tp_on">开</string>
+    <string name="tp_off">关</string>
+</resources>

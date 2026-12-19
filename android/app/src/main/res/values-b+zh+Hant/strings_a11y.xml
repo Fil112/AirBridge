@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_core_title">從你的電腦控制</string>
+    <string name="a11y_core_sub">必需。「%1$s」會顯示游標、執行輕觸、滾動，以及返回、主畫面和音量操作。它無法讀取你的螢幕。</string>
+    <string name="tp_on_cap">開</string>
+    <string name="a11y_text_title">輸入和剪貼簿（可選）· %1$s</string>
+    <string name="tp_off_cap">關</string>
+    <string name="a11y_text_body">「%1$s」可以讀取你正在輸入的文字框，讓電腦能在那裡輸入、複製和貼上，並在你複製時察覺，以便自動傳送文字。銀行和 UPI 應用程式可能會對能夠讀取螢幕的無障礙服務發出警告：付款時請將其關閉。沒有它，遠端控制仍可使用，懸浮球也會傳送你的剪貼簿。</string>
+    <string name="a11y_keepalive_vivo">服務總是被關閉？在 vivo / iQOO 手機上，系統會關閉後台應用程式，隨後 Android 會關閉它們的無障礙服務。請在「設定」 › 「電池」 › 「後台耗電管理」中允許 AirBridge 後台高耗電，並在最近使用的應用程式中鎖定 AirBridge（向下滑動它的卡片或輕觸鎖圖示）。不同版本的 OriginOS / Funtouch 選單名稱會有所不同。</string>
+    <string name="a11y_keepalive">服務總是被關閉？有些手機會關閉後台應用程式，隨後 Android 會關閉它們的無障礙服務。如果你的手機支援，請將 AirBridge 的電池使用設為「不受限制」，並在最近使用的應用程式中鎖定它。</string>
+    <string name="app_settings">應用程式設定</string>
+</resources>

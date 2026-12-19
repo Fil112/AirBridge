@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_phone_no_share">手机暂时还不能共享屏幕</string>
+    <string name="sc_phone_no_share_body">屏幕模式适用于 Mac 或 PC。请使用触控板或键盘来控制 %1$s。</string>
+    <string name="sc_cant_share">%1$s 无法共享屏幕</string>
+    <string name="sc_cant_share_body">请在电脑上更新 AirBridge，并在它的系统设置中允许“屏幕录制”。</string>
+    <string name="sc_connecting">正在连接到 %1$s 的屏幕…</string>
+    <string name="sc_stopped">屏幕共享已停止</string>
+</resources>

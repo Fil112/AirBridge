@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ss_keyboard">鍵盤</string>
+    <string name="ss_show_or_hide_the_keyboard_d">顯示或隱藏鍵盤</string>
+    <string name="ss_back">返回</string>
+    <string name="ss_home">主畫面</string>
+    <string name="ss_recents">最近</string>
+    <string name="ss_recent_apps_d">最近使用的應用程式</string>
+    <string name="ss_apps">應用程式</string>
+    <string name="ss_all_apps_d">所有應用程式</string>
+    <string name="ss_task_view">工作檢視</string>
+    <string name="ss_switch">切換</string>
+    <string name="ss_switch_windows_d">切換視窗</string>
+    <string name="ss_desktop">桌面</string>
+    <string name="ss_previous_desktop_d">上一個桌面</string>
+    <string name="ss_next_desktop_d">下一個桌面</string>
+    <string name="ss_start">開始</string>
+    <string name="ss_start_menu_d">「開始」功能表</string>
+    <string name="ss_mission">排程</string>
+    <string name="ss_mission_control_d">排程中心</string>
+    <string name="ss_windows">視窗</string>
+    <string name="ss_app_expos_d">App Exposé</string>
+    <string name="ss_space">空間</string>
+    <string name="ss_space_on_the_left_d">左邊的空間</string>
+    <string name="ss_space_on_the_right_d">右邊的空間</string>
+    <string name="ss_launchpad_d">啟動台</string>
+    <string name="ss_alerts">通知</string>
+    <string name="ss_notifications_d">通知</string>
+    <string name="ss_settings">設定</string>
+    <string name="ss_quick_settings_d">快速設定</string>
+    <string name="ss_vol_up">音量 +</string>
+    <string name="ss_vol_down">音量 −</string>
+    <string name="ss_volume_up_d">調高音量</string>
+    <string name="ss_volume_down_d">調低音量</string>
+    <string name="ss_lock">鎖定</string>
+    <string name="ss_lock_screen_d">鎖定畫面</string>
+    <string name="ss_search">搜尋</string>
+    <string name="ss_capture">截圖</string>
+    <string name="ss_screenshot_d">截圖</string>
+    <string name="ss_spotlight">Spotlight</string>
+    <string name="ss_dock">Dock</string>
+    <string name="ss_show_or_hide_the_dock_d">顯示或隱藏Dock</string>
+    <string name="ss_menu_bar">選單列</string>
+    <string name="ss_show_or_hide_the_menu_bar_d">顯示或隱藏選單列</string>
+    <string name="ss_notification_center_d">通知中心</string>
+</resources>

@@ -287,6 +287,8 @@
 				ru,
 				ta,
 				te,
+				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = 36EC245F2F7958C700DE29D1;
 			minimizedProjectReferenceProxies = 1;

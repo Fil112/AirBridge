@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kind_android">Android 手机</string>
+    <string name="kind_linux">Linux 电脑</string>
+    <string name="kind_unknown">未知设备</string>
+</resources>

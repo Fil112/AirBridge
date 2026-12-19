@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cs_cant_read">無法讀取剪貼簿。請開啟 AirBridge 後重試。</string>
+    <string name="cs_no_text">剪貼簿中沒有文字</string>
+    <string name="cs_too_large">剪貼簿內容過大，無法同步（最大 512 KB）</string>
+    <string name="cs_copied_to">已複製到 %1$s</string>
+    <string name="cs_text_too_large">文字過大，無法傳送（最大 512 KB）</string>
+    <plurals name="cs_copied_n">
+        <item quantity="other">已複製到 %1$d 台裝置</item>
+    </plurals>
+</resources>

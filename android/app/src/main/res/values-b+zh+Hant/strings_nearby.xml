@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nb_request">配對請求</string>
+    <string name="nb_request_body">%1$s 想要透過「附近」連線。輕觸即可確認程式碼。</string>
+</resources>

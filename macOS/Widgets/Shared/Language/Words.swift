@@ -21,6 +21,7 @@ final class Language: ObservableObject {
     nonisolated static let choices: [(code: String, name: String)] = [
         ("", ""), ("en", "English"), ("hi", "हिन्दी"), ("bn", "বাংলা"), ("ta", "தமிழ்"), ("te", "తెలుగు"),
         ("mr", "मराठी"), ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("ru", "Русский"), ("ko", "한국어"),
+        ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"),
     ]
     @Published var chosen: String = UserDefaults.standard.string(forKey: Words.chosenKey) ?? "" {
         didSet {
@@ -56,8 +57,18 @@ nonisolated enum Words {
 
     static var code: String {
         let c = (isWidget ? file.flatMap { try? String(contentsOf: $0, encoding: .utf8) } : UserDefaults.standard.string(forKey: chosenKey)) ?? ""
-        let want = c.isEmpty ? String((Locale.preferredLanguages.first ?? "en").prefix(2)) : c
+        let want = c.isEmpty ? system(Locale.preferredLanguages.first ?? "en") : c
         return Language.choices.contains { $0.code == want } ? want : "en"
+    }
+
+    /// The list for a system language: "de-IN" is "de"; Chinese goes by its script, or else its region ("zh-TW", "zh-HK" and
+    /// "zh-MO" are Traditional, the rest Simplified).
+    static func system(_ tag: String) -> String {
+        let parts = tag.split(separator: "-").map(String.init)
+        guard parts.first == "zh" else { return String(tag.prefix(2)) }
+        if parts.contains("Hant") { return "zh-Hant" }
+        if parts.contains("Hans") { return "zh-Hans" }
+        return parts.contains { ["TW", "HK", "MO"].contains($0) } ? "zh-Hant" : "zh-Hans"
     }
 
     static func reload() { lock.lock(); list = nil; lock.unlock() }
@@ -80,7 +91,7 @@ nonisolated enum Words {
 
     private static func bare(_ s: String) -> String {
         var t = s[...]
-        while let c = t.last, ".…।".contains(c) { t = t.dropLast() }
+        while let c = t.last, ".…।。".contains(c) { t = t.dropLast() }
         return String(t)
     }
 
@@ -92,7 +103,7 @@ nonisolated enum Words {
         for a in ["PC", "Mac", "iPhone"] { same = same.replacingOccurrences(of: "his \(a)", with: "his computer") }
         guard let t = d[bare(same).trimmingCharacters(in: .whitespaces).lowercased()] else { return english }
         if english.hasSuffix("…") { return bare(t) + "…" }
-        if english.hasSuffix(".") { return t != bare(t) && !t.hasSuffix("…") ? t : bare(t) + (code == "hi" || code == "bn" ? "।" : ".") }
+        if english.hasSuffix(".") { return t != bare(t) && !t.hasSuffix("…") ? t : bare(t) + (code == "hi" || code == "bn" ? "।" : code.hasPrefix("zh") ? "。" : ".") }
         return bare(t)
     }
 }

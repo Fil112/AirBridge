@@ -1,0 +1,4 @@
+"NSAppleEventsUsageDescription" = "当你在手机上轻点菜单栏快捷方式时，AirBridge 会请求“系统事件”显示或隐藏菜单栏。";
+"NSBluetoothAlwaysUsageDescription" = "AirBridge 使用蓝牙判断手机是否在这台 Mac 旁边，让来电在你所在的地方响铃，并在有内容等待时唤醒你 iPhone 上的 AirBridge。";
+"NSFocusStatusUsageDescription" = "开启专注模式或勿扰模式时，AirBridge 不会让来电在这台 Mac 上响铃。来电仍会显示。";
+"NSLocalNetworkUsageDescription" = "AirBridge 会查找并连接此网络上的手机和其他电脑，以同步剪贴板、发送文件以及共享键盘和鼠标。";

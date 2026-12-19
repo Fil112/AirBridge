@@ -10,8 +10,10 @@ def norm(s): return THIS.sub(r'\1his computer', s).rstrip('.…').strip().lower(
 # Texts about another device than the one they are shown on.
 NAMED = {'Over Bluetooth, also when AirBridge is closed there. Turn on Reach this iPhone in AirBridge on it, then choose Pair and Allow when it asks.'}
 keys = json.load(io.open('i18n/keys.json', encoding='utf-8')); lists = {}
-for f in sorted(glob.glob('i18n/??.json')):
-    l = os.path.basename(f)[:2]; lists[l] = json.load(io.open(f, encoding='utf-8'))
+# A language is i18n/<code>.json: two letters, or a script after them for Chinese (zh-Hans, zh-Hant).
+LANGS = sorted(f for f in glob.glob('i18n/*.json') if re.fullmatch(r'[a-z]{2}(-[A-Z][a-z]{3})?', os.path.basename(f)[:-5]))
+for f in LANGS:
+    l = os.path.basename(f)[:-5]; lists[l] = json.load(io.open(f, encoding='utf-8'))
     print(l, len(lists[l]), 'texts,', len([k for k in keys if k not in lists[l]]), 'missing')
 # The ending right after the device, after PC (a vowel) and after Mac and iPhone. Longer ones first.
 ENDINGS = {'bn': [('-র', '-এর'), ('-তেই', '-এই'), ('-তেও', '-এও'), ('-তে', '-এ')],
@@ -51,9 +53,9 @@ def shown(lang, k, device='PC'):
     if t is None: return None
     t = glue(lang, here(lang, k, t, device))
     if k[0].isupper(): t = t[0].upper() + t[1:] # "shared" and "Shared" are one text in the lists
-    bare = t.rstrip('.…।')
+    bare = t.rstrip('.…।。')
     if k.endswith('…'): return bare + '…'
-    if k.endswith('.'): return t if t != bare and not t.endswith('…') else bare + ('।' if lang in ('hi', 'bn') else '.')
+    if k.endswith('.'): return t if t != bare and not t.endswith('…') else bare + ('।' if lang in ('hi', 'bn') else '。' if lang.startswith('zh') else '.')
     return bare
 bykey = {l: {norm(k): t for k, t in d.items()} for l, d in lists.items()}
 

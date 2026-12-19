@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files">檔案</string>
+    <string name="files_received">已接收</string>
+    <string name="files_empty">還沒有檔案</string>
+    <string name="files_empty_sub">傳送到這部手機的檔案會出現在這裡，以及「下載」中的 AirBridge Transfers 資料夾裡。</string>
+    <string name="files_from">來自 %1$s</string>
+    <string name="files_more">%1$s 的更多選項</string>
+    <string name="files_share">分享</string>
+    <string name="files_open_folder">開啟資料夾</string>
+    <string name="files_delete">刪除</string>
+    <string name="files_delete_q">要刪除 %1$s 嗎？</string>
+    <string name="files_delete_body">它將從這部手機上永久刪除。</string>
+    <string name="files_delete_failed">無法刪除</string>
+</resources>

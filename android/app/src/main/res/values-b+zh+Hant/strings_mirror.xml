@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mi_no_picture">電腦沒有傳來畫面</string>
+    <string name="mi_no_decoder">這部手機沒有 H.264/HEVC 影片解碼器</string>
+    <string name="mi_unsupported">不支援的影片流（%1$s）</string>
+    <string name="mi_stopped">%1$s 已停止共享螢幕。如果這種情況反覆出現，請在 %1$s 上為 AirBridge 允許「螢幕錄製」。</string>
+    <string name="mi_permission">請在 %1$s 上為 AirBridge 允許「螢幕錄製」，然後重試。</string>
+    <string name="mi_codec">%1$s 無法編碼這部手機能解碼的影片格式。</string>
+    <string name="mi_decoder_failed">影片解碼器啟動失敗</string>
+</resources>

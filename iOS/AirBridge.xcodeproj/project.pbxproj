@@ -396,6 +396,8 @@
 				ru,
 				ta,
 				te,
+				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = A1B2C3D40000000000000005;
 			minimizedProjectReferenceProxies = 1;

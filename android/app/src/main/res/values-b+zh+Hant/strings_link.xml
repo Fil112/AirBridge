@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lk_no_go">這台 PC 無法建立 Wi-Fi Direct 連線</string>
+    <string name="lk_hotspot">請關閉 PC 上的行動熱點以使用直連</string>
+    <string name="lk_radio_off">請開啟 Wi-Fi 以使用直連</string>
+    <string name="lk_join_failed">無法加入 PC 的直連 Wi-Fi</string>
+    <string name="lk_no_ip">直連 Wi-Fi 沒有獲得位址</string>
+    <string name="lk_denied">Wi-Fi 連線請求被拒絕</string>
+    <string name="lk_vpn">VPN 正在阻止直連</string>
+    <string name="lk_api">這部手機無法加入 Wi-Fi Direct 連線（需要 Android 10 或更高版本）</string>
+    <string name="lk_timeout">建立直連的時間過長</string>
+    <string name="lk_busy">已有另一個直連正在建立</string>
+    <string name="lk_user">直連已取消</string>
+    <string name="lk_unavailable">直連不可用</string>
+    <string name="lk_fallback">%1$s。正在透過當前連線傳送。</string>
+</resources>
