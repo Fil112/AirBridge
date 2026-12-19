@@ -38,6 +38,7 @@
 "Accepted": "Angenommen",
 "Accepted. Waiting for {0} to confirm…": "Angenommen. Warten auf Bestätigung von {0}…",
 "Accessibility": "Bedienungshilfen",
+"Accessibility was turned off for AirBridge, so the mouse and keyboard are back on this Mac.": "Die Bedienungshilfen wurden für AirBridge ausgeschaltet, daher sind Maus und Tastatur wieder an diesem Mac.",
 "Across {0} devices": "Auf {0} Geräten",
 "Action Button": "Aktionstaste",
 "adb isn't on this PC.": "adb ist nicht auf diesem PC.",

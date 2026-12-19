@@ -39,6 +39,7 @@
 "Accepted": "수락됨",
 "Accepted. Waiting for {0} to confirm…": "수락했어요. {0}에서 확인하기를 기다리는 중…",
 "Accessibility": "손쉬운 사용",
+"Accessibility was turned off for AirBridge, so the mouse and keyboard are back on this Mac.": "AirBridge의 손쉬운 사용이 꺼져서 마우스와 키보드가 이 Mac으로 돌아왔어요.",
 "Across {0} devices": "기기 {0}대에서",
 "Action Button": "동작 버튼",
 "adb isn't on this PC.": "이 PC에 adb가 없어요.",

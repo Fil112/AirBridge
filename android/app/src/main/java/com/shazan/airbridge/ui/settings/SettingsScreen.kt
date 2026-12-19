@@ -26,6 +26,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -272,11 +274,16 @@ internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: (
                 InfoRow(title = stringResource(R.string.about_version, BuildConfig.VERSION_NAME), subtitle = stringResource(R.string.about_sub),
                     modifier = Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { onOpenLinkDebug() }) })
                 com.shazan.airbridge.update.UpdateSwitch()
-                RowDivider()
+            }
+
+            SectionHeader(stringResource(R.string.donate_header))
+            AbCard {
                 val sponsorUrl = stringResource(R.string.sponsor_url)
                 InfoRow(title = stringResource(R.string.pizza_title), subtitle = stringResource(R.string.pizza_sub), leading = { PizzaSlice() }, trailing = {
                     TextButton(onClick = { com.shazan.airbridge.ui.common.openLink(ctx, sponsorUrl) }, modifier = Modifier.height(Dimens.touch)) { Text(stringResource(R.string.open)) }
                 })
+                RowDivider()
+                UpiRow()
             }
             Spacer(Modifier.height(Dimens.xl))
         }
@@ -288,4 +295,36 @@ private fun AccessRow(title: String, subtitle: String, granted: Boolean, onOpen:
         if (granted) StatusChip(stringResource(R.string.allowed), ChipTone.SUCCESS)
         else TextButton(onClick = onOpen, modifier = Modifier.height(Dimens.touch)) { Text(stringResource(R.string.allow)) }
     })
+}
+
+/**
+ * "In India? Pay with UPI", under "Buy me a pizza". Opens the phone's UPI apps (Google Pay, PhonePe, Paytm…) with the
+ * UPI ID filled in and the amount left to the person. With no UPI app, the ID is copied instead.
+ */
+@Composable
+private fun UpiRow() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val uri = stringResource(R.string.upi_uri)
+    val id = stringResource(R.string.upi_id)
+    val chooserTitle = stringResource(R.string.upi_title)
+    InfoRow(
+        title = stringResource(R.string.upi_title), subtitle = stringResource(R.string.upi_sub),
+        leading = {
+            androidx.compose.foundation.layout.Box(Modifier.size(40.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                Text("₹", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
+            }
+        },
+        trailing = {
+            TextButton(onClick = {
+                val pay = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(uri))
+                val apps = ctx.packageManager.queryIntentActivities(pay, 0)
+                if (apps.isNotEmpty()) {
+                    runCatching { ctx.startActivity(android.content.Intent.createChooser(pay, chooserTitle).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                } else {
+                    ctx.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("UPI ID", id))
+                    android.widget.Toast.makeText(ctx, ctx.getString(R.string.upi_copied, id), android.widget.Toast.LENGTH_LONG).show()
+                }
+            }, modifier = Modifier.height(Dimens.touch)) { Text(stringResource(R.string.upi_pay)) }
+        },
+    )
 }

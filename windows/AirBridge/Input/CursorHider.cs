@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace AirBridge.Input
 {
     /// <summary>
@@ -55,6 +57,7 @@ namespace AirBridge.Input
                     }
                 }
                 finally { NativeMethods.DestroyCursor(blank); }
+                StartGuard();
             }
         }
 
@@ -67,7 +70,85 @@ namespace AirBridge.Input
                 if (!_hidden && !force) return;
                 _hidden = false;
                 try { NativeMethods.SystemParametersInfo(NativeMethods.SPI_SETCURSORS, 0, IntPtr.Zero, 0); } catch { }
+                StopGuard();
             }
+        }
+
+        // ------------------------------------------------------------------ guard
+        // The blank cursors are the whole system's: if AirBridge is ended from Task Manager or dies in native code while
+        // they are up, ProcessExit never runs and the PC is left without a visible cursor until AirBridge starts again.
+        // So while they are up, a second AirBridge waits for this one to end and puts the user's cursors back then.
+
+        private const string GuardArg = "--cursor-guard";
+        private static EventWaitHandle? _shown;
+        private static int _guardSerial;
+
+        /// <summary>True when this process was started as the guard (see <see cref="RunGuard"/>).</summary>
+        public static bool IsGuard(string[] args) => args.Length >= 3 && args[0] == GuardArg;
+
+        private static void StartGuard()
+        {
+            try
+            {
+                StopGuard();
+                string? exe = Environment.ProcessPath;
+                if (exe == null) return;
+                int pid = Environment.ProcessId;
+                // Set when the cursors come back, which lets the guard go. A new name each time, so a guard that is slow
+                // to start never takes an earlier signal for its own.
+                string name = $"Local\\AirBridge.CursorShown.{pid}.{++_guardSerial}";
+                _shown = new EventWaitHandle(false, EventResetMode.ManualReset, name);
+                // Through cmd's start: the guard then isn't AirBridge's child, so Task Manager doesn't group the two, and
+                // ending AirBridge there doesn't end the guard with it.
+                Process.Start(new ProcessStartInfo("cmd.exe", $"/d /c start \"\" /b \"{exe}\" {GuardArg} {pid} {name}")
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    WindowStyle = ProcessWindowStyle.Hidden,
+                })?.Dispose();
+            }
+            catch (Exception ex) { Debug.WriteLine($"cursor guard: {ex.Message}"); }
+        }
+
+        private static void StopGuard()
+        {
+            if (_shown == null) return;
+            try { _shown.Set(); _shown.Dispose(); } catch { }
+            _shown = null;
+        }
+
+        /// <summary>The guard: waits for the AirBridge that started it to end, and puts the cursors back if they were
+        /// still blank then. Returns at once when they come back first. Exit code 0.</summary>
+        public static int RunGuard(string[] args)
+        {
+            try
+            {
+                if (!int.TryParse(args[1], out int pid)) return 0;
+                Process app;
+                try { app = Process.GetProcessById(pid); }
+                catch (ArgumentException) { RestoreFromGuard(); return 0; } // already gone
+                EventWaitHandle shown;
+                try { shown = EventWaitHandle.OpenExisting(args[2]); }
+                catch (WaitHandleCannotBeOpenedException)
+                {
+                    // AirBridge let it go already (the cursors are back), unless it ended meanwhile.
+                    if (app.HasExited) RestoreFromGuard();
+                    return 0;
+                }
+                using (app)
+                using (shown)
+                using (var ended = new ManualResetEvent(false) { SafeWaitHandle = new Microsoft.Win32.SafeHandles.SafeWaitHandle(app.Handle, false) })
+                {
+                    if (WaitHandle.WaitAny(new WaitHandle[] { ended, shown }) == 0) RestoreFromGuard();
+                }
+            }
+            catch (Exception ex) { Debug.WriteLine($"cursor guard: {ex.Message}"); }
+            return 0;
+        }
+
+        private static void RestoreFromGuard()
+        {
+            try { NativeMethods.SystemParametersInfo(NativeMethods.SPI_SETCURSORS, 0, IntPtr.Zero, 0); } catch { }
         }
     }
 }

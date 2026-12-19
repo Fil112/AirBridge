@@ -38,6 +38,7 @@
 "Accepted": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
 "Accepted. Waiting for {0} to confirm…": "ಸ್ವೀಕರಿಸಲಾಗಿದೆ. {0} ದೃಢೀಕರಣಕ್ಕೆ ಕಾಯಲಾಗುತ್ತಿದೆ…",
 "Accessibility": "ಪ್ರವೇಶಿಸುವಿಕೆ",
+"Accessibility was turned off for AirBridge, so the mouse and keyboard are back on this Mac.": "ಏರ್‌ಬ್ರಿಡ್ಜ್‌ಗೆ ಪ್ರವೇಶಿಸುವಿಕೆಯನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ, ಹಾಗಾಗಿ ಮೌಸ್ ಮತ್ತು ಕೀಬೋರ್ಡ್ ಈ ಕಂಪ್ಯೂಟರ್‌ಗೆ ಹಿಂತಿರುಗಿವೆ.",
 "Across {0} devices": "{0} ಸಾಧನಗಳಲ್ಲಿ",
 "Action Button": "ಆ್ಯಕ್ಷನ್ ಬಟನ್",
 "adb isn't on this PC.": "adb ಈ PC ಯಲ್ಲಿ ಇಲ್ಲ.",
