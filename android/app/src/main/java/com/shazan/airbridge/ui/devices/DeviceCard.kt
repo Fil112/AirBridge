@@ -70,6 +70,8 @@ internal fun DeviceCard(
         else -> stringResource(R.string.st_offline) to ChipTone.NEUTRAL
     }
     val desktop = peer.plat == "macos" || peer.plat == "windows" || peer.plat == "linux"
+    // A TV (#52) is the device being driven, never a trackpad for another one.
+    val tv = androidx.compose.runtime.remember { com.shazan.airbridge.app.Tv.isTv(com.shazan.airbridge.connection.ConnectionHub.app) }
     // Every device gets the same choices, whichever way it is reached (this phone dials it, it dials this
     // phone, or Nearby): a menu with only "Forget" looked broken.
     val canDisconnect = status == PeerStatus.CONNECTED || status == PeerStatus.CONNECTING || status == PeerStatus.RECONNECTING
@@ -96,7 +98,7 @@ internal fun DeviceCard(
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_options_for, peer.name)) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    if ((desktop || (peer.plat == "android" && com.shazan.airbridge.connection.session.Protocol.CAP_TARGET in caps)) && status == PeerStatus.CONNECTED) DropdownMenuItem(
+                    if (!tv && (desktop || (peer.plat == "android" && com.shazan.airbridge.connection.session.Protocol.CAP_TARGET in caps)) && status == PeerStatus.CONNECTED) DropdownMenuItem(
                         text = { Text(stringResource(R.string.use_as_trackpad)) },
                         onClick = { menu = false; onTrackpad(TrackpadActivity.Mode.Trackpad) },
                     )
@@ -120,7 +122,7 @@ internal fun DeviceCard(
         // needs it to advertise mirror_source as well (its user then allows each session there).
         val phone = peer.plat == "android"
         val drivable = desktop || (phone && com.shazan.airbridge.connection.session.Protocol.CAP_TARGET in caps)
-        if (status == PeerStatus.CONNECTED && !controllingYou && drivable) {
+        if (!tv && status == PeerStatus.CONNECTED && !controllingYou && drivable) {
             Row(
                 Modifier.fillMaxWidth().padding(start = Dimens.md, end = Dimens.md, bottom = Dimens.md),
                 horizontalArrangement = Arrangement.spacedBy(Dimens.sm),
@@ -130,7 +132,7 @@ internal fun DeviceCard(
                     CardAction(stringResource(m.labelRes), m.icon, Modifier.weight(1f)) { onTrackpad(m) }
                 }
             }
-        } else if (status == PeerStatus.CONNECTED && phone && !controllingYou) {
+        } else if (!tv && status == PeerStatus.CONNECTED && phone && !controllingYou) {
             Text(
                 stringResource(R.string.to_control_phone, peer.name),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

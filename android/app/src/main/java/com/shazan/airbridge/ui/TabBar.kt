@@ -13,6 +13,7 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -108,8 +109,10 @@ internal fun TabBar(page: GlassPage, current: Screen, modifier: Modifier = Modif
                 val touch = remember { MutableInteractionSource() }
                 val pressed by touch.collectIsPressedAsState()
                 val scale by animateFloatAsState(if (pressed) 0.9f else 1f, spring(0.5f, Spring.StiffnessMedium), label = "add")
+                val focused by touch.collectIsFocusedAsState()
                 Box(
                     Modifier.padding(start = 10.dp).size(BAR).graphicsLayer { scaleX = scale; scaleY = scale }.glass(page)
+                        .focusRing(focused, chosen)
                         .clickable(touch, null, role = Role.Button, onClick = onAdd),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.add_device), tint = chosen, modifier = Modifier.size(28.dp)) }
@@ -123,9 +126,10 @@ private fun Tab(t: TabItem, on: Boolean, modifier: Modifier, pick: () -> Unit) {
     val touch = remember { MutableInteractionSource() }
     val pressed by touch.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.92f else 1f, spring(0.5f, Spring.StiffnessMedium), label = "press")
+    val focused by touch.collectIsFocusedAsState()
     val tint = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
     Column(
-        modifier.fillMaxHeight().selectable(on, touch, null, role = Role.Tab, onClick = pick).graphicsLayer { scaleX = scale; scaleY = scale }.padding(horizontal = 4.dp),
+        modifier.fillMaxHeight().focusRing(focused, MaterialTheme.colorScheme.onSurface).selectable(on, touch, null, role = Role.Tab, onClick = pick).graphicsLayer { scaleX = scale; scaleY = scale }.padding(horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
         Icon(if (on) t.on else t.icon, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
@@ -133,3 +137,14 @@ private fun Tab(t: TabItem, on: Boolean, modifier: Modifier, pick: () -> Unit) {
         Text(stringResource(t.label), style = st, color = tint, maxLines = 1, autoSize = fitOneLine(st, 8f), modifier = Modifier.padding(top = 2.dp))
     }
 }
+
+/**
+ * The tab bar's own buttons draw no Material highlight, so with a TV remote or a keyboard (#52) the focused one gets a thin
+ * ring in the bar's own shape. Touch never focuses them.
+ */
+private fun Modifier.focusRing(focused: Boolean, color: Color): Modifier =
+    if (!focused) this else drawBehind {
+        val stroke = 2.dp.toPx()
+        drawRoundRect(color, Offset(stroke / 2, stroke / 2), Size(size.width - stroke, size.height - stroke), CornerRadius(size.height / 2),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+    }

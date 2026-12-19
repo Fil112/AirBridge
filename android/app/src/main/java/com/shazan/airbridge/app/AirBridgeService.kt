@@ -208,7 +208,8 @@ class AirBridgeService : Service() {
     /** Show the bubble only if the user wants it and nothing suppresses it (lease, trackpad, mirror - §5). */
     private fun refreshBubble() {
         val b = bubble ?: return
-        val enabled = getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(FloatingBubble.PREF_ENABLED, true)
+        // Never on a TV (#52): the bubble is something to tap on a phone's screen.
+        val enabled = !Tv.isTv(this) && getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(FloatingBubble.PREF_ENABLED, true)
         if (enabled && !BubbleController.isSuppressed && Settings.canDrawOverlays(this)) b.show() else b.hide()
     }
 

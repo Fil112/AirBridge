@@ -85,11 +85,14 @@ internal object PermissionPlan {
 
     /** The pop-up permissions in plain terms, only those this Android version has. */
     val groups: List<Group> = buildList {
-        add(Group(R.string.q_phone_title, R.string.q_phone_what, R.string.q_phone_skip,
-            listOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.ANSWER_PHONE_CALLS)))
-        add(Group(R.string.q_contacts_title, R.string.q_contacts_what, R.string.q_contacts_skip, listOf(Manifest.permission.READ_CONTACTS)))
-        add(Group(R.string.q_calllog_title, R.string.q_calllog_what, R.string.q_calllog_skip,
-            listOf(Manifest.permission.READ_CALL_LOG, Manifest.permission.PROCESS_OUTGOING_CALLS)))
+        // Calls on the computer need a phone line: not asked on a TV or a tablet without one.
+        if (com.shazan.airbridge.app.Tv.hasTelephony(com.shazan.airbridge.connection.ConnectionHub.app)) {
+            add(Group(R.string.q_phone_title, R.string.q_phone_what, R.string.q_phone_skip,
+                listOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.ANSWER_PHONE_CALLS)))
+            add(Group(R.string.q_contacts_title, R.string.q_contacts_what, R.string.q_contacts_skip, listOf(Manifest.permission.READ_CONTACTS)))
+            add(Group(R.string.q_calllog_title, R.string.q_calllog_what, R.string.q_calllog_skip,
+                listOf(Manifest.permission.READ_CALL_LOG, Manifest.permission.PROCESS_OUTGOING_CALLS)))
+        }
         if (Build.VERSION.SDK_INT >= 33) add(Group(R.string.q_notif_title, R.string.q_notif_what, R.string.q_notif_skip, listOf(Manifest.permission.POST_NOTIFICATIONS)))
         add(Group(R.string.q_nearby_title, R.string.q_nearby_what, R.string.q_nearby_skip, buildList {
             if (Build.VERSION.SDK_INT >= 31) {
@@ -122,11 +125,17 @@ internal object PermissionPlan {
 
     private fun pkg(ctx: Context) = Uri.parse("package:${ctx.packageName}")
 
+    /** A TV (#52): only what it is used for, being driven from a computer. */
+    private val tv get() = com.shazan.airbridge.app.Tv.isTv(com.shazan.airbridge.connection.ConnectionHub.app)
+
     val pages: List<Page> = buildList {
+        val tv = tv
         // Done only when notifications really go out: Android's notification access AND AirBridge's own "show phone
         // notifications on your computers" switch (off out of the box). Counting the permission alone said "7/7, everything
         // is set up" while nothing reached the computers.
-        add(Page(R.string.setup_notif_title, R.string.setup_notif_why, R.string.setup_notif_how, R.string.setup_notif_skip,
+        // This device's notifications on the computers, pausing for UPI apps, the floating bubble and Focus from the
+        // computer are phone things; a TV's settings often don't even have the pages for them.
+        if (!tv) add(Page(R.string.setup_notif_title, R.string.setup_notif_why, R.string.setup_notif_how, R.string.setup_notif_skip,
             granted = { PhoneRelaySettings.hasNotificationAccess(it) && PhoneRelaySettings.notifsEnabled },
             intent = { PhoneRelaySettings.accessIntent(it) },
             fix = { ctx ->
@@ -135,11 +144,11 @@ internal object PermissionPlan {
                 PhoneRelay.onSettingsChanged()
                 PhoneRelaySettings.hasNotificationAccess(ctx)
             }))
-        add(Page(R.string.pp_usage, R.string.setup_usage_why, R.string.setup_usage_how, R.string.setup_usage_skip,
+        if (!tv) add(Page(R.string.pp_usage, R.string.setup_usage_why, R.string.setup_usage_how, R.string.setup_usage_skip,
             granted = { PaymentPause.hasUsageAccess(it) }, intent = { Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, pkg(it)) }))
-        add(Page(R.string.overlay_perm, R.string.setup_overlay_why, R.string.setup_overlay_how, R.string.setup_overlay_skip,
+        if (!tv) add(Page(R.string.overlay_perm, R.string.setup_overlay_why, R.string.setup_overlay_how, R.string.setup_overlay_skip,
             granted = { Settings.canDrawOverlays(it) }, intent = { Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkg(it)) }))
-        add(Page(R.string.dnd_access, R.string.setup_dnd_why, R.string.setup_dnd_how, R.string.setup_dnd_skip,
+        if (!tv) add(Page(R.string.dnd_access, R.string.setup_dnd_why, R.string.setup_dnd_how, R.string.setup_dnd_skip,
             granted = { it.getSystemService(NotificationManager::class.java)?.isNotificationPolicyAccessGranted == true },
             intent = { Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS) }))
         if (com.shazan.airbridge.control.trackpad.OsGestureGuard.switchAvailable)
@@ -154,10 +163,14 @@ internal object PermissionPlan {
     /** The one-time permission only a computer can give: it lets AirBridge switch its own remote control off and on. */
     fun autoGranted(ctx: Context): Boolean = PaymentPause.canSwitchSecurely(ctx)
 
+    /** The computer step only serves pausing for UPI apps, which a TV doesn't have. */
+    val hasAuto: Boolean get() = !tv
+
     /** (ready, total): the quick pop-up permissions count as one step, each settings page as one, and the computer step as one. */
     fun progress(ctx: Context): Pair<Int, Int> {
-        val ready = (if (runtimeMissing(ctx).isEmpty()) 1 else 0) + pages.count { it.granted(ctx) } + (if (autoGranted(ctx)) 1 else 0)
-        return ready to (2 + pages.size)
+        val auto = if (hasAuto) 1 else 0
+        val ready = (if (runtimeMissing(ctx).isEmpty()) 1 else 0) + pages.count { it.granted(ctx) } + (if (hasAuto && autoGranted(ctx)) 1 else 0)
+        return ready to (1 + auto + pages.size)
     }
 }
 
@@ -261,7 +274,7 @@ internal fun SetupScreen(onBack: () -> Unit, onOpenGuide: () -> Unit) {
         val list = buildList<SetupStep> {
             if (PermissionPlan.runtimeMissing(ctx).isNotEmpty()) add(SetupStep.Quick)
             PermissionPlan.pagesMissing(ctx).forEach { add(SetupStep.Settings(it)) }
-            if (!PermissionPlan.autoGranted(ctx)) add(SetupStep.Auto)
+            if (PermissionPlan.hasAuto && !PermissionPlan.autoGranted(ctx)) add(SetupStep.Auto)
         }
         if (list.isEmpty()) return
         steps = list; index = 0
@@ -322,9 +335,11 @@ private fun Overview(tick: Int, autoOk: Boolean, onPick: (SetupStep) -> Unit) {
                 val ok = remember(tick) { p.granted(ctx) }
                 ChecklistRow(i + 2, stringResource(p.title), stringResource(p.why), ok, onClick = if (ok) null else ({ onPick(SetupStep.Settings(p)) }))
             }
-            RowDivider()
-            ChecklistRow(PermissionPlan.pages.size + 2, stringResource(R.string.setup_auto_title), stringResource(R.string.setup_auto_short), autoOk,
-                onClick = if (autoOk) null else ({ onPick(SetupStep.Auto) }))
+            if (PermissionPlan.hasAuto) {
+                RowDivider()
+                ChecklistRow(PermissionPlan.pages.size + 2, stringResource(R.string.setup_auto_title), stringResource(R.string.setup_auto_short), autoOk,
+                    onClick = if (autoOk) null else ({ onPick(SetupStep.Auto) }))
+            }
         }
         Spacer(Modifier.height(Dimens.lg))
     }

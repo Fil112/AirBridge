@@ -70,6 +70,7 @@ object Dimens {
 }
 
 /** Always dark: AirBridge is a calm utility that sits next to a desktop. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun AirBridgeTheme(content: @Composable () -> Unit) {
     val base = LocalDensity.current
@@ -78,9 +79,18 @@ fun AirBridgeTheme(content: @Composable () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val typography = remember(locale) { typographyFor(locale) }
     CompositionLocalProvider(LocalDensity provides density, LocalStatusColors provides StatusColors()) {
-        MaterialTheme(colorScheme = AirBridgeColors, typography = typography, shapes = AirBridgeShapes, content = content)
+        MaterialTheme(colorScheme = AirBridgeColors, typography = typography, shapes = AirBridgeShapes) {
+            // What has the focus with a TV remote or a keyboard (#52) gets a clear light wash instead of Material's faint
+            // 10 %, readable from across a room. Touch never focuses these, so phones look exactly the same.
+            CompositionLocalProvider(androidx.compose.material3.LocalRippleConfiguration provides FocusRipple, content = content)
+        }
     }
 }
+
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+private val FocusRipple = androidx.compose.material3.RippleConfiguration(
+    rippleAlpha = androidx.compose.material.ripple.RippleAlpha(draggedAlpha = 0.16f, focusedAlpha = 0.26f, hoveredAlpha = 0.08f, pressedAlpha = 0.10f),
+)
 
 /**
  * Keeps every screen usable whatever the phone's "Display size" and "Font size" are set to.
