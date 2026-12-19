@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">Ce téléviseur</string>
+    <string name="aw_join_wifi_sub">Connectez ce téléviseur au Wi-Fi, et l\'autre appareil au même Wi-Fi.</string>
+    <string name="aw_files_to_send">Partagés par ce téléviseur</string>
+    <string name="aw_instructions">Sur un téléphone, scannez ce code avec l\'appareil photo et ouvrez le lien. Il doit être sur le même Wi-Fi que ce téléviseur.</string>
+    <string name="setup_turn_on_long">Activez « %1$s » dans les paramètres d\'accessibilité pour que le curseur apparaisse et que vos clics atteignent ce téléviseur.</string>
+    <string name="setup_a11y_why">Permet à votre ordinateur de déplacer le pointeur, de cliquer et de saisir du texte sur ce téléviseur.</string>
+    <string name="setup_a11y_skip">Votre ordinateur ne peut ni déplacer le pointeur, ni cliquer, ni saisir du texte sur ce téléviseur : le contrôle à distance reste désactivé.</string>
+    <string name="setup_a11y_find">Android ne défile peut-être pas jusque-là pour vous. Si vous ne le voyez pas, faites défiler jusqu\'en bas vers « %1$s » (certains téléviseurs disent « %2$s ») et cherchez AirBridge.</string>
+    <string name="adv_sub">Conseils pour les téléviseurs qui ferment sans cesse AirBridge en arrière-plan</string>
+    <string name="this_phone_lc">ce téléviseur</string>
+    <string name="accessibility_service_description">Permet à un ordinateur associé de contrôler ce téléviseur : affiche un curseur quand votre souris passe sur le téléviseur, clique, fait glisser, fait défiler et effectue des actions système (accueil, retour, applis récentes, volume, médias). Ce service ne peut pas lire le contenu de votre écran. La saisie depuis votre ordinateur passe par le service distinct et facultatif « Saisie et presse-papiers AirBridge ».</string>
+    <string name="a11y_keepalive">Le service se désactive sans cesse ? Certains téléviseurs ferment les applis en arrière-plan, et Android désactive alors leurs services d\'accessibilité. Laissez AirBridge fonctionner en arrière-plan sans restriction si votre téléviseur le permet.</string>
+    <string name="cg_title">Votre téléviseur, depuis ce clavier</string>
+    <string name="cg_settings_sub">Ce que font les touches et le trackpad d\'un ordinateur sur ce téléviseur</string>
+    <string name="pm_request_title">%1$s veut afficher l\'écran de ce téléviseur</string>
+    <string name="pm_ask_title">Afficher l\'écran de ce téléviseur sur %1$s ?</string>
+    <string name="mt_sub_on">Vos ordinateurs affichent l\'écran de ce téléviseur tout de suite, sans la question d\'Android. La notification reste visible pendant la recopie.</string>
+    <string name="hub_turn_on_control">Activez « %1$s » dans les paramètres d\'accessibilité pour que votre ordinateur puisse contrôler ce téléviseur</string>
+    <string name="files_empty_sub">Les fichiers envoyés à ce téléviseur arrivent ici et dans Téléchargements, dossier AirBridge Transfers.</string>
+    <string name="files_delete_body">Le fichier est retiré définitivement de ce téléviseur.</string>
+    <string name="q_nearby_what">Permet à AirBridge de trouver votre ordinateur et des téléphones proches via Bluetooth et Wi-Fi.</string>
+    <string name="q_nearby_skip">L\'appairage avec un téléphone proche par Bluetooth ne marchera pas.</string>
+    <string name="pair_again">%1$s ne reconnaît plus ce téléviseur. Associez-le à nouveau.</string>
+    <string name="same_code_phones">Vérifiez que le téléphone et ce téléviseur affichent le même code.</string>
+    <string name="incoming_pair_body">Il demande à s\'associer avec ce téléviseur. Ne confirmez que s\'il affiche le même code et que c\'est vous qui avez lancé l\'opération.</string>
+    <string name="looking_wifi_sub">Ouvrez AirBridge sur votre Mac, votre PC ou votre téléphone. Les deux doivent être sur le même Wi-Fi.</string>
+    <string name="by_address_mine">Vous ne le voyez pas ? Saisissez son adresse. Ce téléviseur est %1$s</string>
+    <string name="find_nearby_sub">Pas sur le même Wi-Fi ? Associez-les plutôt via Bluetooth. Autorisez-le sur le téléphone et sur ce téléviseur.</string>
+    <string name="qr_need_wifi">Connectez d\'abord ce téléviseur au Wi-Fi : l\'autre appareil le joint via le réseau.</string>
+    <string name="qr_how">Sur votre téléphone : AirBridge › Ajouter un appareil › Scanner un code QR.</string>
+    <string name="this_phone_named">Ce téléviseur · %1$s</string>
+    <string name="no_devices_sub">Associez votre Mac, votre PC ou votre téléphone pour partager le presse-papiers et des fichiers.</string>
+    <string name="cant_control_yet">%1$s ne peut pas encore contrôler ce téléviseur</string>
+    <string name="cant_control_body">Activez « Contrôle universel AirBridge » dans les paramètres d\'accessibilité pour que le curseur apparaisse et que vos clics atteignent ce téléviseur. Il ne peut pas lire votre écran.</string>
+    <string name="phone_name">Nom du téléviseur</string>
+    <string name="this_phone">Ce téléviseur</string>
+    <string name="rename_phone">Renommer ce téléviseur</string>
+    <string name="visible_nearby_sub">Permet aux téléphones Android proches de trouver ce téléviseur et de s\'y associer</string>
+    <string name="language_system">Comme le téléviseur</string>
+    <string name="connect_from_other">%1$s se connecte à ce téléviseur. Ouvrez AirBridge là-bas et appuyez aussi sur Connecter.</string>
+    <string name="lk_api">Ce téléviseur ne peut pas rejoindre de liaison Wi-Fi Direct (Android 10 ou version ultérieure requis)</string>
+    <string name="tk_tap_field">Sélectionnez un champ de texte sur le téléviseur pour y saisir</string>
+</resources>

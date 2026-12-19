@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">Dieser Fernseher</string>
+    <string name="aw_join_wifi_sub">Verbinde diesen Fernseher mit dem WLAN und das andere Gerät mit demselben WLAN.</string>
+    <string name="aw_files_to_send">Von diesem Fernseher geteilt</string>
+    <string name="aw_instructions">Scanne den Code mit der Kamera eines Smartphones und öffne den Link. Es muss im selben WLAN sein wie dieser Fernseher.</string>
+    <string name="setup_turn_on_long">Aktiviere „%1$s“ in den Bedienungshilfen, damit der Cursor erscheint und deine Klicks diesen Fernseher erreichen.</string>
+    <string name="setup_a11y_why">Lässt deinen Computer auf diesem Fernseher den Zeiger bewegen, klicken und schreiben.</string>
+    <string name="setup_a11y_skip">Dein Computer kann auf diesem Fernseher weder den Zeiger bewegen noch klicken oder schreiben – die Fernsteuerung bleibt aus.</string>
+    <string name="setup_a11y_find">Android scrollt vielleicht nicht von selbst dorthin. Wenn du es nicht siehst, scrolle ganz nach unten zu „%1$s“ (manche Fernseher sagen „%2$s“) und suche AirBridge.</string>
+    <string name="adv_sub">Tipps für Fernseher, die AirBridge im Hintergrund immer wieder beenden</string>
+    <string name="this_phone_lc">dieser Fernseher</string>
+    <string name="accessibility_service_description">Ermöglicht einem gekoppelten Computer, diesen Fernseher zu steuern: zeigt einen Cursor, wenn deine Maus auf den Fernseher wechselt, klickt, zieht, scrollt und führt Systemaktionen aus (Startbildschirm, Zurück, Übersicht, Lautstärke, Medien). Dieser Dienst kann deine Bildschirminhalte nicht lesen. Tippen vom Computer aus nutzt den separaten, optionalen Dienst „AirBridge Tippen &amp; Zwischenablage“.</string>
+    <string name="a11y_keepalive">Dienst schaltet sich immer wieder aus? Manche Fernseher schließen Hintergrund-Apps und Android deaktiviert dann deren Bedienungshilfen. Lass AirBridge ohne Einschränkungen im Hintergrund laufen, falls dein Fernseher das anbietet.</string>
+    <string name="cg_title">Dein Fernseher, von dieser Tastatur</string>
+    <string name="cg_settings_sub">Was Tasten und Trackpad eines Computers auf diesem Fernseher tun</string>
+    <string name="pm_request_title">%1$s möchte den Bildschirm dieses Fernsehers anzeigen</string>
+    <string name="pm_ask_title">Bildschirm dieses Fernsehers auf %1$s zeigen?</string>
+    <string name="mt_sub_on">Deine Computer zeigen den Bildschirm dieses Fernsehers sofort, ohne die Android-Abfrage. Die Benachrichtigung bleibt sichtbar, solange es läuft.</string>
+    <string name="hub_turn_on_control">Aktiviere „%1$s“ in den Bedienungshilfen, damit dein Computer diesen Fernseher steuern kann</string>
+    <string name="files_empty_sub">Dateien, die an diesen Fernseher gesendet werden, landen hier und unter Downloads im Ordner AirBridge Transfers.</string>
+    <string name="files_delete_body">Die Datei wird endgültig von diesem Fernseher entfernt.</string>
+    <string name="q_nearby_what">Damit findet AirBridge deinen Computer und Smartphones in deiner Nähe über Bluetooth und WLAN.</string>
+    <string name="q_nearby_skip">Das Koppeln mit einem Smartphone in der Nähe per Bluetooth funktioniert nicht.</string>
+    <string name="pair_again">%1$s erkennt diesen Fernseher nicht mehr. Koppele ihn neu.</string>
+    <string name="same_code_phones">Das Smartphone und dieser Fernseher müssen denselben Code anzeigen.</string>
+    <string name="incoming_pair_body">Es möchte sich mit diesem Fernseher koppeln. Bestätige nur, wenn derselbe Code angezeigt wird und du das gestartet hast.</string>
+    <string name="looking_wifi_sub">Öffne AirBridge auf deinem Mac, PC oder Smartphone. Beide müssen im selben WLAN sein.</string>
+    <string name="by_address_mine">Nicht sichtbar? Gib die Adresse ein. Dieser Fernseher ist %1$s</string>
+    <string name="find_nearby_sub">Nicht im selben WLAN? Stattdessen über Bluetooth koppeln. Auf dem Smartphone und diesem Fernseher erlauben.</string>
+    <string name="qr_need_wifi">Verbinde diesen Fernseher zuerst mit einem WLAN: Das andere Gerät erreicht ihn über das Netzwerk.</string>
+    <string name="qr_how">Auf deinem Smartphone: AirBridge › Gerät hinzufügen › QR-Code scannen.</string>
+    <string name="this_phone_named">Dieser Fernseher · %1$s</string>
+    <string name="no_devices_sub">Kopple deinen Mac, PC oder dein Smartphone, um Zwischenablage und Dateien zu teilen.</string>
+    <string name="cant_control_yet">%1$s kann diesen Fernseher noch nicht steuern</string>
+    <string name="cant_control_body">Aktiviere „AirBridge Universelle Steuerung“ in den Bedienungshilfen, damit der Cursor erscheint und deine Klicks diesen Fernseher erreichen. Der Dienst kann deinen Bildschirm nicht lesen.</string>
+    <string name="phone_name">Name des Fernsehers</string>
+    <string name="this_phone">Dieser Fernseher</string>
+    <string name="rename_phone">Diesen Fernseher umbenennen</string>
+    <string name="visible_nearby_sub">Android-Smartphones in der Nähe können diesen Fernseher finden und sich koppeln</string>
+    <string name="language_system">Wie der Fernseher</string>
+    <string name="connect_from_other">%1$s verbindet sich mit diesem Fernseher. Öffne dort AirBridge und klicke auch auf Verbinden.</string>
+    <string name="lk_api">Dieser Fernseher unterstützt kein Wi-Fi Direct (Android 10 oder höher erforderlich)</string>
+    <string name="tk_tap_field">Wähle auf dem Fernseher ein Textfeld aus, um hineinzuschreiben</string>
+</resources>

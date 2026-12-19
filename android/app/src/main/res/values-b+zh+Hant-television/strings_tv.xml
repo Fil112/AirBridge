@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">這台電視</string>
+    <string name="aw_join_wifi_sub">將這台電視連線到 Wi-Fi，並讓另一台裝置連線同一 Wi-Fi。</string>
+    <string name="aw_files_to_send">由這台電視共享</string>
+    <string name="aw_instructions">在手機上用相機掃描此QR 碼並開啟連結。手機必須和這台電視連線同一 Wi-Fi。</string>
+    <string name="setup_turn_on_long">請在無障礙設定中開啟「%1$s」，這樣游標才能出現，你的點擊才能到達這台電視。</string>
+    <string name="setup_a11y_why">讓你的電腦在這台電視上移動指標、點擊和輸入。</string>
+    <string name="setup_a11y_skip">你的電腦無法在這台電視上移動指標、點擊或輸入，因此遠端控制會保持關閉。</string>
+    <string name="setup_a11y_find">Android 可能不會自動滾動到那裡。如果你沒看到它，請一直向下滾動到「%1$s」（有些電視顯示為「%2$s」），然後尋找 AirBridge。</string>
+    <string name="adv_sub">適用於總是在後台關閉 AirBridge 的電視的提示</string>
+    <string name="this_phone_lc">這台電視</string>
+    <string name="accessibility_service_description">讓已配對的電腦控制這台電視：當滑鼠移到電視上時顯示游標，執行點擊、拖動、滾動以及系統操作（主畫面、返回、最近使用的應用程式、音量、媒體）。此服務無法讀取螢幕上的內容。從電腦輸入文字需要使用單獨的可選服務「AirBridge 輸入和剪貼簿」。</string>
+    <string name="a11y_keepalive">服務總是被關閉？有些電視會關閉後台應用程式，隨後 Android 會關閉它們的無障礙服務。如果你的電視支援，請允許 AirBridge 在後台不受限制地執行。</string>
+    <string name="cg_title">用這個鍵盤控制你的電視</string>
+    <string name="cg_settings_sub">電腦的按鍵和觸控板在這台電視上的作用</string>
+    <string name="pm_request_title">%1$s 想要顯示這台電視的螢幕</string>
+    <string name="pm_ask_title">要在 %1$s 上顯示這台電視的螢幕嗎？</string>
+    <string name="mt_sub_on">你的電腦會立即顯示這台電視的螢幕，不會出現 Android 的提示。開啟期間仍會顯示通知。</string>
+    <string name="hub_turn_on_control">請在無障礙設定中開啟「%1$s」，讓電腦可以控制這台電視</string>
+    <string name="files_empty_sub">傳送到這台電視的檔案會出現在這裡，以及「下載」中的 AirBridge Transfers 資料夾裡。</string>
+    <string name="files_delete_body">它將從這台電視上永久刪除。</string>
+    <string name="q_nearby_what">讓 AirBridge 透過藍牙和 Wi-Fi 找到你附近的電腦和手機。</string>
+    <string name="q_nearby_skip">將無法透過藍牙與附近的手機配對。</string>
+    <string name="pair_again">%1$s 不再辨識這台電視。請重新配對。</string>
+    <string name="same_code_phones">請確保手機和這台電視顯示相同的程式碼。</string>
+    <string name="incoming_pair_body">它請求與這台電視配對。只有在它顯示相同的程式碼，並且是你發起的配對時才確認。</string>
+    <string name="looking_wifi_sub">在你的 Mac、PC 或手機上開啟 AirBridge。兩者需要連線同一 Wi-Fi。</string>
+    <string name="by_address_mine">看不到它？請輸入它的位址。這台電視的位址是 %1$s</string>
+    <string name="find_nearby_sub">不在同一 Wi-Fi 上？可以改用藍牙配對。請在手機和這台電視上都允許。</string>
+    <string name="qr_need_wifi">請先將這台電視連線到 Wi-Fi：另一台裝置會透過網路連線它。</string>
+    <string name="qr_how">在你的手機上：AirBridge › 新增裝置 › 掃描QR 碼。</string>
+    <string name="this_phone_named">這台電視 · %1$s</string>
+    <string name="no_devices_sub">配對你的 Mac、PC 或手機，即可共享剪貼簿和檔案。</string>
+    <string name="cant_control_yet">%1$s 還不能控制這台電視</string>
+    <string name="cant_control_body">請在無障礙設定中開啟「AirBridge Universal Control」，這樣游標才能出現，你的點擊才能到達這台電視。它無法讀取你的螢幕。</string>
+    <string name="phone_name">電視名稱</string>
+    <string name="this_phone">這台電視</string>
+    <string name="rename_phone">重新命名這台電視</string>
+    <string name="visible_nearby_sub">讓附近的 Android 手機能找到這台電視並與之配對</string>
+    <string name="language_system">與電視相同</string>
+    <string name="connect_from_other">%1$s 正在連線這台電視。請在那裡開啟 AirBridge，也點擊「連線」。</string>
+    <string name="lk_api">這台電視無法加入 Wi-Fi Direct 連線（需要 Android 10 或更高版本）</string>
+    <string name="tk_tap_field">選取電視上的文字框即可在其中輸入</string>
+</resources>
