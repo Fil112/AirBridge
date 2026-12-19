@@ -14,4 +14,6 @@
     <locale android:name="es" />
     <locale android:name="ru" />
     <locale android:name="ko" />
+    <locale android:name="zh-Hans" />
+    <locale android:name="zh-Hant" />
 </locale-config>

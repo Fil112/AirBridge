@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="your_mac">你的 Mac</string>
+    <string name="your_pc">你的 PC</string>
+    <string name="your_computer">你的电脑</string>
+    <string name="your_other_phone">你的另一部手机</string>
+    <string name="setup_turn_on_short">请在无障碍设置中开启“%1$s”</string>
+    <string name="setup_turn_on_long">请在无障碍设置中开启“%1$s”，这样光标才能出现，你的点击才能到达这部手机。</string>
+</resources>

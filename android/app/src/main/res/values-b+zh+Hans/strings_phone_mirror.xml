@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pm_channel_request">屏幕共享请求</string>
+    <string name="pm_channel_ongoing">屏幕共享</string>
+    <string name="pm_request_title">%1$s 想要显示这部手机的屏幕</string>
+    <string name="pm_request_text">点按即可允许</string>
+    <string name="pm_request_decline">以后再说</string>
+    <string name="pm_ongoing_title">正在 %1$s 上显示你的屏幕</string>
+    <string name="pm_ongoing_text">你屏幕上的所有内容在那里都可见</string>
+    <string name="pm_stop">停止</string>
+    <string name="pm_sink_allow">在 %1$s 上点按“允许”</string>
+    <string name="pm_sink_denied">%1$s 未允许屏幕共享</string>
+    <string name="pm_sink_stopped">%1$s 已停止共享屏幕</string>
+    <string name="pm_ask_title">要在 %1$s 上显示这部手机的屏幕吗？</string>
+    <string name="pm_ask_allow">允许</string>
+    <string name="mt_section">屏幕镜像</string>
+    <string name="mt_title">镜像无需询问</string>
+    <string name="mt_sub_on">你的电脑会立即显示这部手机的屏幕，不会出现 Android 的提示。开启期间仍会显示通知。</string>
+    <string name="mt_sub_off">每次共享屏幕前 Android 都会询问。开启此项即可让你的电脑跳过询问。</string>
+    <string name="mt_needs_computer">开启此功能需要你的 Mac，或一台装有 adb 的 PC，只需一次：连接后重试。或者在任意装有 adb 的电脑上运行：</string>
+    <string name="mt_asking">正在询问 %1$s…</string>
+    <string name="mt_setup">在 %1$s 上完成 Pro 镜像的设置。之后镜像会立即被信任。</string>
+    <string name="mt_failed">无法开启。</string>
+    <string name="mt_retry">重试</string>
+</resources>

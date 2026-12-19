@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cg_title">用這個鍵盤控制你的手機</string>
+    <string name="cg_intro">輕觸一個文字框，直接輸入即可。其他操作：</string>
+    <string name="cg_mac">Mac 鍵盤</string>
+    <string name="cg_windows">Windows 鍵盤</string>
+    <string name="cg_done">知道了</string>
+    <string name="cg_around">導航</string>
+    <string name="cg_home">主畫面</string>
+    <string name="cg_back">返回</string>
+    <string name="cg_open_apps">開啟的應用程式</string>
+    <string name="cg_not_typing">在你沒有打字時</string>
+    <string name="cg_last_app">上一個應用程式</string>
+    <string name="cg_all_apps">所有應用程式</string>
+    <string name="cg_notifs">通知</string>
+    <string name="cg_shade">再按一次開啟快速設定</string>
+    <string name="cg_hand">觸控板或滑鼠</string>
+    <string name="cg_scroll">滾動、翻頁</string>
+    <string name="cg_scroll_how">兩根手指，或使用滾輪。滑動一下，它就會繼續滑動。</string>
+    <string name="cg_hold">長按</string>
+    <string name="cg_hold_how">或按右鍵</string>
+    <string name="cg_drag">拖動</string>
+    <string name="cg_drag_how">或按住按鈕</string>
+    <string name="cg_go_home">回到電腦</string>
+    <string name="cg_go_home_how">從你進來的那一側推回去</string>
+    <string name="cg_sound">聲音和亮度</string>
+    <string name="cg_volume">音量</string>
+    <string name="cg_brightness">亮度</string>
+    <string name="cg_music">上一首、播放、下一首</string>
+    <string name="cg_dnd">零打擾</string>
+    <string name="cg_write">書寫</string>
+    <string name="cg_word">刪除一個詞</string>
+    <string name="cg_line">刪除該行</string>
+    <string name="cg_copy">複製、貼上</string>
+    <string name="cg_undo">還原</string>
+    <string name="cg_settings">鍵盤快捷鍵</string>
+    <string name="cg_settings_sub">電腦的按鍵和觸控板在這部手機上的作用</string>
+</resources>

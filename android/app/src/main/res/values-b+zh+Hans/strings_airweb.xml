@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aw_this_phone">这部手机</string>
+    <string name="aw_cant_read_one">无法读取该文件</string>
+    <string name="aw_cant_read_some">无法读取部分文件</string>
+    <string name="aw_stop">停止</string>
+    <string name="aw_join_wifi">加入 Wi-Fi 网络</string>
+    <string name="aw_join_wifi_sub">将这部手机连接到 Wi-Fi，或开启它的热点并让另一部手机连接。</string>
+    <string name="aw_wifi_settings">打开 Wi-Fi 设置</string>
+    <string name="aw_start_failed">无法启动 AirWeb</string>
+    <string name="aw_start_failed_sub">可能有其他应用正在使用网络端口。请重试。</string>
+    <string name="aw_try_again">重试</string>
+    <string name="aw_files_to_send">由这部手机共享</string>
+    <string name="aw_nothing_added">未添加任何内容</string>
+    <string name="aw_nothing_added_sub">所有已连接的人也可以添加文件。在这里添加文件即可共享。</string>
+    <string name="aw_downloaded_ago">已下载：%1$s</string>
+    <string name="aw_remove">移除 %1$s</string>
+    <string name="aw_received">由他人添加</string>
+    <string name="aw_nothing_yet">还没有</string>
+    <string name="aw_nothing_yet_sub">其他人添加的文件会出现在这里以及 %1$s 中。</string>
+    <string name="aw_tap_to_open">点按即可打开</string>
+    <string name="aw_didnt_finish">未完成</string>
+    <string name="aw_receiving_pct">正在接收 · %1$d%%</string>
+    <string name="aw_link_copied">链接已复制</string>
+    <string name="aw_copy_link">复制链接</string>
+    <string name="aw_instructions">在另一部手机上用相机扫描此二维码并打开链接。两部手机必须连接同一 Wi-Fi，或者连接到这部手机的热点。</string>
+    <string name="aw_another_address">使用其他地址</string>
+    <string name="aw_qr_desc">AirWeb 链接的二维码</string>
+    <string name="aw_no_app">没有应用可以打开此文件</string>
+    <string name="aw_add_files">添加文件</string>
+    <string name="aw_connected_none">还没有人连接</string>
+    <string name="aw_connected_none_sub">加入的每个人都会看到相同的文件，并且可以添加或下载。</string>
+    <string name="aw_from">来自 %1$s</string>
+    <string name="aw_stop_sharing">停止共享 %1$s</string>
+    <string name="aw_not_shared">未共享</string>
+    <plurals name="aw_connected">
+        <item quantity="other">已连接 %d 台设备</item>
+    </plurals>
+</resources>

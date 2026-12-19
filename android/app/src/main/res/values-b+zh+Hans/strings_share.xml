@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sh_not_connected">设备目前未连接</string>
+    <string name="sh_no_devices">没有连接设备</string>
+    <string name="sh_send_to">发送到</string>
+    <string name="sh_tap_to_send">点按即可发送</string>
+    <string name="sh_hold_to_choose">按住可选择多个</string>
+    <string name="sh_send">发送</string>
+    <string name="sh_choose_several">选择多个</string>
+    <string name="sh_airweb_sub">发送到没有此应用的手机或电脑</string>
+    <string name="sh_cant_read_files">无法读取共享的文件</string>
+    <string name="sh_cant_receive_files">%1$s 无法接收文件</string>
+    <string name="sh_sending">正在将 %1$s 发送到 %2$s…</string>
+    <string name="sh_cant_read_file">无法读取共享的文件</string>
+    <string name="sh_sent_to">已发送到 %1$s</string>
+    <string name="sh_send_failed">无法发送：%1$s 未连接</string>
+    <string name="sh_sent_except">已发送，%1$s 除外</string>
+    <string name="sh_nothing">没有可共享的内容</string>
+    <plurals name="sh_selected">
+        <item quantity="other">已选择 %1$d 个</item>
+    </plurals>
+    <plurals name="sh_files">
+        <item quantity="other">%1$d 个文件</item>
+    </plurals>
+</resources>

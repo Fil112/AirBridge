@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ce_calls_dialog_body">为了显示来电并接听或挂断，AirBridge 需要“电话”权限。\n\n通讯录：你的电脑会像手机一样显示来电者的姓名和照片。可选。\n\n附近的设备：只有当你在电脑前或手机就在附近时，电脑才会响铃，否则保持安静。可选。\n\n通话记录：让 AirBridge 看到正在响铃的来电号码，使电脑能立即显示来电者。永远不会读取你的通话历史。可选。\n\n通话详情只会加密发送到你自己已配对的设备。</string>
+    <string name="ce_number_title">从第一声铃响就显示来电者</string>
+    <string name="ce_number_sub">只有获得“通话记录”权限，手机才会把来电号码提供给 AirBridge。它只用于正在响铃或正在拨打的通话；永远不会读取你的通话历史。</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plat_mac">Mac</string>
+    <string name="plat_windows">Windows PC</string>
+    <string name="plat_linux">Linux</string>
+    <string name="plat_android">Android</string>
+    <string name="plat_ios">iPhone 或 iPad</string>
+    <string name="plat_device">设备</string>
+    <string name="noun_mac">Mac</string>
+    <string name="noun_pc">PC</string>
+    <string name="noun_phone">手机</string>
+    <string name="noun_iphone">iPhone</string>
+    <string name="noun_computer">电脑</string>
+    <string name="status_desc">状态：%1$s</string>
+    <string name="svc_core_name">AirBridge Universal Control</string>
+    <string name="svc_text_name">AirBridge 输入和剪贴板</string>
+    <string name="tile_sync_clipboard">同步剪贴板</string>
+</resources>

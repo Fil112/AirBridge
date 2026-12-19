@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="svc_waiting">正在等待设备</string>
+    <string name="svc_open_to_pair">打开 AirBridge 以配对</string>
+    <plurals name="svc_not_connected">
+        <item quantity="other">%1$s 未连接</item>
+    </plurals>
+    <plurals name="svc_paired_none">
+        <item quantity="other">已配对 %1$d 台，目前都无法连接</item>
+    </plurals>
+</resources>

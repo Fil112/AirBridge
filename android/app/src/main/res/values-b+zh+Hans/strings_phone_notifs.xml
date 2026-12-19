@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pn_listener_name">AirBridge 通知</string>
+    <string name="pn_section">通知和来电</string>
+    <string name="pn_notifs_title">在电脑上显示手机通知</string>
+    <string name="pn_notifs_sub">在已配对的 Mac 或 PC 上查看、回复和清除它们。它们只会加密发送到你自己的设备。</string>
+    <string name="pn_access_off_title">通知使用权已关闭</string>
+    <string name="pn_access_off_sub">请在系统设置中开启“%1$s”。如果它的开关显示为灰色，请先打开“应用信息” › ⋮ › “允许受限制的设置”，然后重试。</string>
+    <string name="pn_app_info">应用信息</string>
+    <string name="pn_access_dialog_title">电脑上的通知</string>
+    <string name="pn_access_dialog_body">AirBridge 会读取这部手机上的通知，并将它们显示在你配对的电脑上，以便你在那里回复或清除。\n\n它们只会加密发送到你自己已配对的设备，永远不会上传到任何地方。此开关关闭时，不会发送任何内容。\n\n在下一个屏幕上，开启“%1$s”。如果开关显示为灰色，请返回，打开“应用信息” › ⋮ › “允许受限制的设置”，然后重试。</string>
+    <string name="pn_continue">继续</string>
+    <string name="pn_apps_title">应用</string>
+    <string name="pn_apps_all">所有应用</string>
+    <plurals name="pn_apps_muted">
+        <item quantity="other">已隐藏 %1$d 个应用</item>
+    </plurals>
+    <string name="pn_apps_header">来自已开启应用的通知会发送到你的电脑。最近发过通知的应用排在前面。</string>
+    <string name="pn_apps_loading">正在加载应用…</string>
+    <string name="pn_private_hint">当锁屏隐藏敏感内容时，通知会等到你解锁手机后再发送。</string>
+    <string name="pn_calls_title">在电脑上处理来电</string>
+    <string name="pn_calls_sub">查看来电者，然后在电脑上接听、拒接或挂断。通话声音保留在手机上。</string>
+    <string name="pn_calls_dialog_body">为了显示来电并接听或挂断，AirBridge 需要“电话”权限。通讯录是可选的，只用于为号码显示姓名。\n\n通话本身保留在手机上：通过手机的扬声器、听筒或蓝牙耳机通话。Android 不允许应用将通话声音传到电脑。\n\n通话详情只会加密发送到你自己已配对的设备。</string>
+    <string name="pn_calls_limited_title">“电话”权限已关闭</string>
+    <string name="pn_calls_limited_sub">只有手机的电话应用以通知形式显示的来电才会到达你的电脑，而且可能无法接听。请在应用权限中允许“电话”。</string>
+</resources>
