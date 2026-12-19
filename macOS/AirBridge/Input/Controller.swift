@@ -10,6 +10,7 @@ nonisolated final class Controller: @unchecked Sendable {
 
     private var runLoop: CFRunLoop?
     private var tap: CFMachPort?
+    private var tapSource: CFRunLoopSource?
     private var flushTimer: CFRunLoopTimer?
 
     private struct Session {
@@ -98,8 +99,9 @@ nonisolated final class Controller: @unchecked Sendable {
             let rl = CFRunLoopGetCurrent()!
             runLoop = rl
             capsOn = CGEventSource.flagsState(.hidSystemState).contains(.maskAlphaShift)
-            // Polls until Accessibility is granted, then keeps the tap installed and enabled.
-            let poll = CFRunLoopTimerCreateWithHandler(nil, CFAbsoluteTimeGetCurrent(), 2.0, 0, 0) { [weak self] _ in
+            // Polls until Accessibility is granted, then keeps the tap installed and enabled, and removes it the moment
+            // Accessibility is taken away again (see dropTap). Twice a second, so a revoked permission never holds the Mac.
+            let poll = CFRunLoopTimerCreateWithHandler(nil, CFAbsoluteTimeGetCurrent(), 0.5, 0, 0) { [weak self] _ in
                 self?.ensureTap()
             }
             CFRunLoopAddTimer(rl, poll, .commonModes)
@@ -121,6 +123,7 @@ nonisolated final class Controller: @unchecked Sendable {
         t.qualityOfService = .userInteractive
         t.start()
         ready.wait()
+        AccessWatch.shared.start { [weak self] in self?.perform { self?.ensureTap(now: true) } }
     }
 
     func perform(_ block: @escaping () -> Void) {
@@ -129,12 +132,23 @@ nonisolated final class Controller: @unchecked Sendable {
         CFRunLoopWakeUp(rl)
     }
 
-    private func ensureTap() {
+    private func ensureTap(now: Bool = false) {
         if let tap {
+            // The live check (see canStillTap): twice a second while the pointer or keyboard is on another device, where
+            // a lost permission would hold the whole Mac; every 2 s otherwise; at once when macOS says a switch changed.
+            let t = CFAbsoluteTimeGetCurrent()
+            if now || session != nil || lend != nil || t - lastProbe >= 2 {
+                lastProbe = t
+                let live = Self.canStillTap()
+                noteTrust(live)
+                guard live, AXIsProcessTrusted() else { dropTap("Accessibility turned off"); return }
+            }
+            if inputStalled() { dropTap("input isn't reaching the tap"); return }
             if !CGEvent.tapIsEnabled(tap: tap) { CGEvent.tapEnable(tap: tap, enable: true) }
             return
         }
-        guard AXIsProcessTrusted() else { return }
+        // No AXIsProcessTrusted() gate here: it is cached and can keep saying no after Accessibility is allowed again.
+        // tapCreate asks WindowServer, which answers live (nil while it isn't allowed, without asking the user anything).
         let types: [UInt32] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 14, 22, 25, 26, 27]
         let mask = types.reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << CGEventMask($1)) }
         let callback: CGEventTapCallBack = { _, type, event, refcon in
@@ -145,8 +159,101 @@ nonisolated final class Controller: @unchecked Sendable {
                                         eventsOfInterest: mask, callback: callback,
                                         userInfo: Unmanaged.passUnretained(self).toOpaque()) else { return }
         tap = t
-        CFRunLoopAddSource(runLoop, CFMachPortCreateRunLoopSource(kCFAllocatorDefault, t, 0), .commonModes)
+        let src = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, t, 0)
+        tapSource = src
+        CFRunLoopAddSource(runLoop, src, .commonModes)
         CGEvent.tapEnable(tap: t, enable: true)
+        lastTapEvent = 0
+        InputLog.shared.log("event tap installed")
+    }
+
+    /// Accessibility was turned off for AirBridge while the tap is installed (#49). macOS keeps sending every key and move
+    /// through a tap it no longer serves, so each one stalls; with the cursor detached and hidden for another screen, the
+    /// whole Mac seemed frozen until a forced restart. Let go of everything at once: the session ends, the cursor is
+    /// attached and shown again, the tap is removed. It comes back by itself once Accessibility is allowed again.
+    private func dropTap(_ why: String) {
+        guard let t = tap else { return }
+        InputLog.shared.log("\(why): event tap removed, cursor given back")
+        tapTimeouts.removeAll()
+        let wasControlling = session != nil || lend != nil
+        if let s = session { end(resumeAt: returnPoint(s), sendLeave: true) }
+        endLend()
+        CGEvent.tapEnable(tap: t, enable: false)
+        if let src = tapSource { CFRunLoopRemoveSource(runLoop, src, .commonModes) }
+        CFMachPortInvalidate(t)
+        tap = nil
+        tapSource = nil
+        // Nothing seen from here on can be trusted to pair up with what was seen before.
+        localKeys.removeAll()
+        localButtons.removeAll()
+        swallowKeyUps.removeAll()
+        swallowButtonUps.removeAll()
+        dragging = false
+        dragPbAtDown = -1
+        releaseStaged()
+        dragFiles = nil
+        resetCharge()
+        if catcherShown { DropCatcher.carrying = false; hideCatcher() }
+        // Even with no session the cursor must never stay detached or hidden.
+        CGAssociateMouseAndMouseCursorPosition(1)
+        DispatchQueue.main.async {
+            CursorHider.show()
+            CaptureHUD.shared.hide()
+            KeyboardCapture.shared.accessibilityLost()
+        }
+        if wasControlling {
+            ControlStatus.shared.showNotice(tr("Accessibility was turned off for AirBridge, so the mouse and keyboard are back on this Mac."), seconds: 8)
+        }
+    }
+
+    // MARK: tap health (#49)
+
+    /// When the tap last saw an event, and when macOS last switched it off for being slow.
+    private var lastTapEvent: CFAbsoluteTime = 0
+    private var tapTimeouts: [CFAbsoluteTime] = []
+    private var trustSeen = ""
+    private var lastProbe: CFAbsoluteTime = 0
+
+    /// Logs the cached and the live answer whenever either changes.
+    private func noteTrust(_ live: Bool) {
+        let now = "ax \(AXIsProcessTrusted() ? 1 : 0), tap \(live ? 1 : 0)"
+        guard now != trustSeen else { return }
+        trustSeen = now
+        InputLog.shared.log("access: \(now)")
+    }
+
+    /// Live answer to "may AirBridge still tap input?": WindowServer decides it each time a tap is created, while
+    /// AXIsProcessTrusted() and the preflight checks keep answering yes from a cache after Accessibility is turned off
+    /// (measured on macOS 26.5: "ax 1, post 1, listen 1" with the switch off). The probe tap is never added to a run
+    /// loop and goes at once. Any thread.
+    static func canStillTap() -> Bool {
+        let probe = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .tailAppendEventTap, options: .defaultTap,
+                                      eventsOfInterest: CGEventMask(1) << CGEventMask(CGEventType.flagsChanged.rawValue),
+                                      callback: { _, _, e, _ in Unmanaged.passUnretained(e) }, userInfo: nil)
+        guard let probe else { return false }
+        CFMachPortInvalidate(probe)
+        return true
+    }
+
+    /// The user is moving the mouse or typing (the HID system saw it), yet nothing has come through the tap for a while
+    /// although the cursor is on another device, where every event passes through it. Whatever the cause, the Mac would
+    /// look frozen: give everything back.
+    private func inputStalled() -> Bool {
+        guard session != nil, lastTapEvent > 0 else { return false }
+        let kinds: [CGEventType] = [.mouseMoved, .keyDown, .leftMouseDown, .leftMouseDragged, .scrollWheel]
+        let handsOn = kinds.map { CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: $0) }.min() ?? .infinity
+        return handsOn < 0.5 && CFAbsoluteTimeGetCurrent() - lastTapEvent > 2.0
+    }
+
+    /// macOS switched the tap off. Once is a slow moment; twice within 5 s means it can't be served, and switching it
+    /// back on would only stall every key and move again (the #49 freeze). Returns true when the tap was dropped.
+    private func tapTimedOut() -> Bool {
+        let now = CFAbsoluteTimeGetCurrent()
+        tapTimeouts = tapTimeouts.filter { now - $0 < 5 } + [now]
+        InputLog.shared.log("event tap switched off by macOS (\(tapTimeouts.count) in 5 s)")
+        if !Self.canStillTap() || !AXIsProcessTrusted() { dropTap("Accessibility turned off"); return true }
+        if tapTimeouts.count >= 2 { dropTap("event tap keeps timing out"); return true }
+        return false
     }
 
     // MARK: external events (tap thread via perform)
@@ -281,6 +388,8 @@ nonisolated final class Controller: @unchecked Sendable {
     private func handle(_ type: CGEventType, _ event: CGEvent) -> Unmanaged<CGEvent>? {
         let pass = Unmanaged.passUnretained(event)
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            // Turned off because Accessibility was taken away, or again and again: never switch it back on then (#49).
+            if tapTimedOut() { return pass }
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
             // We missed events while disabled; don't trust button/drag tracking.
             localButtons.removeAll()
@@ -291,6 +400,7 @@ nonisolated final class Controller: @unchecked Sendable {
             resetCharge()
             return pass
         }
+        lastTapEvent = CFAbsoluteTimeGetCurrent()
         if event.getIntegerValueField(.eventSourceUserData) == Injector.tag { return pass }
         if type == .flagsChanged { noteCaps(event.flags) }
         if session == nil {
@@ -1046,6 +1156,26 @@ nonisolated final class Controller: @unchecked Sendable {
         var ids = Set(peers.filter { $0.caps.contains("trackpad") }.map(\.id))
         if let s = session { ids.insert(s.peer) }
         for id in ids { PeerBus.shared.send(to: id, ["t": "key_state", "caps": on]) }
+    }
+}
+
+/// macOS posts "com.apple.accessibility.api" when an app's Accessibility switch changes. Delivered at once even while
+/// AirBridge (a menu bar app) is in the background, so the tap is checked right away, not only at the next poll.
+nonisolated final class AccessWatch: NSObject, @unchecked Sendable {
+    static let shared = AccessWatch()
+    private var onChange: (() -> Void)?
+
+    func start(_ onChange: @escaping () -> Void) {
+        self.onChange = onChange
+        DistributedNotificationCenter.default().addObserver(self, selector: #selector(changed), name: Notification.Name("com.apple.accessibility.api"),
+                                                            object: nil, suspensionBehavior: .deliverImmediately)
+    }
+
+    @objc private func changed() {
+        InputLog.shared.log("access: macOS says an Accessibility switch changed")
+        // The new state takes a moment to settle; check now and once more shortly after.
+        onChange?()
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.onChange?() }
     }
 }
 

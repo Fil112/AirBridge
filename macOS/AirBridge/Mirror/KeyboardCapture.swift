@@ -57,10 +57,17 @@ import SwiftUI
         self.view = view
         self.onRelease = onRelease
         armed = false
+        // Accessibility can be turned off while every key is held here: give the keyboard back at once (#49).
+        trustWatch = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in
+            // The live check: AXIsProcessTrusted() alone keeps saying yes after the switch is off (see Controller.canStillTap).
+            MainActor.assumeIsolated { if !Controller.canStillTap() || !AXIsProcessTrusted() { KeyboardCapture.shared.accessibilityLost() } }
+        }
         return true
     }
 
     func stop() {
+        trustWatch?.invalidate()
+        trustWatch = nil
         if let t = tap { CGEvent.tapEnable(tap: t, enable: false); CFMachPortInvalidate(t) }
         if let s = source { CFRunLoopRemoveSource(CFRunLoopGetMain(), s, .commonModes) }
         tap = nil
@@ -69,8 +76,19 @@ import SwiftUI
         onRelease = nil
     }
 
+    /// Accessibility was turned off: the tap can't serve the keys any more, so it goes and the keyboard is this Mac's again.
+    func accessibilityLost() {
+        guard active else { return }
+        let release = onRelease
+        stop()
+        release?()
+    }
+    private var trustWatch: Timer?
+
     private func handle(_ type: CGEventType, _ event: CGEvent) -> Unmanaged<CGEvent>? {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            // Turned off because Accessibility was taken away: never switch it back on then (#49).
+            guard Controller.canStillTap(), AXIsProcessTrusted() else { accessibilityLost(); return Unmanaged.passUnretained(event) }
             if let t = tap { CGEvent.tapEnable(tap: t, enable: true) }
             return Unmanaged.passUnretained(event)
         }
