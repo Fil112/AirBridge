@@ -117,10 +117,10 @@ struct PairSheet: View {
                 Button { PeerManager.shared.pairConfirm(hostId: h.id) } label: {
                     Card(padding: 14) {
                         HStack(spacing: 14) {
-                            Image(systemName: Platform.symbol(h.plat)).font(.system(size: 22, weight: .light)).frame(width: 34)
+                            Image(systemName: Platform.symbol(h.plat, id: h.id)).font(.system(size: 22, weight: .light)).frame(width: 34)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(h.name).font(.system(size: 16, weight: .semibold))
-                                Text(h.status ?? Platform.label(h.plat)).font(.system(size: 13)).foregroundStyle(Ink.secondary)
+                                Text(h.status ?? Platform.label(h.plat, id: h.id)).font(.system(size: 13)).foregroundStyle(Ink.secondary)
                             }
                             Spacer()
                         }

@@ -100,7 +100,7 @@ struct SettingsView: View {
                     if model.devices.isEmpty { Text(tr("None yet")).foregroundStyle(Ink.tertiary) }
                     ForEach(model.devices) { d in
                         HStack {
-                            Image(systemName: Platform.symbol(d.plat)).frame(width: 26)
+                            Image(systemName: Platform.symbol(d.plat, id: d.id)).frame(width: 26)
                             Text(d.name)
                             Spacer()
                             Text(d.connected ? tr("Connected") : tr("Offline")).foregroundStyle(Ink.tertiary)

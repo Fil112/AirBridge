@@ -49,6 +49,7 @@ nonisolated final class Discovery: @unchecked Sendable {
                   let id = txt["id"], !id.isEmpty, id != Identity.id else { continue }
             if let existing = next[id], existing.endpoint.serviceInterface == nil { continue }
             next[id] = DiscoveredHost(id: id, name: txt["name"] ?? id, plat: txt["plat"] ?? "", endpoint: r.endpoint)
+            if txt["plat"] == "android" { DeviceForm.note(id, form: txt["form"]) }
         }
         let appeared = Set(next.keys.filter { hosts[$0]?.endpoint != next[$0]?.endpoint })
         hosts = next
