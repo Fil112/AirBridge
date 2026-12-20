@@ -838,8 +838,8 @@ source→sink   {"t":"mirror_stop","reason":"user"}                // reason opt
   phone px / window pt ÷ 1.6 (the phone's scroll gain) so content follows the fingers, mouse wheel → `px:false`;
   right-click/Esc → Back (`action back` / `key` Esc), and `action home`/`recents` from the window's buttons or
   shortcuts (Mac ⌘1/⌘2, Windows Ctrl+1/Ctrl+2). The phone hides its own virtual cursor for the peer it streams to
-  (the sink draws a local pointer). While a mirror window has focus, its computer does not capture its pointer into
-  the same phone through a screen edge.
+  (the sink draws a local pointer), except while that computer controls it through a screen edge (§8.1): the pointer
+  crosses into a mirrored phone as into any other, and the phone shows its cursor again.
 
 ### 8.8 Drag and drop across devices ("carry")
 
