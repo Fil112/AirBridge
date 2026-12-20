@@ -593,14 +593,11 @@ final class MirrorWindow: NSWindow {
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
-        // While this window has focus it is the phone's controller: the edge crossing must not grab the cursor.
-        ControlGate.shared.mirrorFocus = peer.id
         root.screen.window?.makeFirstResponder(root.screen)
         updateCapture()
     }
 
     func windowDidResignKey(_ notification: Notification) {
-        if ControlGate.shared.mirrorFocus == peer.id { ControlGate.shared.mirrorFocus = nil }
         root.screen.releaseAll()
         updateCapture()
     }
@@ -623,7 +620,6 @@ final class MirrorWindow: NSWindow {
     func windowWillClose(_ notification: Notification) {
         if let o = defaultsObserver { NotificationCenter.default.removeObserver(o) }
         if KeyboardCapture.shared.active { KeyboardCapture.shared.stop() }
-        if ControlGate.shared.mirrorFocus == peer.id { ControlGate.shared.mirrorFocus = nil }
         session.stop()
         pro?.end()
         PhoneMirrorHub.shared.unregister(session)
