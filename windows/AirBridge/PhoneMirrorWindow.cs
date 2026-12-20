@@ -841,6 +841,12 @@ namespace AirBridge
             e.Handled = true;
             if (!CanControl) { ViewOnlyHint(); return; }
             int vk = KeyInterop.VirtualKeyFromKey(key);
+            // Volume, mute and the media keys work the phone, not this PC (#53); volume steps on while held.
+            if (KeyMap.ConsumerAction((uint)vk) is string action)
+            {
+                if (!e.IsRepeat || action.StartsWith("vol", StringComparison.Ordinal)) SendAction(action);
+                return;
+            }
             int hid = KeyMap.ToHid((uint)vk, 0, KeyMap.IsExtendedVk(vk));
             if (hid == 0) return;
             int mods = Mods();
