@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Windows;
@@ -29,6 +30,9 @@ namespace AirBridge
         private const int WM_CLIPBOARDUPDATE = 0x031D;
         private HwndSource? _hwndSource;
         private IntPtr _hwnd;
+        /// <summary>The hidden window, to own what <see cref="PutText"/> puts on the clipboard: after EmptyClipboard with no owner,
+        /// Windows refuses SetClipboardData. Static because the setters are; there is one listener.</summary>
+        private static IntPtr _owner;
 
         /// <summary>Raised on the STA thread with the new clipboard text.</summary>
         public event Action<string>? LocalTextChanged;
@@ -80,6 +84,7 @@ namespace AirBridge
         public void Start(Window hiddenWindow)
         {
             _hwnd = new WindowInteropHelper(hiddenWindow).EnsureHandle();
+            _owner = _hwnd;
             _hwndSource = HwndSource.FromHwnd(_hwnd);
             _hwndSource.AddHook(HwndHook);
             if (!Win32.AddClipboardFormatListener(_hwnd)) Log.Warn("AddClipboardFormatListener failed");
@@ -88,6 +93,7 @@ namespace AirBridge
         public void Stop()
         {
             if (_hwnd != IntPtr.Zero) Win32.RemoveClipboardFormatListener(_hwnd);
+            _owner = IntPtr.Zero;
             _hwndSource?.RemoveHook(HwndHook);
         }
 
@@ -220,13 +226,80 @@ namespace AirBridge
 
         public static bool TrySetText(string text)
         {
-            for (int i = 0; i < 10; i++)
+            // Up to a second: another app may still have the clipboard open, reading the copy before this one.
+            for (int i = 0; i < 20; i++)
             {
-                try { Put(d => d.SetText(text, TextDataFormat.UnicodeText)); return true; }
-                catch (Exception) { Thread.Sleep(30); }
+                try
+                {
+                    if (_owner == IntPtr.Zero) { Put(d => d.SetText(text, TextDataFormat.UnicodeText)); return true; }
+                    if (PutText(text)) return true;
+                }
+                catch (Exception) { }
+                Thread.Sleep(50);
             }
             return false;
         }
+
+        /// <summary>STA: received text, straight onto the clipboard with the plain Win32 calls. WPF's SetDataObject hands Windows
+        /// an object that is only filled in when someone asks, by this thread. Anything that watches the clipboard (Win+V history,
+        /// a clipboard manager) asks the moment the copy appears, while this thread is still inside SetDataObject waiting for the
+        /// clipboard, and both sides wait until Windows gives up: about 10 seconds for every copy from another device, then a
+        /// "Could not set clipboard" in the log. Text that is already there when the clipboard closes needs nobody to answer.</summary>
+        private static bool PutText(string text)
+        {
+            IntPtr textMem = Alloc(text), markMem = Alloc("1");
+            try
+            {
+                if (textMem == IntPtr.Zero || markMem == IntPtr.Zero || !OpenClipboard(_owner)) return false;
+                try
+                {
+                    if (!EmptyClipboard()) return false;
+                    // The mark goes in with the text, so the copy never shows up on the clipboard without it.
+                    if (SetClipboardData(ReceivedFormatId, markMem) == IntPtr.Zero) return false;
+                    markMem = IntPtr.Zero; // Windows owns it now
+                    if (SetClipboardData(CF_UNICODETEXT, textMem) == IntPtr.Zero) return false;
+                    textMem = IntPtr.Zero;
+                    return true;
+                }
+                finally { CloseClipboard(); }
+            }
+            finally
+            {
+                if (textMem != IntPtr.Zero) GlobalFree(textMem);
+                if (markMem != IntPtr.Zero) GlobalFree(markMem);
+            }
+        }
+
+        /// <summary>The text as a movable global block of UTF-16 with its terminating zero, the way the clipboard wants it.</summary>
+        private static IntPtr Alloc(string text)
+        {
+            int bytes = (text.Length + 1) * 2;
+            IntPtr mem = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)bytes);
+            if (mem == IntPtr.Zero) return IntPtr.Zero;
+            IntPtr p = GlobalLock(mem);
+            if (p == IntPtr.Zero) { GlobalFree(mem); return IntPtr.Zero; }
+            try
+            {
+                Marshal.Copy(text.ToCharArray(), 0, p, text.Length);
+                Marshal.WriteInt16(p, text.Length * 2, 0);
+            }
+            finally { GlobalUnlock(mem); }
+            return mem;
+        }
+
+        private const uint CF_UNICODETEXT = 13;
+        private const uint GMEM_MOVEABLE = 0x0002;
+        private static readonly uint ReceivedFormatId = RegisterClipboardFormat(ReceivedFormat);
+
+        [DllImport("user32.dll", SetLastError = true)] private static extern bool OpenClipboard(IntPtr owner);
+        [DllImport("user32.dll", SetLastError = true)] private static extern bool CloseClipboard();
+        [DllImport("user32.dll", SetLastError = true)] private static extern bool EmptyClipboard();
+        [DllImport("user32.dll", SetLastError = true)] private static extern IntPtr SetClipboardData(uint format, IntPtr mem);
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern uint RegisterClipboardFormat(string name);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr GlobalAlloc(uint flags, UIntPtr bytes);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr GlobalLock(IntPtr mem);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern bool GlobalUnlock(IntPtr mem);
+        [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr GlobalFree(IntPtr mem);
 
         public static bool TrySetFiles(StringCollection paths)
         {
