@@ -1,5 +1,7 @@
 //! Wayland screen capture: the ScreenCast portal (xdg-desktop-portal) picks the monitor and opens a PipeWire remote;
 //! a PipeWire stream on its own thread keeps the newest frame (BGRX, mapped memory) for [`PortalCapture::grab`].
+//! Dropping the capture ends the stream and closes the portal session, so the desktop stops sharing the screen (and
+//! its "screen is being shared" indicator goes) as soon as nobody mirrors this computer (#37).
 
 use ashpd::desktop::screencast::{CursorMode, Screencast, SourceType};
 use ashpd::desktop::PersistMode;
@@ -28,27 +30,58 @@ struct Shared {
 
 pub struct PortalCapture {
     shared: Arc<Mutex<Shared>>,
-    // Keeping the session alive keeps the stream alive.
-    _keep: std::thread::JoinHandle<()>,
+    /// Ends the stream; the thread then closes the portal session.
+    stop: pw::channel::Sender<()>,
+}
+
+impl Drop for PortalCapture {
+    fn drop(&mut self) {
+        let _ = self.stop.send(());
+    }
 }
 
 impl PortalCapture {
     pub fn open() -> Result<PortalCapture, String> {
-        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().map_err(|e| e.to_string())?;
-        let (fd, node, size) = rt.block_on(start_portal())?;
-        let shared = Arc::new(Mutex::new(Shared { size, ..Default::default() }));
+        let shared = Arc::new(Mutex::new(Shared::default()));
+        let (stop, stopped) = pw::channel::channel::<()>();
+        let (ready, started) = std::sync::mpsc::channel::<Result<(), String>>();
         let s = shared.clone();
-        let keep = std::thread::Builder::new()
+        std::thread::Builder::new()
             .name("pipewire".into())
             .spawn(move || {
-                // The portal session lives as long as this runtime does.
-                let _rt = rt;
-                if let Err(e) = run_stream(fd, node, s) {
-                    eprintln!("airbridge: PipeWire stream ended: {e}");
-                }
+                let rt = match tokio::runtime::Builder::new_current_thread().enable_all().build() {
+                    Ok(rt) => rt,
+                    Err(e) => return drop(ready.send(Err(e.to_string()))),
+                };
+                rt.block_on(async move {
+                    let proxy = match Screencast::new().await {
+                        Ok(p) => p,
+                        Err(e) => return drop(ready.send(Err(format!("no ScreenCast portal: {e}")))),
+                    };
+                    let session = match proxy.create_session().await {
+                        Ok(x) => x,
+                        Err(e) => return drop(ready.send(Err(e.to_string()))),
+                    };
+                    match start_portal(&proxy, &session).await {
+                        Ok((fd, node, size)) => {
+                            s.lock().unwrap().size = size;
+                            let _ = ready.send(Ok(()));
+                            if let Err(e) = run_stream(fd, node, s, stopped) {
+                                eprintln!("airbridge: PipeWire stream ended: {e}");
+                            }
+                        }
+                        Err(e) => {
+                            let _ = ready.send(Err(e));
+                        }
+                    }
+                    // Nobody mirrors this computer any more: the desktop stops sharing the screen.
+                    let _ = session.close().await;
+                    eprintln!("airbridge: screen sharing ended");
+                });
             })
             .map_err(|e| e.to_string())?;
-        Ok(PortalCapture { shared, _keep: keep })
+        started.recv().map_err(|_| "the screen thread ended".to_string())??;
+        Ok(PortalCapture { shared, stop })
     }
 
     pub fn size(&self) -> (usize, usize) {
@@ -61,15 +94,13 @@ impl PortalCapture {
     }
 }
 
-async fn start_portal() -> Result<(OwnedFd, u32, (usize, usize)), String> {
-    let proxy = Screencast::new().await.map_err(|e| format!("no ScreenCast portal: {e}"))?;
-    let session = proxy.create_session().await.map_err(|e| e.to_string())?;
+async fn start_portal(proxy: &Screencast<'_>, session: &ashpd::desktop::Session<'_, Screencast<'_>>) -> Result<(OwnedFd, u32, (usize, usize)), String> {
     let token = std::fs::read_to_string(token_path()).ok();
     proxy
-        .select_sources(&session, CursorMode::Embedded, SourceType::Monitor.into(), false, token.as_deref(), PersistMode::ExplicitlyRevoked)
+        .select_sources(session, CursorMode::Embedded, SourceType::Monitor.into(), false, token.as_deref(), PersistMode::ExplicitlyRevoked)
         .await
         .map_err(|e| e.to_string())?;
-    let streams = proxy.start(&session, None).await.map_err(|e| e.to_string())?.response().map_err(|e| format!("not allowed: {e}"))?;
+    let streams = proxy.start(session, None).await.map_err(|e| e.to_string())?.response().map_err(|e| format!("not allowed: {e}"))?;
     if let Some(t) = streams.restore_token() {
         let _ = std::fs::create_dir_all(token_path().parent().unwrap());
         let _ = std::fs::write(token_path(), t);
@@ -77,14 +108,19 @@ async fn start_portal() -> Result<(OwnedFd, u32, (usize, usize)), String> {
     let stream = streams.streams().first().ok_or("the desktop shared no screen")?;
     let size = stream.size().map(|(w, h)| (w.max(0) as usize, h.max(0) as usize)).unwrap_or((0, 0));
     let node = stream.pipe_wire_node_id();
-    let fd = proxy.open_pipe_wire_remote(&session).await.map_err(|e| e.to_string())?;
-    std::mem::forget(session); // ended with the process; closing it would stop the stream
+    let fd = proxy.open_pipe_wire_remote(session).await.map_err(|e| e.to_string())?;
     Ok((fd, node, size))
 }
 
-fn run_stream(fd: OwnedFd, node: u32, shared: Arc<Mutex<Shared>>) -> Result<(), pw::Error> {
+/// Runs until `stop` says so, or the desktop ends the stream (the user stopped sharing from its panel).
+fn run_stream(fd: OwnedFd, node: u32, shared: Arc<Mutex<Shared>>, stop: pw::channel::Receiver<()>) -> Result<(), pw::Error> {
     pw::init();
     let mainloop = pw::main_loop::MainLoop::new(None)?;
+    let _stop = stop.attach(mainloop.loop_(), {
+        let mainloop = mainloop.clone();
+        move |()| mainloop.quit()
+    });
+    let ended = mainloop.clone();
     let context = pw::context::Context::new(&mainloop)?;
     let core = context.connect_fd(fd, None)?;
     let stream = pw::stream::Stream::new(
@@ -98,6 +134,13 @@ fn run_stream(fd: OwnedFd, node: u32, shared: Arc<Mutex<Shared>>) -> Result<(), 
     )?;
     let _listener = stream
         .add_local_listener_with_user_data(shared)
+        .state_changed(move |_, shared, _, new| {
+            if matches!(new, pw::stream::StreamState::Error(_) | pw::stream::StreamState::Unconnected) {
+                eprintln!("airbridge: the desktop ended screen sharing: {new:?}");
+                shared.lock().unwrap().frame = None;
+                ended.quit();
+            }
+        })
         .param_changed(|_, shared, id, param| {
             let Some(param) = param else { return };
             if id != spa::param::ParamType::Format.as_raw() {
