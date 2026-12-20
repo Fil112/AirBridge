@@ -19,13 +19,13 @@ Everything goes over your own Wi-Fi. There's no account, no cloud, and nothing i
 ## Download
 
 <p align="center">
-  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Android.apk"><img src="docs/download/android.png" width="280" alt="Get it for Android"></a>
-  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Windows-x64.exe"><img src="docs/download/windows.png" width="280" alt="Download for Windows"></a>
-  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-macOS.dmg"><img src="docs/download/macos.png" width="280" alt="Download for macOS"></a>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Android.apk"><img src="docs/download/android.png" width="250" alt="Get it for Android"></a>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Windows-x64.exe"><img src="docs/download/windows.png" width="250" alt="Download for Windows"></a>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-macOS.dmg"><img src="docs/download/macos.png" width="250" alt="Download for macOS"></a>
   <br>
-  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Linux-x86_64.AppImage"><img src="docs/download/linux.png" width="280" alt="Download for Linux"></a>
-  <a href="https://shazanzaidi.com/airbridge/altstore/"><img src="docs/download/altstore.png" width="280" alt="Add to AltStore"></a>
-  <a href="https://github.com/ShazanZaidii/homebrew-tap"><img src="docs/download/homebrew.png" width="280" alt="Install with Homebrew"></a>
+  <a href="https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Linux-x86_64.AppImage"><img src="docs/download/linux.png" width="250" alt="Download for Linux"></a>
+  <a href="https://shazanzaidi.com/airbridge/altstore/"><img src="docs/download/altstore.png" width="250" alt="Add to AltStore"></a>
+  <a href="https://github.com/ShazanZaidii/homebrew-tap"><img src="docs/download/homebrew.png" width="250" alt="Install with Homebrew"></a>
 </p>
 
 | | | First time you open it |
