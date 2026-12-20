@@ -69,6 +69,9 @@ nonisolated final class MirrorRenderer: @unchecked Sendable {
     var viewOnly = false
     /// Short-lived hint at the bottom of the phone ("Turn on … to type here").
     @Published var hint: String?
+    /// Buttons drawn over a live picture (overlay coordinates, top left origin): they take the click, the rest of the
+    /// picture still goes to the phone (#31).
+    var hotRects: [CGRect] = []
     private var hintToken = 0
 
     init(name: String) { self.name = name }
@@ -151,6 +154,9 @@ final class MirrorWindow: NSWindow {
     var onClose: (() -> Void)?
     private var closing = false
     private var sizeSettled: DispatchWorkItem?
+    /// §16 while mirroring (#31): Touch ID is offered as when the pointer crosses onto a locked phone.
+    private var unlockWatch: AnyCancellable?
+    private var phoneLocked = false
 
     init(peer: PeerInfo) {
         self.peer = peer
@@ -201,6 +207,15 @@ final class MirrorWindow: NSWindow {
             }
         }
         root.screen.model = model
+        unlockWatch = PhoneUnlocker.shared.$phones.sink { [weak self] phones in
+            let locked = phones[peer.id]?.locked ?? false
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                defer { self.phoneLocked = locked }
+                // An app lock just came up (the phone itself is open), while this window is in front.
+                if locked, !self.phoneLocked { self.offerUnlock(appLockOnly: true) }
+            }
+        }
         root.bar.onClose = { [weak self] in self?.window.performClose(nil) }
         root.bar.onMinimize = { [weak self] in self?.window.miniaturize(nil) }
         root.bar.onMaximize = { [weak self] in self?.toggleMaximize() }
@@ -594,8 +609,23 @@ final class MirrorWindow: NSWindow {
 
     func windowDidBecomeKey(_ notification: Notification) {
         root.screen.window?.makeFirstResponder(root.screen)
+        // Coming to the window of a locked phone is like crossing onto it.
+        if PhoneUnlocker.shared.phones[peer.id]?.locked == true { offerUnlock(appLockOnly: false) }
         MirrorMediaKeys.shared.start(for: root.screen)
         updateCapture()
+    }
+
+    /// Touch ID right away, as on an edge crossing (same setting, same backing off after a failed finger). Not for a
+    /// phone that locks itself while being watched: `appLockOnly` waits a moment and needs the phone itself open.
+    private func offerUnlock(appLockOnly: Bool) {
+        let go = { [weak self] in
+            guard let self, self.window.isKeyWindow, self.model.state.phase == .streaming, self.model.state.hasPicture,
+                  PhoneUnlocker.shared.phones[self.peer.id]?.locked == true,
+                  !appLockOnly || !self.model.state.locked else { return }
+            PhoneUnlocker.shared.offerOnCross(peerId: self.peer.id, name: self.peer.name)
+        }
+        // The phone says "locked" for its lock screen and for an app lock; mirror_state says which a moment apart.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (appLockOnly ? 0.6 : 0.2)) { MainActor.assumeIsolated { go() } }
     }
 
     func windowDidResignKey(_ notification: Notification) {
@@ -664,6 +694,7 @@ final class MirrorRootView: NSView {
         addSubview(bar)
         overlay.rootView = MirrorOverlay(model: model, retry: { [weak self] in self?.onRetry?() })
         overlay.isInteractive = { [weak model] in model?.interactive ?? false }
+        overlay.hotRects = { [weak model] in model?.hotRects ?? [] }
         bar.setName(model.name)
         bar.alphaValue = 1
         layoutScreen()
@@ -752,7 +783,20 @@ final class MirrorRootView: NSView {
 /// SwiftUI overlay that lets every click through to the phone unless it shows a button.
 final class PassthroughHostingView<Content: View>: NSHostingView<Content> {
     var isInteractive: () -> Bool = { false }
-    override func hitTest(_ point: NSPoint) -> NSView? { isInteractive() ? super.hitTest(point) : nil }
+    var hotRects: () -> [CGRect] = { [] }
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        if isInteractive() { return super.hitTest(point) }
+        // Otherwise only a button over the picture: "Unlock with Touch ID" used to pass its click to the phone (#31).
+        let p = convert(point, from: superview)
+        let q = isFlipped ? p : NSPoint(x: p.x, y: bounds.height - p.y)
+        return hotRects().contains { $0.contains(q) } ? super.hitTest(point) : nil
+    }
+}
+
+/// Frames of the overlay's buttons over a live picture (see `PhoneMirrorModel.hotRects`).
+struct MirrorHotRects: PreferenceKey {
+    static let defaultValue: [CGRect] = []
+    static func reduce(value: inout [CGRect], nextValue: () -> [CGRect]) { value += nextValue() }
 }
 
 // MARK: - Bar
@@ -903,9 +947,14 @@ struct MirrorOverlay: View {
             }
             .buttonStyle(.plain)
             .disabled(busy)
+            .background(GeometryReader { g in
+                Color.clear.preference(key: MirrorHotRects.self, value: [g.frame(in: .named(Self.space))])
+            })
             .padding(.top, 4)
         }
     }
+
+    private static let space = "mirrorOverlay"
 
     var body: some View {
         ZStack {
@@ -927,6 +976,11 @@ struct MirrorOverlay: View {
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.86), value: model.state)
         .animation(.spring(response: 0.35, dampingFraction: 0.86), value: model.hint)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .coordinateSpace(name: Self.space)
+        .onPreferenceChange(MirrorHotRects.self) { [model] rects in
+            MainActor.assumeIsolated { model.hotRects = rects }
+        }
     }
 
     private var currentHint: String? {
@@ -956,6 +1010,9 @@ struct MirrorOverlay: View {
                 }
             } else if !model.state.hasPicture {
                 card { ProgressView().controlSize(.small).tint(.white); line(tr("Starting…"), sub: nil) }
+            } else if unlocker.canOffer(model.peerId) {
+                // An app lock in front (the phone itself is open): the button over the picture, which stays clear (#31).
+                VStack { Spacer(); unlockButton(thenRetry: false).padding(.bottom, 64) }
             }
         case .stopped(let why):
             card {
