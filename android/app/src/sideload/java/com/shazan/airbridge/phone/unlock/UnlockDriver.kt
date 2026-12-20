@@ -118,12 +118,23 @@ object UnlockDriver {
 
         // Give the lock a moment to accept and dismiss.
         delay(if (appLock) 500 else 700)
+        // Stock Android and Samsung wait for their confirm key after a PIN (vivo doesn't): press it (#45).
+        if (!appLock && cred.kind == UnlockVault.Kind.PIN && km?.isKeyguardLocked != false) {
+            inspect()?.confirmKey?.let { k ->
+                Log.i(TAG, "pressing the PIN confirm key")
+                tapAwait(k.exactCenterX(), k.exactCenterY())
+                delay(700)
+            }
+        }
         if (appLock) {
             // Learn this phone's app-lock host + switch label so detection and future unlocks are reliable here.
             UnlockProfile.learnApp(app, b?.pkg, learnedSwitch)
             // App locks dismiss to the app; the keyguard is irrelevant. Treat a completed replay as done.
             return Result(true, "ok")
         }
+        // Stock Android takes a moment to put its lock away after the right PIN (#45): wait for it, briefly.
+        var waited = 0
+        while (km?.isKeyguardLocked != false && waited < 2500) { delay(100); waited += 100 }
         val stillLocked = km?.isKeyguardLocked ?: true
         return if (!stillLocked) Result(true, "ok") else Result(false, "rejected")
     }

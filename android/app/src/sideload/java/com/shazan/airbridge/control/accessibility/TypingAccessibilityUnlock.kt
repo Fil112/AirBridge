@@ -17,7 +17,27 @@ data class Bouncer(
     val digitKeys: Map<String, android.graphics.Rect> = emptyMap(), // "0".."9" → key centre box (PIN pad)
     val hasTextField: Boolean = false,                // an editable field (PIN/password typed in)
     val pkg: String? = null,
+    /** The PIN pad's confirm key: the key right of "0" in its row ("Enter" on stock Android, "OK" on Samsung). vivo
+     *  confirms by itself. Found by place, as its label changes with the language. */
+    val confirmKey: android.graphics.Rect? = null,
 )
+
+/** The digit a PIN key stands for, from its label or its spoken description: "2" (vivo), "2 ABC", "2, ABC" or
+ *  "0 +" (stock Android and Samsung, where the key itself has no text and the digit sits in a child label). */
+private val KEY_LABEL = Regex("""^\s*([0-9])[\s,]*[\p{L}+]*\s*$""")
+fun keyDigit(text: CharSequence?, description: CharSequence?): String? =
+    sequenceOf(text, description).firstNotNullOfOrNull { s -> s?.let { KEY_LABEL.matchEntire(it)?.groupValues?.get(1) } }
+
+private const val SYSTEM_UI = "com.android.systemui"
+
+/** A pattern area: a big, roughly square plain View that is tappable, or that holds the nine dots as its children
+ *  (how Samsung's and stock Android's pattern view show up to accessibility). */
+private fun patternLike(n: AccessibilityNodeInfo, r: android.graphics.Rect): Boolean {
+    val cw = r.width(); val ch = r.height()
+    if (cw <= 450 || ch <= 450 || kotlin.math.abs(cw - ch) >= 300) return false
+    if (n.className?.toString() != "android.view.View" && n.className?.toString()?.endsWith("LockPatternView") != true) return false
+    return n.isClickable || n.childCount >= 9 || n.contentDescription?.toString()?.contains("pattern", ignoreCase = true) == true
+}
 
 /** The lock method shown on the keyguard bouncer right now (for lock-screen calibration), or null if the device
  *  isn't locked / no readable bouncer. */
@@ -40,24 +60,31 @@ fun TypingAccessibilityService.inspectBouncer(): Bouncer {
         val digits = HashMap<String, android.graphics.Rect>()
         var field = false
         var pkg: String? = null
+        val tappable = ArrayList<android.graphics.Rect>()
         for (w in windows) {
             val root = try { w.root } catch (_: Throwable) { null } ?: continue
             val p = root.packageName?.toString() ?: continue
+            // The system lock screen may label a key on a child that isn't itself tappable (Samsung, #45); a tap on
+            // the label's centre lands on its key. Elsewhere only tappable keys count (a calendar is not a PIN pad).
+            val keyguard = p == SYSTEM_UI
             scanTree(root) { n, r ->
-                val cw = r.width(); val ch = r.height()
-                if (n.isClickable && cw > 450 && ch > 450 && kotlin.math.abs(cw - ch) < 300 &&
-                    (n.className?.toString() == "android.view.View")) {
+                if (n.isClickable && r.width() > 0 && r.width() < 600) tappable.add(android.graphics.Rect(r))
+                if (patternLike(n, r) && (n.isClickable || keyguard)) {
                     if (grid == null) { grid = android.graphics.Rect(r); pkg = p }
                 }
-                val t = n.text?.toString()?.trim()
-                if (n.isClickable && t != null && t.length == 1 && t[0] in '0'..'9' && !digits.containsKey(t)) {
-                    digits[t] = android.graphics.Rect(r); if (pkg == null) pkg = p
+                val d = keyDigit(n.text, n.contentDescription)
+                if (d != null && (n.isClickable || keyguard) && r.width() > 0 && (!digits.containsKey(d) || n.isClickable)) {
+                    digits[d] = android.graphics.Rect(r); if (pkg == null) pkg = p
                 }
                 if ((n.isEditable || n.className?.toString() == "android.widget.EditText")) { field = true; if (pkg == null) pkg = p }
             }
         }
         val present = grid != null || digits.size >= 8 || field
-        Bouncer(present, grid, digits, field, pkg)
+        val zero = digits["0"]
+        val confirm = if (zero == null || digits.size < 10) null else tappable
+            .filter { it.centerY() in zero.top..zero.bottom && it.left >= zero.right - 4 && it != zero }
+            .minByOrNull { it.left - zero.right }
+        Bouncer(present, grid, digits, field, pkg, confirm)
     } catch (t: Throwable) { Log.w("AirBridge.Unlock", "inspectBouncer", t); Bouncer(false) }
 }
 
@@ -92,7 +119,7 @@ fun TypingAccessibilityService.frontIsAppLock(): Boolean {
             var pad = 0; var field = false; var marker = false
             scanTree(root) { n, _ ->
                 val t = n.text?.toString()?.lowercase()?.trim()
-                if (n.isClickable && t != null && t.length == 1 && t[0] in '0'..'9') pad++
+                if (n.isClickable && keyDigit(n.text, n.contentDescription) != null) pad++
                 if (n.isEditable || n.className?.toString() == "android.widget.EditText") field = true
                 if (t != null && (t.contains("encrypted") || t.contains("privacy password") ||
                         t.contains("use password") || t.contains("use pin") || t.contains("use pattern"))) marker = true
@@ -113,12 +140,9 @@ fun TypingAccessibilityService.captureLocker(): String? {
             if (p == "com.shazan.airbridge" || p == "com.android.systemui") continue
             var pad = 0; var field = false; var square = false
             scanTree(root) { n, r ->
-                val t = n.text?.toString()?.trim()
-                if (n.isClickable && t != null && t.length == 1 && t[0] in '0'..'9') pad++
+                if (n.isClickable && keyDigit(n.text, n.contentDescription) != null) pad++
                 if (n.isEditable || n.className?.toString() == "android.widget.EditText") field = true
-                val cw = r.width(); val ch = r.height()
-                if (n.isClickable && cw > 450 && ch > 450 && kotlin.math.abs(cw - ch) < 300 &&
-                    n.className?.toString() == "android.view.View") square = true
+                if (n.isClickable && patternLike(n, r)) square = true
             }
             if (pad >= 8 || field || square) return p
         }
