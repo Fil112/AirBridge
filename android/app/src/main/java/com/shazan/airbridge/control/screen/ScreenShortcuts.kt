@@ -7,7 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -191,8 +190,9 @@ fun ShortcutStrip(items: List<Shortcut>, enabled: Boolean, onAction: (String) ->
 }
 
 /**
- * Tile: icon over a one-line label. Fires on touch-down (as instant as a key), with a haptic tick
- * and a pressed fill; works with other fingers on the mirror.
+ * Tile: icon over a one-line label. Pressed fill on touch-down; fires on lift with a haptic tick, only for a tap: a
+ * swipe that happens to start on a tile (in from the screen edge, beside the picture) never presses it. Works with
+ * other fingers on the mirror.
  */
 @Composable
 private fun ShortcutTile(s: Shortcut, enabled: Boolean, onAction: (String) -> Unit, modifier: Modifier, compact: Boolean = false, on: Boolean = false) {
@@ -215,11 +215,22 @@ private fun ShortcutTile(s: Shortcut, enabled: Boolean, onAction: (String) -> Un
             }
             .pointerInput(Unit) {
                 awaitEachGesture {
-                    awaitFirstDown().consume()
+                    val down = awaitFirstDown()
+                    down.consume()
                     pressed = true
-                    view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                    fire()
-                    waitForUpOrCancellation()
+                    var tap = true
+                    while (true) {
+                        val c = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                        if ((c.position - down.position).getDistance() > viewConfiguration.touchSlop) { tap = false; pressed = false }
+                        if (!c.pressed) {
+                            val inside = c.position.x in 0f..size.width.toFloat() && c.position.y in 0f..size.height.toFloat()
+                            if (tap && inside && !c.isConsumed) {
+                                view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                                fire()
+                            }
+                            break
+                        }
+                    }
                     pressed = false
                 }
             }
