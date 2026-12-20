@@ -147,8 +147,10 @@ object NearbyTransport {
     @Synchronized fun refresh() {
         val pairedNearby = PairStore.all().any { it.via == "nearby" }
         val want = (serviceActive && (visiblePref || pairedNearby) || uiRefs > 0) && hasPermissions()
-        if (want) { startAdvertising(); startDiscovery() }
-        else { stopAdvertising(); stopDiscovery() }
+        // #43 quiet: stay findable, but stop scanning for the others until something connects or the app opens.
+        val scan = want && (uiRefs > 0 || !WsClient.quiet)
+        if (want) startAdvertising() else stopAdvertising()
+        if (scan) startDiscovery() else stopDiscovery()
     }
 
     private fun endpointName(): String {

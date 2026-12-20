@@ -205,6 +205,7 @@ object ConnectionHub : PeerBus.Transport {
         val id = s.peerId ?: return
         val old = ready.put(id, s)
         if (s.isClosed) { ready.remove(id, s); return } // finished between becomeReady and here
+        WsClient.setQuiet(false) // something connected: the phone looks for the rest again (#43)
         if (old != null && old !== s) old.close(Outcome.Ended("replaced"), "replaced") // §3.4
         PairStore.updateMeta(id, name = s.peerName, plat = s.peerPlat, hw = s.peerHw, form = s.peerForm)
         // The same physical device paired under an older install (a new id each time): that entry is dead, replace it.
