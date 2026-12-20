@@ -63,8 +63,13 @@ object PhoneMirror {
         Build.VERSION.SDK_INT >= 29 && try { ScreenEncoder.hasAvc } catch (_: Throwable) { false }
     }
 
+    private val _streaming = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    /** Peer this phone is streaming to right now, for the app's own "Stop" (#35: the notification can be dismissed). */
+    val streaming: kotlinx.coroutines.flow.StateFlow<String?> = _streaming
     /** Peer this phone is streaming to right now (any thread). */
-    @Volatile var streamingTo: String? = null; private set
+    var streamingTo: String?
+        get() = _streaming.value
+        private set(v) { _streaming.value = v }
     /** Peer waiting for the user's consent (any thread). */
     @Volatile private var pendingSink: String? = null
     @Volatile private var pendingName: String? = null

@@ -57,6 +57,8 @@ internal fun DeviceCard(
     onDisconnect: () -> Unit,
     onConnect: () -> Unit,
     modifier: Modifier = Modifier,
+    /** This phone's screen is showing on that device right now (§8.7). */
+    showingScreen: Boolean = false,
 ) {
     var menu by remember { mutableStateOf(false) }
     val disconnected = status == PeerStatus.DISCONNECTED
@@ -115,6 +117,23 @@ internal fun DeviceCard(
                         onClick = { menu = false; onForget() },
                     )
                 }
+            }
+        }
+        // Stop showing this phone's screen there, also once its notification was swiped away (#35).
+        if (showingScreen) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = Dimens.md, end = Dimens.xs, bottom = Dimens.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.pm_ongoing_title, peer.name),
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f),
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                )
+                TextButton(
+                    onClick = { com.shazan.airbridge.mirror.PhoneMirror.stopFromUser() },
+                    modifier = Modifier.height(Dimens.touch),
+                ) { Text(stringResource(R.string.pm_stop), color = AbTheme.status.danger) }
             }
         }
         // A connected computer or phone: the ways to control it, one tap away. A phone is controllable
