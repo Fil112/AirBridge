@@ -34,6 +34,11 @@ class TargetController(internal val service: AccessibilityService) {
         private val GUIDE_KEYS = setOf(com.shazan.airbridge.control.keyboard.Hid.ESC, com.shazan.airbridge.control.keyboard.Hid.ENTER)
         private const val LEAVE_PX = 20f
         private const val HOLD_START_MS = 150L // finger goes down for real after this (long-press ≈ 550 ms)
+        /** On the gesture bar a finger resting still is Android's long-press (Circle to Search / Lens): with a mouse
+         *  people pause before they swipe, so there the finger only goes down when the pointer moves, or after this
+         *  long, for a long-press meant as one (#30). */
+        private const val GESTURE_BAR_HOLD_MS = 1000L
+        private const val GESTURE_BAR_DP = 48f
         private const val SEGMENT_MS = 12L
         private const val DIRECT_IDLE_HIDE_MS = 10_000L
         private const val DOUBLE_TAP_WINDOW_MS = 500L
@@ -622,7 +627,8 @@ class TargetController(internal val service: AccessibilityService) {
         btnDown = true
         downX = x; downY = y
         cursor.setPressed(true)
-        main.postDelayed(holdStart, HOLD_START_MS)
+        val onGestureBar = downY >= screenH - GESTURE_BAR_DP * density
+        main.postDelayed(holdStart, if (onGestureBar) GESTURE_BAR_HOLD_MS else HOLD_START_MS)
     }
 
     private fun leftUp() {
