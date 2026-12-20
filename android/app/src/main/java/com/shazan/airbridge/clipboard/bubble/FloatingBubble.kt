@@ -35,6 +35,9 @@ import kotlin.math.abs
 class FloatingBubble(private val ctx: Context) {
     companion object {
         const val PREF_ENABLED = "BUBBLE_ENABLED"
+        /** Where the user left it (#37): 0 never moved, 1 left edge, 2 right edge; and its height as a fraction of the screen's. */
+        private const val PREF_SIDE = "BUBBLE_SIDE"
+        private const val PREF_Y = "BUBBLE_Y"
         /** Bubble diameter in dp: an icon, not text, so it stays small. */
         private const val SIZE_DP = 36f
         private const val IDLE_ALPHA = 0.3f
@@ -53,6 +56,7 @@ class FloatingBubble(private val ctx: Context) {
     private val SIZE = px(SIZE_DP)
 
     private val wm = ctx.getSystemService(WindowManager::class.java)
+    private val prefs = ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
     private val main = Handler(Looper.getMainLooper())
     private var bubble: FrameLayout? = null
     private var menu: View? = null
@@ -101,7 +105,15 @@ class FloatingBubble(private val ctx: Context) {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
-        ).apply { gravity = Gravity.TOP or Gravity.LEFT; x = 0; y = px(110f) } // LEFT: x is a screen position, also right to left
+        ).apply {
+            gravity = Gravity.TOP or Gravity.LEFT // LEFT: x is a screen position, also right to left
+            // Back where the user left it: it hides whenever nothing is connected or a trackpad or mirror is open,
+            // and used to come back at the start every time (#37). Turned or resized screens keep the side.
+            val dm = ctx.resources.displayMetrics
+            x = when (prefs.getInt(PREF_SIDE, 0)) { 1 -> -(SIZE / 2); 2 -> dm.widthPixels - SIZE / 2; else -> 0 }
+            val f = prefs.getFloat(PREF_Y, -1f)
+            y = if (f < 0f) px(110f) else (f * dm.heightPixels).toInt().coerceIn(0, (dm.heightPixels - SIZE).coerceAtLeast(0))
+        }
 
         var startX = 0; var startY = 0; var touchX = 0f; var touchY = 0f
         var isClick = false
@@ -151,6 +163,8 @@ class FloatingBubble(private val ctx: Context) {
                         }
                         !locked -> {
                             val left = lp.x + SIZE / 2 < screenW / 2
+                            lp.y = lp.y.coerceIn(0, (screenH - SIZE).coerceAtLeast(0))
+                            prefs.edit().putInt(PREF_SIDE, if (left) 1 else 2).putFloat(PREF_Y, lp.y / screenH.toFloat().coerceAtLeast(1f)).apply()
                             ValueAnimator.ofInt(lp.x, if (left) -(SIZE / 2) else screenW - SIZE / 2).apply {
                                 duration = 250
                                 interpolator = DecelerateInterpolator()
