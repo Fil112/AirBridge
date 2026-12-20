@@ -53,6 +53,8 @@ The tags (`v3.0` up to `v3.6.1`) mark each release.
 
 ## Pull requests
 
+How to start, and what makes a good one: [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 I read every pull request fully before it goes in, and nothing gets merged on its own. When it goes in, your commits stay
 exactly as you made them, so GitHub shows it as merged and you're in Contributors. On top of them comes one merge commit,
 `[by @you] your message`, on `main` and on `v3(all-os)`. Russian (@DaniilMorozov) and Korean (@heyroocoke) came in like
