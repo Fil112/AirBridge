@@ -4,10 +4,12 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using AirBridge.Net;
 
@@ -30,7 +32,7 @@ namespace AirBridge
         private const int WM_CLIPBOARDUPDATE = 0x031D;
         private HwndSource? _hwndSource;
         private IntPtr _hwnd;
-        /// <summary>The hidden window, to own what <see cref="PutText"/> puts on the clipboard: after EmptyClipboard with no owner,
+        /// <summary>The hidden window, to own what <see cref="PutNow"/> puts on the clipboard: after EmptyClipboard with no owner,
         /// Windows refuses SetClipboardData. Static because the setters are; there is one listener.</summary>
         private static IntPtr _owner;
 
@@ -214,25 +216,40 @@ namespace AirBridge
             return b;
         }
 
-        private static bool SetImage(BitmapSource picture)
+        private static bool SetImage(BitmapSource picture) => Set(d => d.SetImage(picture), () => new[] { (CF_DIB, Dib(picture)) });
+
+        /// <summary>The picture as a packed DIB: a BITMAPINFOHEADER, then 32-bit BGRA rows from the bottom up, the way the
+        /// clipboard wants it. Windows makes the CF_BITMAP and CF_DIBV5 that other apps ask for out of it.</summary>
+        private static byte[] Dib(BitmapSource picture)
         {
-            for (int i = 0; i < 10; i++)
-            {
-                try { Put(d => d.SetImage(picture)); return true; }
-                catch (Exception) { Thread.Sleep(30); }
-            }
-            return false;
+            var bgra = picture.Format == PixelFormats.Bgra32 ? picture : new FormatConvertedBitmap(picture, PixelFormats.Bgra32, null, 0);
+            int w = bgra.PixelWidth, h = bgra.PixelHeight, stride = w * 4;
+            var dib = new byte[40 + stride * h];
+            BitConverter.GetBytes(40).CopyTo(dib, 0);           // biSize
+            BitConverter.GetBytes(w).CopyTo(dib, 4);
+            BitConverter.GetBytes(h).CopyTo(dib, 8);            // positive: bottom row first
+            BitConverter.GetBytes((short)1).CopyTo(dib, 12);    // planes
+            BitConverter.GetBytes((short)32).CopyTo(dib, 14);   // bits per pixel; compression 0 = BI_RGB
+            BitConverter.GetBytes(stride * h).CopyTo(dib, 20);
+            for (int y = 0; y < h; y++) bgra.CopyPixels(new Int32Rect(0, y, w, 1), dib, stride, 40 + (h - 1 - y) * stride);
+            return dib;
         }
 
-        public static bool TrySetText(string text)
+        public static bool TrySetText(string text) =>
+            Set(d => d.SetText(text, TextDataFormat.UnicodeText), () => new[] { (CF_UNICODETEXT, Encoding.Unicode.GetBytes(text + '\0')) });
+
+        /// <summary>STA: puts a copy from another device on the clipboard, trying for up to a second: another app may still have
+        /// the clipboard open, reading the copy before this one. <paramref name="render"/> makes the copy for <see cref="PutNow"/>;
+        /// before <see cref="Start"/> there is no window to own it, and WPF puts it there instead.</summary>
+        private static bool Set(Action<DataObject> wpf, Func<(uint Format, byte[] Data)[]> render)
         {
-            // Up to a second: another app may still have the clipboard open, reading the copy before this one.
+            (uint Format, byte[] Data)[]? formats = null;
             for (int i = 0; i < 20; i++)
             {
                 try
                 {
-                    if (_owner == IntPtr.Zero) { Put(d => d.SetText(text, TextDataFormat.UnicodeText)); return true; }
-                    if (PutText(text)) return true;
+                    if (_owner == IntPtr.Zero) { Put(wpf); return true; }
+                    if (PutNow(formats ??= render())) return true;
                 }
                 catch (Exception) { }
                 Thread.Sleep(50);
@@ -240,56 +257,54 @@ namespace AirBridge
             return false;
         }
 
-        /// <summary>STA: received text, straight onto the clipboard with the plain Win32 calls. WPF's SetDataObject hands Windows
+        /// <summary>STA: the copy, straight onto the clipboard with the plain Win32 calls. WPF's SetDataObject hands Windows
         /// an object that is only filled in when someone asks, by this thread. Anything that watches the clipboard (Win+V history,
         /// a clipboard manager) asks the moment the copy appears, while this thread is still inside SetDataObject waiting for the
         /// clipboard, and both sides wait until Windows gives up: about 10 seconds for every copy from another device, then a
-        /// "Could not set clipboard" in the log. Text that is already there when the clipboard closes needs nobody to answer.</summary>
-        private static bool PutText(string text)
+        /// "Could not set clipboard" in the log. A copy that is already there when the clipboard closes needs nobody to answer.</summary>
+        private static bool PutNow((uint Format, byte[] Data)[] formats)
         {
-            IntPtr textMem = Alloc(text), markMem = Alloc("1");
+            // The mark goes in first, with the copy, so the copy never shows up on the clipboard without it.
+            var mem = new (uint Format, IntPtr Mem)[formats.Length + 1];
+            mem[0] = (ReceivedFormatId, Alloc(Encoding.Unicode.GetBytes("1\0")));
+            for (int i = 0; i < formats.Length; i++) mem[i + 1] = (formats[i].Format, Alloc(formats[i].Data));
             try
             {
-                if (textMem == IntPtr.Zero || markMem == IntPtr.Zero || !OpenClipboard(_owner)) return false;
+                if (mem.Any(m => m.Mem == IntPtr.Zero) || !OpenClipboard(_owner)) return false;
                 try
                 {
                     if (!EmptyClipboard()) return false;
-                    // The mark goes in with the text, so the copy never shows up on the clipboard without it.
-                    if (SetClipboardData(ReceivedFormatId, markMem) == IntPtr.Zero) return false;
-                    markMem = IntPtr.Zero; // Windows owns it now
-                    if (SetClipboardData(CF_UNICODETEXT, textMem) == IntPtr.Zero) return false;
-                    textMem = IntPtr.Zero;
+                    for (int i = 0; i < mem.Length; i++)
+                    {
+                        if (SetClipboardData(mem[i].Format, mem[i].Mem) == IntPtr.Zero) return false;
+                        mem[i].Mem = IntPtr.Zero; // Windows owns it now
+                    }
                     return true;
                 }
                 finally { CloseClipboard(); }
             }
             finally
             {
-                if (textMem != IntPtr.Zero) GlobalFree(textMem);
-                if (markMem != IntPtr.Zero) GlobalFree(markMem);
+                foreach (var m in mem) if (m.Mem != IntPtr.Zero) GlobalFree(m.Mem);
             }
         }
 
-        /// <summary>The text as a movable global block of UTF-16 with its terminating zero, the way the clipboard wants it.</summary>
-        private static IntPtr Alloc(string text)
+        /// <summary>The bytes in a movable global block, the way the clipboard wants them.</summary>
+        private static IntPtr Alloc(byte[] data)
         {
-            int bytes = (text.Length + 1) * 2;
-            IntPtr mem = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)bytes);
+            IntPtr mem = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)Math.Max(1, data.Length));
             if (mem == IntPtr.Zero) return IntPtr.Zero;
             IntPtr p = GlobalLock(mem);
             if (p == IntPtr.Zero) { GlobalFree(mem); return IntPtr.Zero; }
-            try
-            {
-                Marshal.Copy(text.ToCharArray(), 0, p, text.Length);
-                Marshal.WriteInt16(p, text.Length * 2, 0);
-            }
+            try { Marshal.Copy(data, 0, p, data.Length); }
             finally { GlobalUnlock(mem); }
             return mem;
         }
 
-        private const uint CF_UNICODETEXT = 13;
+        private const uint CF_UNICODETEXT = 13, CF_HDROP = 15, CF_DIB = 8;
         private const uint GMEM_MOVEABLE = 0x0002;
         private static readonly uint ReceivedFormatId = RegisterClipboardFormat(ReceivedFormat);
+        private static readonly uint DropEffectId = RegisterClipboardFormat("Preferred DropEffect");
 
         [DllImport("user32.dll", SetLastError = true)] private static extern bool OpenClipboard(IntPtr owner);
         [DllImport("user32.dll", SetLastError = true)] private static extern bool CloseClipboard();
@@ -303,13 +318,22 @@ namespace AirBridge
 
         public static bool TrySetFiles(StringCollection paths)
         {
-            for (int i = 0; i < 10; i++)
-            {
-                try { Put(d => d.SetFileDropList(paths)); return true; }
-                catch (Exception) { Thread.Sleep(30); }
-            }
+            // Copy, not move, as Explorer says when it copies files (DROPEFFECT_COPY).
+            if (Set(d => d.SetFileDropList(paths), () => new[] { (CF_HDROP, DropFiles(paths)), (DropEffectId, BitConverter.GetBytes(1)) })) return true;
             Log.Warn("Could not put received files on the clipboard");
             return false;
+        }
+
+        /// <summary>The file list as CF_HDROP wants it: a DROPFILES header (where the names start, and "they are UTF-16"),
+        /// then each full path with its zero, and one more zero at the end.</summary>
+        private static byte[] DropFiles(StringCollection paths)
+        {
+            var names = Encoding.Unicode.GetBytes(string.Concat(paths.Cast<string>().Select(p => p + '\0')) + '\0');
+            var drop = new byte[20 + names.Length];
+            BitConverter.GetBytes(20).CopyTo(drop, 0);  // pFiles: right after the header
+            BitConverter.GetBytes(1).CopyTo(drop, 16);  // fWide
+            names.CopyTo(drop, 20);
+            return drop;
         }
     }
 }
