@@ -376,6 +376,9 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
         onMain { AppModel.shared.endPairPrompt(id) }
     }
 
+    /// The device announces itself on this network right now (not just an address remembered from before).
+    func isSeen(_ peerId: String) -> Bool { discovery.hosts[peerId] != nil }
+
     func endpoint(for peerId: String, hint: (host: String, port: UInt16)?) -> NWEndpoint? {
         if let h = discovery.hosts[peerId] { return h.endpoint }
         let fallback = hint ?? lastAddress(peerId)
@@ -559,7 +562,8 @@ nonisolated final class OutboundConnector: @unchecked Sendable {
         switch pairing {
         case .confirm: status = tr("Confirm the code on both devices…")
         case .qr: status = tr("Pairing…")
-        case nil: status = tr("Connecting…")
+        // A device that isn't on this network keeps saying so while its old address is tried again (#29).
+        case nil: status = status == nil || manager.isSeen(peerId) ? tr("Connecting…") : tr("Not found on the network")
         }
         manager.track(s)
         s.start()
@@ -628,7 +632,11 @@ nonisolated final class OutboundConnector: @unchecked Sendable {
         guard !paused, isUseful else { return }
         let delay = backoff
         backoff = min(backoff * 2, 30)
-        if status == nil || status == "Connecting…" { status = "Reconnecting…" }
+        // Not "Reconnecting…" for a paired device that simply isn't here (#29): only one this network can see is
+        // being connected to; the rest are not found, and get connected the moment they show up (discoveryChanged).
+        if status == nil || status == tr("Connecting…") || status == tr("Not found on the network") {
+            status = manager.isSeen(peerId) ? tr("Connecting…") : tr("Not found on the network")
+        }
         retryWork?.cancel()
         let work = DispatchWorkItem { [weak self] in
             guard let self else { return }
