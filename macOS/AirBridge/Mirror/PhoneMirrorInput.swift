@@ -110,6 +110,9 @@ final class MirrorScreenView: NSView {
 
     private var streaming: Bool { model?.state.phase == .streaming && model?.state.hasPicture == true }
 
+    /// The media keys go over (MirrorMediaKeys): the device takes input. A view-only one leaves them to this Mac.
+    var takesMediaKeys: Bool { canControl }
+
     private func viewOnlyHint() {
         guard streaming, model?.state.control == false else { return }
         let now = CACurrentMediaTime()
