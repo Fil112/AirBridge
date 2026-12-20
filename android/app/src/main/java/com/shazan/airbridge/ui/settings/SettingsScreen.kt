@@ -91,6 +91,8 @@ internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: (
     var pickingLanguage by remember { mutableStateOf(false) }
     var language by remember { mutableStateOf(AppLanguage.current(ctx)) }
 
+    // A TV (#52) is driven from the computers: what only makes sense on a phone isn't shown there.
+    val tv = remember { com.shazan.airbridge.app.Tv.isTv(ctx) }
     val canWriteSettings = remember(resumeTick) { Settings.System.canWrite(ctx) }
     val hasOverlay = remember(resumeTick) { Settings.canDrawOverlays(ctx) }
     // Back from the overlay settings with it granted: show the bubble now.
@@ -123,31 +125,14 @@ internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: (
         )
     }
 
+    // Settings › Language takes the whole page, with its search.
     if (pickingLanguage) {
-        AlertDialog(
-            onDismissRequest = { pickingLanguage = false },
-            title = { Text(stringResource(R.string.language)) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    for ((tag, label) in AppLanguage.choices) {
-                        val shown = if (tag.isEmpty()) stringResource(R.string.language_system) else label
-                        Row(
-                            Modifier.fillMaxWidth().heightIn(min = Dimens.touch).clickable {
-                                pickingLanguage = false
-                                language = tag
-                                AppLanguage.set(ctx, tag) { (ctx as? android.app.Activity)?.recreate() }
-                            },
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = tag == language, onClick = null)
-                            Spacer(Modifier.width(Dimens.md))
-                            Text(shown, style = MaterialTheme.typography.bodyLarge)
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { pickingLanguage = false }) { Text(stringResource(R.string.cancel)) } },
-        )
+        LanguagePickerScreen(current = language, onBack = { pickingLanguage = false }) { tag ->
+            pickingLanguage = false
+            language = tag
+            AppLanguage.set(ctx, tag) { (ctx as? android.app.Activity)?.recreate() }
+        }
+        return
     }
 
     // Long-press the title: hidden Wi-Fi Direct test screen (device tests S-W2/S-W3/S-W4).
@@ -196,8 +181,9 @@ internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: (
                 })
             }
 
-            SectionHeader(stringResource(R.string.clipboard))
-            AbCard {
+            // The floating bubble is something to tap on a phone's screen.
+            if (!tv) SectionHeader(stringResource(R.string.clipboard))
+            if (!tv) AbCard {
                 SwitchRow(
                     stringResource(R.string.floating_bubble),
                     if (hasOverlay) stringResource(R.string.bubble_sub)
@@ -213,15 +199,18 @@ internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: (
             }
             com.shazan.airbridge.ui.settings.ClipboardAutoSyncCard()
 
-            com.shazan.airbridge.ui.settings.PhoneNotifsSection()
+            if (!tv) com.shazan.airbridge.ui.settings.PhoneNotifsSection()
 
             SectionHeader(stringResource(R.string.remote_control))
             AbCard {
                 com.shazan.airbridge.ui.settings.RemoteControlServiceRows()
-                RowDivider()
-                SwitchRow(stringResource(R.string.invert_x), null, invertX, { invertX = it; prefs.edit().putBoolean("INVERT_X", it).apply() })
-                RowDivider()
-                SwitchRow(stringResource(R.string.invert_y), null, invertY, { invertY = it; prefs.edit().putBoolean("INVERT_Y", it).apply() })
+                // Scroll direction of this phone used as a trackpad, which a TV isn't.
+                if (!tv) {
+                    RowDivider()
+                    SwitchRow(stringResource(R.string.invert_x), null, invertX, { invertX = it; prefs.edit().putBoolean("INVERT_X", it).apply() })
+                    RowDivider()
+                    SwitchRow(stringResource(R.string.invert_y), null, invertY, { invertY = it; prefs.edit().putBoolean("INVERT_Y", it).apply() })
+                }
                 // Only where OemGestureSwitches has verified keys for this manufacturer.
                 if (com.shazan.airbridge.control.trackpad.OsGestureGuard.switchAvailable) {
                     var osGesturesOff by remember { mutableStateOf(com.shazan.airbridge.control.trackpad.OsGestureGuard.switchEnabled(prefs)) }
@@ -241,10 +230,11 @@ internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: (
 
             com.shazan.airbridge.ui.settings.MirrorTrustSection()
 
-            com.shazan.airbridge.ui.settings.UnlockSection()
+            // Unlocking with a computer's Touch ID and pausing for UPI apps are phone things.
+            if (!tv) com.shazan.airbridge.ui.settings.UnlockSection()
 
-            SectionHeader(stringResource(R.string.pp_title))
-            AbCard {
+            if (!tv) SectionHeader(stringResource(R.string.pp_title))
+            if (!tv) AbCard {
                 var ppOn by remember { mutableStateOf(com.shazan.airbridge.payment.PaymentPause.isEnabled(ctx)) }
                 val usageOk = remember(resumeTick) { com.shazan.airbridge.payment.PaymentPause.hasUsageAccess(ctx) }
                 SwitchRow(

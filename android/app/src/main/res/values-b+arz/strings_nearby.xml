@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/arz.json: change those. -->
+<resources>
+    <string name="nb_request">طلب إقران</string>
+    <string name="nb_request_body">%1$s يريد الاتصال عبر Nearby. انقر لتأكيد الرمز.</string>
+</resources>

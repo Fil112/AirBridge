@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_locked">懸浮球位置已鎖定</string>
+    <string name="bubble_hidden">懸浮球已隱藏。可在 AirBridge 設定中重新開啟。</string>
+    <string name="bubble_pending">剪貼簿尚未傳送。輕觸即可傳送。</string>
+    <string name="bubble_send">傳送剪貼簿</string>
+    <string name="bubble_control">控制裝置</string>
+    <string name="bubble_move">移動懸浮球</string>
+    <string name="bubble_unlocked">位置已解鎖（60 秒）</string>
+</resources>

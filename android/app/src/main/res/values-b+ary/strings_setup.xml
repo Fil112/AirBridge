@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <string name="your_mac">جهاز Mac الخاص بك</string>
+    <string name="your_pc">الكمبيوتر الخاص بك</string>
+    <string name="your_computer">الكمبيوتر الخاص بك</string>
+    <string name="your_other_phone">هاتفك الآخر</string>
+    <string name="setup_turn_on_short">شعّل \"%1$s\" فالإعدادات ديال إمكانية الوصول</string>
+    <string name="setup_turn_on_long">شعّل \"%1$s\" فالإعدادات ديال إمكانية الوصول باش يبان المؤشر ويوصلو الكليكات ديالك لهاد التيليفون.</string>
+</resources>

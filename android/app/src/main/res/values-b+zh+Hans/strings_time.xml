@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="time_now">现在</string>
+    <plurals name="time_sec_ago">
+        <item quantity="other">%1$d 秒前</item>
+    </plurals>
+    <plurals name="time_min_ago">
+        <item quantity="other">%1$d 分钟前</item>
+    </plurals>
+    <plurals name="time_hr_ago">
+        <item quantity="other">%1$d 小时前</item>
+    </plurals>
+</resources>

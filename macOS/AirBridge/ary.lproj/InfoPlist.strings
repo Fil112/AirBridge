@@ -1,0 +1,4 @@
+"NSAppleEventsUsageDescription" = "يطلب AirBridge من System Events إظهار شريط القائمة أو إخفاءه عندما تنقر على اختصار شريط القائمة في هاتفك.";
+"NSBluetoothAlwaysUsageDescription" = "يستخدم AirBridge البلوتوث لمعرفة ما إذا كان هاتفك بجوار جهاز Mac هذا، كي ترن المكالمات حيث تكون، ولإيقاظ AirBridge على iPhone عندما يكون هناك شيء بانتظاره.";
+"NSFocusStatusUsageDescription" = "يمنع AirBridge المكالمات الهاتفية من الرنين على جهاز Mac هذا أثناء تشغيل التركيز أو عدم الإزعاج. تظل المكالمة ظاهرة.";
+"NSLocalNetworkUsageDescription" = "يعثر AirBridge على هاتفك وأجهزة الكمبيوتر الأخرى على هذه الشبكة ويتصل بها لمزامنة الحافظة وإرسال الملفات ومشاركة لوحة المفاتيح والماوس.";

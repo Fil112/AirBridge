@@ -634,10 +634,6 @@ nonisolated final class Controller: @unchecked Sendable {
             if out { notePushBlocked(c, "the cursor came back through this edge less than 0.7 s ago") }
             resetCharge(); return nil
         }
-        if ControlGate.shared.mirrorFocus == c.peer { // its mirror window drives it
-            if out { notePushBlocked(c, "its mirror window has the keyboard focus") }
-            resetCharge(); return nil
-        }
         if cfg.requireOption && !e.flags.contains(.maskAlternate) {
             if out { notePushBlocked(c, "Option must be held to cross (Displays settings)") }
             resetCharge(); return nil

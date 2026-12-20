@@ -215,8 +215,14 @@ export component Field inherits Rectangle {
     in property <string> label;
     in property <bool> focus-now: false;
     in property <length> size: 13px;
+    /// A search field: a magnifier before the text.
+    in property <bool> search: false;
     callback accepted(string);
     callback escaped();
+    /// The text was changed by typing.
+    callback edited(string);
+    /// ↑ (-1) or ↓ (1), for a list the field filters.
+    callback moved(int);
     height: 32px;
     min-width: 80px;
     horizontal-stretch: 1;
@@ -224,10 +230,11 @@ export component Field inherits Rectangle {
     background: #00000040;
     border-width: 1px;
     border-color: input.has-focus ? #ffffff66 : Ink.line;
-    if input.text == "": Text { x: 10px; width: parent.width - 20px; text: root.hint; color: Ink.tertiary; font-size: 13px; vertical-alignment: center; height: 100%; overflow: elide; }
+    if root.search: Image { x: 10px; width: 13px; height: 13px; source: @image-url("../assets/search.svg"); colorize: Ink.tertiary; }
+    if input.text == "": Text { x: root.search ? 30px : 10px; width: parent.width - (root.search ? 40px : 20px); text: root.hint; color: Ink.tertiary; font-size: 13px; vertical-alignment: center; height: 100%; overflow: elide; }
     input := TextInput {
-        x: 10px;
-        width: parent.width - 20px;
+        x: root.search ? 30px : 10px;
+        width: parent.width - (root.search ? 40px : 20px);
         color: Ink.text;
         font-size: root.size;
         vertical-alignment: center;
@@ -235,8 +242,11 @@ export component Field inherits Rectangle {
         accessible-label: root.label;
         init => { if (root.focus-now) { self.focus(); self.select-all(); } }
         accepted => { root.accepted(self.text); }
+        edited => { root.edited(self.text); }
         key-pressed(e) => {
             if (e.text == Key.Escape) { root.escaped(); return accept; }
+            if (root.search && e.text == Key.UpArrow) { root.moved(-1); return accept; }
+            if (root.search && e.text == Key.DownArrow) { root.moved(1); return accept; }
             reject
         }
     }

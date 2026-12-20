@@ -2,9 +2,11 @@
 //! catches the pointer on barrier lines where a device sits, and its input then arrives over libei (`reis`) instead of
 //! going to this desktop. The same events as the X11 watcher come out, so `features::edge` decides the same way.
 //!
-//! The session is only asked for once a device sits on an edge (the desktop may ask the user to allow it).
+//! The session is only asked for once a device sits on an edge (the desktop may ask the user to allow it), and then
+//! kept: KDE turns the session off for a moment every time barriers are set or the screens change, and asking for a
+//! new one would ask the user again (#37).
 
-use crate::edges::{barriers, union, Charge, Side, Step, Zone};
+use crate::edges::{barriers, span, union, widen, Charge, Line, Side, Step, Zone};
 use crate::pointer::{Cmd, EdgeWatch, Ev};
 use ashpd::desktop::input_capture::{ActivatedBarrier, Barrier, Capabilities, InputCapture};
 use ashpd::desktop::Session;
@@ -64,30 +66,73 @@ enum State {
 }
 
 struct Desk {
-    zones: Vec<Zone>,
     origin: (i32, i32),
     size: (i32, i32),
-    /// Barrier id - 1 → the side it's on.
-    sides: Vec<Side>,
+    /// Barrier id - 1 → the side it's on, and the parts along it where a device sits (None: all of it).
+    sides: Vec<(Side, Option<Vec<(i32, i32)>>)>,
 }
 
-async fn zones(ic: &InputCapture<'_>, s: &Session<'_, InputCapture<'_>>) -> Result<Vec<Zone>, String> {
-    let z = ic.zones(s).await.map_err(|e| e.to_string())?.response().map_err(|e| e.to_string())?;
-    Ok(z.regions().iter().map(|r| (r.x_offset(), r.y_offset(), r.width(), r.height())).collect())
+impl Desk {
+    /// The barrier `id` caught the pointer at `(x, y)`: the side, if a device sits right there.
+    fn hit(&self, id: u32, (x, y): (f64, f64)) -> Option<Side> {
+        let (side, parts) = self.sides.get((id as usize).checked_sub(1)?)?;
+        let at = if side.vertical() { y } else { x }.floor() as i32;
+        match parts {
+            Some(parts) if !parts.iter().any(|&(a, b)| (a..=b).contains(&at)) => None,
+            _ => Some(*side),
+        }
+    }
 }
 
-/// Sets the barriers for `edges` on the current zones; the side of each barrier id.
+fn set_of(lines: &[(Side, Line)]) -> Vec<Barrier> {
+    lines.iter().enumerate().filter_map(|(i, (_, p))| Some(Barrier::new(NonZeroU32::new(i as u32 + 1)?, *p))).collect()
+}
+
+/// Sets the barriers for `edges` on the current zones and turns capture on.
 async fn apply(ic: &InputCapture<'_>, s: &Session<'_, InputCapture<'_>>, edges: &[(Side, f64, f64)]) -> Result<Desk, String> {
     let z = ic.zones(s).await.map_err(|e| e.to_string())?.response().map_err(|e| e.to_string())?;
     let list: Vec<Zone> = z.regions().iter().map(|r| (r.x_offset(), r.y_offset(), r.width(), r.height())).collect();
     let lines = barriers(&list, edges);
-    let set: Vec<Barrier> = lines.iter().enumerate().filter_map(|(i, (_, p))| Some(Barrier::new(NonZeroU32::new(i as u32 + 1)?, *p))).collect();
-    let r = ic.set_pointer_barriers(s, &set, z.zone_set()).await.map_err(|e| e.to_string())?.response().map_err(|e| e.to_string())?;
-    if !r.failed_barriers().is_empty() {
-        eprintln!("airbridge: input capture: barriers refused: {:?}", r.failed_barriers());
+    let r = ic.set_pointer_barriers(s, &set_of(&lines), z.zone_set()).await.map_err(|e| e.to_string())?.response().map_err(|e| e.to_string())?;
+    let mut sides: Vec<(Side, Option<Vec<(i32, i32)>>)> = lines.iter().map(|l| (l.0, None)).collect();
+    let refused: Vec<usize> = r.failed_barriers().iter().map(|id| id.get() as usize - 1).collect();
+    if !refused.is_empty() {
+        // KDE only takes a barrier that fills a display's edge: there the whole edge catches the pointer, and outside
+        // the device's part it goes straight back (`Desk::hit`). Two devices on one display's edge share its barrier.
+        let mut wide: Vec<(Side, Line)> = vec![];
+        let mut parts: Vec<Vec<(i32, i32)>> = vec![];
+        let mut kept: Vec<bool> = vec![];
+        for (i, &(side, line)) in lines.iter().enumerate() {
+            let (line, part) = match refused.contains(&i).then(|| widen(&list, side, line)).flatten() {
+                Some(w) => (w, Some(span(side, line))),
+                None => (line, None),
+            };
+            match wide.iter().position(|w| *w == (side, line)) {
+                Some(j) => {
+                    if let Some(p) = part {
+                        parts[j].push(p);
+                    }
+                }
+                None => {
+                    wide.push((side, line));
+                    kept.push(part.is_none());
+                    parts.push(part.into_iter().collect());
+                }
+            }
+        }
+        let r2 = ic.set_pointer_barriers(s, &set_of(&wide), z.zone_set()).await.map_err(|e| e.to_string())?.response().map_err(|e| e.to_string())?;
+        if !r2.failed_barriers().is_empty() {
+            eprintln!("airbridge: input capture: barriers refused even on a whole edge: {:?}", r2.failed_barriers());
+        }
+        eprintln!("airbridge: input capture: {} barrier(s) only on whole edges", refused.len());
+        sides = wide.iter().zip(parts).zip(kept).map(|((w, p), k)| (w.0, if k { None } else { Some(p) })).collect();
+    }
+    // Setting barriers turns capture off on KDE; Enable on a session that is still on only fails, which is fine.
+    if let Err(e) = ic.enable(s).await {
+        eprintln!("airbridge: input capture: enable: {e}");
     }
     let (ux, uy, uw, uh) = union(&list).unwrap_or((0, 0, 0, 0));
-    Ok(Desk { zones: list, origin: (ux, uy), size: (uw, uh), sides: lines.iter().map(|l| l.0).collect() })
+    Ok(Desk { origin: (ux, uy), size: (uw, uh), sides })
 }
 
 async fn session(rx: &mut mpsc::UnboundedReceiver<Cmd>, on: &mut On, edges: &mut Vec<(Side, f64, f64)>) -> Result<(), String> {
@@ -106,8 +151,9 @@ async fn session(rx: &mut mpsc::UnboundedReceiver<Cmd>, on: &mut On, edges: &mut
     let mut disabled = ic.receive_disabled().await.map_err(e)?;
     let mut desk = apply(&ic, &s, edges).await?;
     on(Ev::Screen { w: desk.size.0 as f64, h: desk.size.1 as f64 });
-    ic.enable(&s).await.map_err(e)?;
     eprintln!("airbridge: input capture on, {} barrier(s)", desk.sides.len());
+    // When the desktop turned capture off: often (KDE, see the top), so only many in a row mean it means it.
+    let mut offs: Vec<Instant> = vec![];
 
     let start = Instant::now();
     let now = || start.elapsed().as_millis() as u64;
@@ -192,11 +238,11 @@ async fn session(rx: &mut mpsc::UnboundedReceiver<Cmd>, on: &mut On, edges: &mut
                 if !matches!(state, State::Idle) {
                     continue;
                 }
-                let side = match a.barrier_id() {
-                    Some(ActivatedBarrier::Barrier(id)) => desk.sides.get(id.get() as usize - 1).copied(),
+                let at = a.cursor_position().map(|(x, y)| (x as f64, y as f64));
+                let side = match (a.barrier_id(), at) {
+                    (Some(ActivatedBarrier::Barrier(id)), Some(p)) => desk.hit(id.get(), p),
                     _ => None,
                 };
-                let at = a.cursor_position().map(|(x, y)| (x as f64, y as f64));
                 match (side, at) {
                     (Some(side), Some((x, y))) => {
                         // Keep the point exactly on the outer edge, where the controller looks for it.
@@ -227,12 +273,28 @@ async fn session(rx: &mut mpsc::UnboundedReceiver<Cmd>, on: &mut On, edges: &mut
                 if z.is_none() {
                     return Err("no zones signal".into());
                 }
-                if zones(&ic, &s).await.ok().as_ref() != Some(&desk.zones) {
-                    desk = apply(&ic, &s, edges).await?;
-                    on(Ev::Screen { w: desk.size.0 as f64, h: desk.size.1 as f64 });
-                }
+                // New zones end the old barriers (KDE clears them and turns capture off): set them again.
+                desk = apply(&ic, &s, edges).await?;
+                on(Ev::Screen { w: desk.size.0 as f64, h: desk.size.1 as f64 });
             }
-            _ = disabled.next() => return Err("the desktop turned input capture off".into()),
+            d = disabled.next() => {
+                if d.is_none() {
+                    return Err("no disabled signal".into());
+                }
+                if matches!(state, State::Forwarding { .. }) {
+                    on(Ev::Lost);
+                }
+                state = State::Idle;
+                // KDE says this after every SetPointerBarriers and screen change; the barriers it keeps (or new zones
+                // follow), so turning it back on is all. Many times within seconds: it really means off.
+                let t = Instant::now();
+                offs.retain(|o| t.duration_since(*o) < Duration::from_secs(10));
+                offs.push(t);
+                if offs.len() > 6 {
+                    return Err("the desktop turned input capture off".into());
+                }
+                let _ = ic.enable(&s).await;
+            }
             c = rx.recv() => match c {
                 None => return Ok(()),
                 Some(Cmd::Grab) => {
@@ -248,10 +310,13 @@ async fn session(rx: &mut mpsc::UnboundedReceiver<Cmd>, on: &mut On, edges: &mut
                     let _ = ic.release(&s, id, Some((x + desk.origin.0 as f64, y + desk.origin.1 as f64))).await;
                     state = State::Idle;
                 }
-                Some(Cmd::Edges(e)) => {
+                // The same layout again (a device reconnecting, a settings page saved) changes nothing.
+                // A capture in progress that this ends, the desktop says itself (Disabled, Deactivated).
+                Some(Cmd::Edges(e)) if e != *edges => {
                     *edges = e;
                     desk = apply(&ic, &s, edges).await?;
                 }
+                Some(Cmd::Edges(_)) => {}
                 // §8.8 carrying is X11 only (Wayland gives a drag to no app but the one under it).
                 Some(Cmd::Keyboard(_)) => {} // not lent here (no `kb_guest`)
                 Some(Cmd::Strip(_)) | Some(Cmd::Carry) => {}

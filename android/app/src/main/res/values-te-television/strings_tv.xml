@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">ఈ టీవీ</string>
+    <string name="aw_join_wifi_sub">ఈ టీవీని Wi-Fiకి కనెక్ట్ చేయండి, మరో పరికరాన్ని కూడా అదే Wi-Fiకి.</string>
+    <string name="aw_files_to_send">ఈ టీవీ షేర్ చేసిన ఫైళ్లు</string>
+    <string name="aw_instructions">ఫోన్‌లో, కెమెరాతో దీన్ని స్కాన్ చేసి లింక్‌ను తెరవండి. అది ఈ టీవీ ఉన్న Wi-Fiలోనే ఉండాలి.</string>
+    <string name="setup_turn_on_long">కర్సర్ కనిపించడానికి, మీ క్లిక్‌లు ఈ టీవీకి చేరడానికి యాక్సెసిబిలిటీ సెట్టింగ్‌లలో \"%1$s\" ఆన్ చేయండి.</string>
+    <string name="setup_a11y_why">మీ కంప్యూటర్ ఈ టీవీలో పాయింటర్ కదిలించడానికి, క్లిక్ చేయడానికి, టైప్ చేయడానికి అనుమతిస్తుంది.</string>
+    <string name="setup_a11y_skip">మీ కంప్యూటర్ ఈ టీవీలో పాయింటర్ కదిలించలేదు, క్లిక్ చేయలేదు, టైప్ చేయలేదు, కాబట్టి రిమోట్ కంట్రోల్ ఆఫ్‌లోనే ఉంటుంది.</string>
+    <string name="setup_a11y_find">Android దానంతట అదే అక్కడికి స్క్రోల్ చేయకపోవచ్చు. కనిపించకపోతే చివరి వరకు “%1$s” (కొన్ని టీవీలలో “%2$s”) వరకు స్క్రోల్ చేసి AirBridge ను వెతకండి.</string>
+    <string name="adv_sub">AirBridge‌ను బ్యాక్‌గ్రౌండ్‌లో మూసివేసే టీవీల కోసం సూచనలు</string>
+    <string name="this_phone_lc">ఈ టీవీ</string>
+    <string name="accessibility_service_description">పెయిర్ చేసిన కంప్యూటర్ ఈ టీవీని నియంత్రించడానికి అనుమతిస్తుంది: మీ మౌస్ టీవీ పైకి వచ్చినప్పుడు కర్సర్ చూపిస్తుంది, క్లిక్ చేస్తుంది, లాగుతుంది, స్క్రోల్ చేస్తుంది, సిస్టమ్ చర్యలు (హోమ్, వెనుకకు, ఇటీవలివి, వాల్యూమ్, మీడియా) చేస్తుంది. ఈ సర్వీస్ మీ స్క్రీన్‌పై ఉన్నదాన్ని చదవలేదు. మీ కంప్యూటర్ నుండి టైప్ చేయడానికి వేరే, ఐచ్ఛిక \"ఎయిర్‌బ్రిడ్జ్ టైపింగ్ &amp; క్లిప్‌బోర్డ్\" సర్వీస్ ఉపయోగించబడుతుంది.</string>
+    <string name="a11y_keepalive">సర్వీస్ పదే పదే ఆఫ్ అవుతోందా? కొన్ని టీవీలు బ్యాక్‌గ్రౌండ్ యాప్‌లను మూసివేస్తాయి, అప్పుడు Android వాటి యాక్సెసిబిలిటీ సర్వీస్‌లను ఆఫ్ చేస్తుంది. మీ టీవీలో వీలైతే, ఎయిర్‌బ్రిడ్జ్‌ను బ్యాక్‌గ్రౌండ్‌లో పరిమితి లేకుండా నడవనివ్వండి.</string>
+    <string name="cg_title">మీ టీవీ, ఈ కీబోర్డ్ నుండి</string>
+    <string name="cg_settings_sub">కంప్యూటర్ కీలు, ట్రాక్‌ప్యాడ్ ఈ టీవీలో ఏం చేస్తాయి</string>
+    <string name="pm_request_title">%1$s ఈ టీవీ స్క్రీన్‌ను చూపించాలనుకుంటోంది</string>
+    <string name="pm_ask_title">ఈ టీవీ స్క్రీన్‌ను %1$sలో చూపించాలా?</string>
+    <string name="mt_sub_on">మీ కంప్యూటర్లు Android ప్రశ్న లేకుండా వెంటనే ఈ టీవీ స్క్రీన్‌ను చూపిస్తాయి. ఆన్‌లో ఉన్నంత వరకు నోటిఫికేషన్ కనిపిస్తుంది.</string>
+    <string name="hub_turn_on_control">మీ కంప్యూటర్ ఈ టీవీని నియంత్రించగలిగేలా యాక్సెసిబిలిటీ సెట్టింగ్‌లలో \"%1$s\" ఆన్ చేయండి</string>
+    <string name="files_empty_sub">ఈ టీవీకి పంపిన ఫైళ్లు ఇక్కడ, డౌన్‌లోడ్స్‌లోని AirBridge Transfers ఫోల్డర్‌లో వస్తాయి.</string>
+    <string name="files_delete_body">ఇది ఈ టీవీ నుండి శాశ్వతంగా తొలగిపోతుంది.</string>
+    <string name="q_nearby_what">బ్లూటూత్, Wi-Fi ద్వారా మీ దగ్గరి కంప్యూటర్‌ను, ఫోన్‌లను AirBridge కనుగొంటుంది.</string>
+    <string name="q_nearby_skip">దగ్గరి ఫోన్‌తో బ్లూటూత్ ద్వారా జత చేయడం పనిచేయదు.</string>
+    <string name="pair_again">%1$s ఇకపై ఈ టీవీని గుర్తించడం లేదు. మళ్లీ పెయిర్ చేయండి.</string>
+    <string name="same_code_phones">ఫోన్‌లో, ఈ టీవీలో ఒకే కోడ్ కనిపిస్తోందని నిర్ధారించుకోండి.</string>
+    <string name="incoming_pair_body">ఇది ఈ టీవీతో పెయిర్ చేయమని అడుగుతోంది. అదే కోడ్ కనిపిస్తేనే, మీరే దీన్ని ప్రారంభించి ఉంటేనే నిర్ధారించండి.</string>
+    <string name="looking_wifi_sub">మీ Mac, PC లేదా ఫోన్‌లో ఎయిర్‌బ్రిడ్జ్‌ను తెరవండి. రెండూ ఒకే Wi-Fiలో ఉండాలి.</string>
+    <string name="by_address_mine">కనిపించడం లేదా? దాని అడ్రస్ ఎంటర్ చేయండి. ఈ టీవీ అడ్రస్ %1$s</string>
+    <string name="find_nearby_sub">ఒకే Wi-Fiలో లేవా? బదులుగా Bluetooth ద్వారా పెయిర్ చేయండి. ఫోన్‌లో, ఈ టీవీలో అనుమతించండి.</string>
+    <string name="qr_need_wifi">ముందుగా ఈ టీవీని Wi-Fiకి కనెక్ట్ చేయండి: అవతలి పరికరం నెట్‌వర్క్ ద్వారా దీన్ని చేరుకుంటుంది.</string>
+    <string name="qr_how">మీ ఫోన్‌లో: ఎయిర్‌బ్రిడ్జ్ › పరికరాన్ని జోడించండి › QR కోడ్ స్కాన్ చేయండి.</string>
+    <string name="this_phone_named">ఈ టీవీ · %1$s</string>
+    <string name="no_devices_sub">క్లిప్‌బోర్డ్, ఫైల్‌లను షేర్ చేయడానికి మీ Mac, PC లేదా ఫోన్‌ను పెయిర్ చేయండి.</string>
+    <string name="cant_control_yet">%1$s ఇంకా ఈ టీవీని నియంత్రించలేదు</string>
+    <string name="cant_control_body">కర్సర్ కనిపించడానికి, మీ క్లిక్‌లు ఈ టీవీకి చేరడానికి యాక్సెసిబిలిటీ సెట్టింగ్‌లలో \"ఎయిర్‌బ్రిడ్జ్ యూనివర్సల్ కంట్రోల్\" ఆన్ చేయండి. ఇది మీ స్క్రీన్‌ను చదవలేదు.</string>
+    <string name="phone_name">టీవీ పేరు</string>
+    <string name="this_phone">ఈ టీవీ</string>
+    <string name="rename_phone">ఈ టీవీ పేరు మార్చండి</string>
+    <string name="visible_nearby_sub">దగ్గరలోని Android ఫోన్‌లు ఈ టీవీని కనుగొని, పెయిర్ చేయడానికి అనుమతిస్తుంది</string>
+    <string name="language_system">టీవీ ప్రకారం</string>
+    <string name="connect_from_other">%1$s ఈ టీవీకి కనెక్ట్ అవుతుంది. అక్కడ AirBridge తెరిచి Connect నొక్కండి.</string>
+    <string name="lk_api">ఈ టీవీ Wi-Fi Direct లింక్‌లకు కనెక్ట్ కాలేదు (Android 10 లేదా తర్వాతి వెర్షన్ అవసరం)</string>
+    <string name="tk_tap_field">టైప్ చేయడానికి టీవీలోని టెక్స్ట్ ఫీల్డ్‌ను ఎంచుకోండి</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">Этот телевизор</string>
+    <string name="aw_join_wifi_sub">Подключите этот телевизор к Wi-Fi, а другое устройство — к той же сети.</string>
+    <string name="aw_files_to_send">С этого телевизора</string>
+    <string name="aw_instructions">На телефоне отсканируйте этот код камерой и откройте ссылку. Телефон должен быть в той же сети Wi-Fi, что и этот телевизор.</string>
+    <string name="setup_turn_on_long">Включите «%1$s» в настройках специальных возможностей, чтобы появился курсор и ваши нажатия доходили до этого телевизора.</string>
+    <string name="setup_a11y_why">Позволяет компьютеру двигать указатель, нажимать и вводить текст на этом телевизоре.</string>
+    <string name="setup_a11y_skip">Компьютер не сможет двигать указатель, нажимать и вводить текст на этом телевизоре, поэтому удалённое управление останется выключенным.</string>
+    <string name="setup_a11y_find">Android может не прокрутить список сам. Если не видите службу, прокрутите в самый низ до раздела «%1$s» (на некоторых телевизорах — «%2$s») и найдите AirBridge.</string>
+    <string name="adv_sub">Советы для телевизоров, которые закрывают AirBridge в фоновом режиме</string>
+    <string name="this_phone_lc">этот телевизор</string>
+    <string name="accessibility_service_description">Позволяет компьютеру в паре управлять этим телевизором: показывает курсор, когда мышь переходит на телевизор, выполняет нажатия, перетаскивание, прокрутку и системные действия (домой, назад, недавние, громкость, медиа). Эта служба не может читать содержимое экрана. Ввод текста с компьютера выполняет отдельная необязательная служба «AirBridge Typing &amp; Clipboard».</string>
+    <string name="a11y_keepalive">Служба постоянно отключается? Некоторые телевизоры закрывают фоновые приложения, и Android отключает их службы специальных возможностей. Разрешите AirBridge работать в фоне без ограничений, если телевизор это поддерживает.</string>
+    <string name="cg_title">Ваш телевизор с этой клавиатуры</string>
+    <string name="cg_settings_sub">Что клавиши и трекпад компьютера делают на этом телевизоре</string>
+    <string name="pm_request_title">%1$s хочет показать экран этого телевизора</string>
+    <string name="pm_ask_title">Показать экран этого телевизора на %1$s?</string>
+    <string name="mt_sub_on">Ваши компьютеры сразу показывают экран этого телевизора, без запроса Android. Пока функция включена, уведомление всё равно отображается.</string>
+    <string name="hub_turn_on_control">Включите \"%1$s\" в настройках специальных возможностей, чтобы компьютер мог управлять этим телевизором</string>
+    <string name="files_empty_sub">Файлы, отправленные на этот телевизор, появляются здесь и в папке AirBridge Transfers в «Загрузках».</string>
+    <string name="files_delete_body">Файл будет удалён с этого телевизора навсегда.</string>
+    <string name="q_nearby_what">Позволяет AirBridge находить ваш компьютер и телефоны рядом по Bluetooth и Wi-Fi.</string>
+    <string name="q_nearby_skip">Создание пары с телефоном поблизости по Bluetooth не будет работать.</string>
+    <string name="pair_again">%1$s больше не узнаёт этот телевизор. Создайте пару заново.</string>
+    <string name="same_code_phones">Убедитесь, что на телефоне и этом телевизоре показан один и тот же код.</string>
+    <string name="incoming_pair_body">Оно хочет создать пару с этим телевизором. Подтверждайте, только если там показан тот же код и запрос отправили вы.</string>
+    <string name="looking_wifi_sub">Откройте AirBridge на Mac, ПК или телефоне. Оба устройства должны быть в одной сети Wi-Fi.</string>
+    <string name="by_address_mine">Не видите устройство? Введите его адрес. Адрес этого телевизора: %1$s</string>
+    <string name="find_nearby_sub">Устройства не в одной сети Wi-Fi? Создайте пару по Bluetooth. Разрешите это на телефоне и на этом телевизоре.</string>
+    <string name="qr_need_wifi">Сначала подключите этот телевизор к Wi-Fi: другое устройство связывается с ним через сеть.</string>
+    <string name="qr_how">На вашем телефоне: AirBridge › Добавить устройство › Сканировать QR-код.</string>
+    <string name="this_phone_named">Этот телевизор · %1$s</string>
+    <string name="no_devices_sub">Создайте пару с Mac, ПК или телефоном, чтобы делиться буфером обмена и файлами.</string>
+    <string name="cant_control_yet">Ваш %1$s пока не может управлять этим телевизором</string>
+    <string name="cant_control_body">Включите \"AirBridge Universal Control\" в настройках специальных возможностей, чтобы появился курсор, а ваши нажатия доходили до этого телевизора. Читать содержимое экрана эта служба не может.</string>
+    <string name="phone_name">Имя телевизора</string>
+    <string name="this_phone">Этот телевизор</string>
+    <string name="rename_phone">Переименовать этот телевизор</string>
+    <string name="visible_nearby_sub">Телефоны Android поблизости смогут найти этот телевизор и создать с ним пару</string>
+    <string name="language_system">Как на телевизоре</string>
+    <string name="connect_from_other">%1$s подключается к этому телевизору. Откройте там AirBridge и тоже нажмите «Подключить».</string>
+    <string name="lk_api">Этот телевизор не может подключаться через Wi-Fi Direct (нужен Android 10 или новее)</string>
+    <string name="tk_tap_field">Выберите текстовое поле на телевизоре, чтобы печатать в нём</string>
+</resources>

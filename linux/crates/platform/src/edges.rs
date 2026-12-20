@@ -82,6 +82,35 @@ pub fn barriers(zones: &[Zone], edges: &[(Side, f64, f64)]) -> Vec<(Side, Line)>
     out
 }
 
+/// The whole edge of the display that `line` (one of [`barriers`]) sits on: KDE refuses a barrier that doesn't fill
+/// a display's edge (xdg-desktop-portal-kde, checkAndMakeBarrier), so where it refuses one, the whole edge catches the
+/// pointer and the watcher hands it straight back outside the device's part. None: on no display's edge.
+pub fn widen(zones: &[Zone], side: Side, line: Line) -> Option<Line> {
+    let (x1, y1, _, _) = line;
+    zones.iter().find_map(|&(x, y, w, h)| {
+        let (w, h) = (w as i32, h as i32);
+        let on = match side {
+            Side::Left => x1 == x && (y..y + h).contains(&y1),
+            Side::Right => x1 == x + w && (y..y + h).contains(&y1),
+            Side::Top => y1 == y && (x..x + w).contains(&x1),
+            Side::Bottom => y1 == y + h && (x..x + w).contains(&x1),
+        };
+        on.then(|| match side {
+            Side::Left | Side::Right => (x1, y, x1, y + h - 1),
+            Side::Top | Side::Bottom => (x, y1, x + w - 1, y1),
+        })
+    })
+}
+
+/// Where along its side a line starts and ends (y for left and right, x for top and bottom), inclusive.
+pub fn span(side: Side, (x1, y1, x2, y2): Line) -> (i32, i32) {
+    if side.vertical() {
+        (y1.min(y2), y1.max(y2))
+    } else {
+        (x1.min(x2), x1.max(x2))
+    }
+}
+
 /// x, y, width, height.
 pub type Rect = (i32, i32, u32, u32);
 
@@ -192,6 +221,22 @@ mod tests {
         assert_eq!(barriers(&two, &[(Side::Top, 0.0, 1.0)]).len(), 2);
         assert_eq!(barriers(&two, &[(Side::Left, 0.0, 1.0)]), vec![(Side::Left, (0, 0, 0, 1079))]);
         assert!(barriers(&[], &[(Side::Left, 0.0, 1.0)]).is_empty());
+    }
+
+    #[test]
+    fn a_refused_barrier_widens_to_its_whole_display_edge() {
+        let two = [(0, 0, 1920, 1080), (1920, 0, 1280, 1024)];
+        let part = barriers(&two, &[(Side::Right, 0.25, 0.75)]);
+        assert_eq!(part, vec![(Side::Right, (3200, 270, 3200, 809))]);
+        assert_eq!(widen(&two, Side::Right, part[0].1), Some((3200, 0, 3200, 1023)));
+        assert_eq!(span(Side::Right, part[0].1), (270, 809));
+        let left = barriers(&two, &[(Side::Left, 0.1, 0.2)]);
+        assert_eq!(widen(&two, Side::Left, left[0].1), Some((0, 0, 0, 1079)));
+        let top = barriers(&two, &[(Side::Top, 0.6, 0.7)]);
+        assert_eq!(widen(&two, Side::Top, top[0].1), Some((1920, 0, 3199, 0)));
+        let bottom = barriers(&two, &[(Side::Bottom, 0.0, 0.3)]);
+        assert_eq!(widen(&two, Side::Bottom, bottom[0].1), Some((0, 1080, 1919, 1080)));
+        assert_eq!(widen(&two, Side::Left, (5, 0, 5, 10)), None);
     }
 
     #[test]

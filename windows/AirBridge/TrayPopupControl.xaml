@@ -121,9 +121,9 @@
                 <Button x:Name="MirrorTile" Style="{StaticResource AB.Tile}" Margin="0,0,6,0" Click="Mirror_Click" ToolTip="{w:T 'Show your phone\'s screen in a window'}" AutomationProperties.Name="{w:T 'Mirror phone'}">
                     <StackPanel>
                         <Grid HorizontalAlignment="Center">
-                            <TextBlock Style="{StaticResource AB.Glyph}" Text="&#xE8EA;" FontSize="17"/>
+                            <TextBlock x:Name="MirrorGlyph" Style="{StaticResource AB.Glyph}" Text="&#xE8EA;" FontSize="17"/>
                         </Grid>
-                        <TextBlock Style="{StaticResource AB.Text}" Text="{w:T 'Mirror phone'}" FontSize="11.5" Margin="0,6,0,0" HorizontalAlignment="Center" TextWrapping="NoWrap"/>
+                        <TextBlock x:Name="MirrorLabel" Style="{StaticResource AB.Text}" Text="{w:T 'Mirror phone'}" FontSize="11.5" Margin="0,6,0,0" HorizontalAlignment="Center" TextWrapping="NoWrap"/>
                     </StackPanel>
                 </Button>
                 <Button x:Name="AirWebTile" Style="{StaticResource AB.Tile}" Margin="0,0,6,0" Click="AirWeb_Click" ToolTip="{w:T 'Send or receive files with a phone or computer that doesn\'t have AirBridge, through its browser'}" AutomationProperties.Name="AirWeb">
@@ -164,7 +164,7 @@
                         </Grid.ColumnDefinitions>
                         <Border Background="White" CornerRadius="10" Padding="6">
                             <Grid Width="148" Height="148">
-                                <Image x:Name="QrCodeImage" RenderOptions.BitmapScalingMode="HighQuality"
+                                <Image x:Name="QrCodeImage" FlowDirection="LeftToRight" RenderOptions.BitmapScalingMode="HighQuality"
                                        AutomationProperties.Name="{w:T 'Pairing QR code'}"/>
                                 <TextBlock x:Name="QrPlaceholder" Text="{w:T 'Starting…'}" Foreground="#45454C" FontSize="12"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
@@ -377,5 +377,60 @@
                 </Grid>
             </StackPanel>
         </StackPanel>
+
+        <!-- Settings › Language: a page of its own, with a search that knows every name a language goes by (LanguageSearch) -->
+        <DockPanel x:Name="LanguagePanel" Visibility="Collapsed" LastChildFill="True">
+            <DockPanel DockPanel.Dock="Top" Margin="-6,-4,0,8" LastChildFill="False">
+                <Button Style="{StaticResource AB.Button.Icon}" Content="&#xE72B;" FontSize="13" Width="30" Height="30" MinHeight="30" Click="LanguageBack_Click"
+                        ToolTip="{w:T 'Back'}" AutomationProperties.Name="{w:T 'Back'}"/>
+                <TextBlock Style="{StaticResource AB.Text}" Text="{w:T 'Language'}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="4,0,0,0"/>
+            </DockPanel>
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                <TextBox x:Name="LanguageSearchBox" Style="{StaticResource AB.TextBox}" Padding="28,0,8,0" TextChanged="LanguageSearch_TextChanged"
+                         PreviewKeyDown="LanguageSearch_PreviewKeyDown" AutomationProperties.Name="{w:T 'Search languages'}"/>
+                <TextBlock FontFamily="{StaticResource AB.Icons}" Text="&#xE721;" FontSize="12" Foreground="{StaticResource AB.MutedForeground}"
+                           VerticalAlignment="Center" Margin="11,0,0,0" IsHitTestVisible="False"/>
+                <TextBlock x:Name="LanguageSearchHint" Style="{StaticResource AB.Text.Caption}" FontSize="13" Text="{w:T 'Search languages'}"
+                           VerticalAlignment="Center" Margin="31,0,0,0" IsHitTestVisible="False" TextWrapping="NoWrap"/>
+            </Grid>
+            <TextBlock x:Name="LanguageNone" DockPanel.Dock="Top" Style="{StaticResource AB.Text.Caption}" FontSize="13" TextAlignment="Center"
+                       Margin="8,18,8,0" Visibility="Collapsed"/>
+            <ListBox x:Name="LanguageList" MaxHeight="380" Background="Transparent" BorderThickness="0" Padding="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="LanguageList_Click" KeyDown="LanguageList_KeyDown"
+                     AutomationProperties.Name="{w:T 'Language'}">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Bd" Background="Transparent" CornerRadius="7" Margin="0,0,0,1">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource AB.RowHover}"/></Trigger>
+                                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource AB.HoverOverlay}"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="10,7,10,7">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource AB.Text}" Text="{Binding Name}" FontWeight="{Binding Weight}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Style="{StaticResource AB.Text.Caption}" Text="{Binding Sub}" Visibility="{Binding SubVisibility}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" FontFamily="{StaticResource AB.Icons}" Text="&#xE73E;" FontSize="12" Foreground="{StaticResource AB.Foreground}"
+                                       VerticalAlignment="Center" Margin="8,0,0,0" Visibility="{Binding CheckVisibility}"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
     </Grid>
 </UserControl>

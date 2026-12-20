@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/acm.json: change those. -->
+<resources>
+    <string name="sh_not_connected">الجهاز غير متصل الآن</string>
+    <string name="sh_no_devices">لا توجد أجهزة متصلة</string>
+    <string name="sh_send_to">إرسال إلى</string>
+    <string name="sh_tap_to_send">انقر للإرسال</string>
+    <string name="sh_hold_to_choose">المس مطولًا لاختيار عدة أجهزة</string>
+    <string name="sh_send">إرسال</string>
+    <string name="sh_choose_several">اختيار عدة أجهزة</string>
+    <string name="sh_airweb_sub">إرسال إلى هاتف أو كمبيوتر بدون التطبيق</string>
+    <string name="sh_cant_read_files">تعذّرت قراءة الملفات المشاركة</string>
+    <string name="sh_cant_receive_files">لا يستطيع %1$s استلام الملفات</string>
+    <string name="sh_sending">جارٍ إرسال %1$s إلى %2$s…</string>
+    <string name="sh_cant_read_file">تعذّرت قراءة الملف المشارك</string>
+    <string name="sh_sent_to">أُرسل إلى %1$s</string>
+    <string name="sh_send_failed">تعذّر الإرسال: %1$s غير متصل</string>
+    <string name="sh_sent_except">تم الإرسال، باستثناء %1$s</string>
+    <string name="sh_nothing">لا شيء لمشاركته</string>
+    <plurals name="sh_selected">
+        <item quantity="zero">لم يُحدد شيء</item>
+        <item quantity="one">تم تحديد واحد</item>
+        <item quantity="two">تم تحديد اثنين</item>
+        <item quantity="few">تم تحديد %1$d</item>
+        <item quantity="many">تم تحديد %1$d</item>
+        <item quantity="other">تم تحديد %1$d</item>
+    </plurals>
+    <plurals name="sh_files">
+        <item quantity="zero">لا ملفات</item>
+        <item quantity="one">ملف واحد</item>
+        <item quantity="two">ملفان</item>
+        <item quantity="few">%1$d ملفات</item>
+        <item quantity="many">%1$d ملفًا</item>
+        <item quantity="other">%1$d ملف</item>
+    </plurals>
+</resources>

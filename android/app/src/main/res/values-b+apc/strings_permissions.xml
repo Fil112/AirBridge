@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/apc.json: change those. -->
+<resources>
+    <string name="setup_title">جهّز AirBridge</string>
+    <string name="setup_sub">ظبّط كل شي مرة وحدة بخطوات واضحة. رح نشرحلك كل خطوة قبل ما تصير.</string>
+    <string name="setup_progress">جاهز %1$d من %2$d</string>
+    <string name="setup_done_title">كل شي انضبط</string>
+    <string name="setup_done_sub">AirBridge معو كل الأذونات يلي بدو ياها.</string>
+    <string name="setup_review">مراجعة</string>
+    <string name="setup_sheet_title">هاد يلي رح نظبطو</string>
+    <string name="setup_sheet_intro">رح تشوف كم نافذة منبثقة، وبعدين كم صفحة إعدادات Android. بكل وحدة، دوّر على AirBridge وشغّلو. فوّت أي شي ما بدك ياه. ما في شي بيشتغل إنت ما اخترتو.</string>
+    <string name="setup_start">بدء</string>
+    <string name="setup_step">الخطوة %1$d من %2$d</string>
+    <string name="setup_open">فتح الإعدادات</string>
+    <string name="setup_skip">تخطٍّ</string>
+    <string name="setup_what_to_do">ما يجب فعله</string>
+    <string name="setup_quick_title">أذونات سريعة</string>
+    <string name="setup_quick_why">التلفون وجهات الاتصال وسجلات المكالمات والإشعارات والأجهزة القريبة: للمكالمات وأسامي المتصلين ولتلاقي الكمبيوتر.</string>
+    <string name="setup_notif_title">الوصول إلى الإشعارات</string>
+    <string name="setup_notif_why">بيعرض إشعارات تلفونك ومكالماتو عالكمبيوتر.</string>
+    <string name="setup_notif_how">اكبس على AirBridge، وبعدين شغّل الوصول للإشعارات.</string>
+    <string name="setup_usage_why">بينتبه لما ينفتح تطبيق دفع، ليوقف التحكم عن بُعد شوي منشانو.</string>
+    <string name="setup_usage_how">اكبس على AirBridge، وبعدين شغّل الوصول للاستخدام.</string>
+    <string name="setup_overlay_why">بيعرض فقاعة الحافظة فوق التطبيقات التانية.</string>
+    <string name="setup_overlay_how">اكبس على AirBridge، وبعدين شغّل “السماح بالعرض فوق التطبيقات الأخرى”.</string>
+    <string name="setup_dnd_why">بيخلّي الكمبيوتر يشغّل ويطفي عدم الإزعاج.</string>
+    <string name="setup_dnd_how">اكبس على AirBridge، وبعدين شغّل الوصول لعدم الإزعاج.</string>
+    <string name="setup_write_why">بيخلّي أزرار السطوع بالكمبيوتر تغيّر سطوع هالتلفون.</string>
+    <string name="setup_write_how">اكبس على AirBridge، وبعدين شغّل “السماح بتعديل إعدادات النظام”.</string>
+    <string name="setup_a11y_why">بيخلّي الكمبيوتر يحرّك المؤشر ويكبس ويكتب على هالتلفون.</string>
+    <string name="setup_a11y_how">اكبس على %1$s، وبعدين شغّلو. بدك تكتب من الكمبيوتر؟ شغّل %2$s كمان.</string>
+    <string name="perm_all_done">كل شيء مسموح</string>
+    <string name="perm_all_partial">لسا في مفاتيح مطفية</string>
+    <string name="setup_continue">متابعة</string>
+    <string name="setup_optional">اختياري</string>
+    <string name="setup_quick_how">اكبس السماح بكل نافذة بتطلعلك.</string>
+    <string name="setup_a11y_find">ممكن Android ما يسكرول لهونيك عنك. إذا ما شفتو، انزل لتحت لحد “%1$s” (بعض التلفونات بتقول “%2$s”) ودوّر على AirBridge.</string>
+    <string name="setup_a11y_group_a">التطبيقات المثبتة</string>
+    <string name="setup_a11y_group_b">التطبيقات التي تم تنزيلها</string>
+    <string name="setup_label_for">الغرض منه</string>
+    <string name="setup_label_skip">إذا فوّتو</string>
+    <string name="setup_quick_skip">المكالمات ما بتبيّن ولا فيك ترد عليها من الكمبيوتر، والمتصلين بيبيّنوا بلا اسم، والكمبيوتر ما فيه يلاقي هالتلفون لما يكون حدو.</string>
+    <string name="setup_notif_skip">الكمبيوتر ما رح يعرض إشعارات هالتلفون، وممكن المكالمات تبيّن بلا اسم المتصل.</string>
+    <string name="setup_usage_skip">AirBridge ما بيعرف إيمتى يكون تطبيق بنك أو دفع مفتوح. هالتطبيقات بترفض الدفع طالما التحكم عن بُعد شغّال، فممكن دفعاتك تنمنع.</string>
+    <string name="setup_overlay_skip">فقاعة الحافظة ما فيها تبيّن، والنص المنسوخ ما بينبعت للكمبيوتر لحالو.</string>
+    <string name="setup_dnd_skip">الكمبيوتر ما فيه يشغّل أو يطفي عدم الإزعاج لهالتلفون.</string>
+    <string name="setup_write_skip">أزرار السطوع بالكمبيوتر ما رح تغيّر سطوع هالتلفون.</string>
+    <string name="setup_a11y_skip">الكمبيوتر ما فيه يحرّك المؤشر أو يكبس أو يكتب على هالتلفون، فالتحكم عن بُعد بيضل مطفي.</string>
+    <string name="adv_title">متقدم</string>
+    <string name="adv_sub">نصايح للتلفونات يلي بتضل تسكّر AirBridge بالخلفية</string>
+</resources>

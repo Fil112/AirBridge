@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">Este televisor</string>
+    <string name="aw_join_wifi_sub">Conecta este televisor a Wi-Fi, y el otro dispositivo a la misma red.</string>
+    <string name="aw_files_to_send">Compartido por este televisor</string>
+    <string name="aw_instructions">En un teléfono, escanea esto con la cámara y abre el enlace. Debe estar en la misma red Wi-Fi que este televisor.</string>
+    <string name="setup_turn_on_long">Activa “%1$s” en la configuración de Accesibilidad para que aparezca el puntero y tus clics lleguen a este televisor.</string>
+    <string name="setup_a11y_why">Permite que tu computadora mueva el puntero, haga clic y escriba en este televisor.</string>
+    <string name="setup_a11y_skip">Tu computadora no puede mover el puntero, hacer clic ni escribir en este televisor, así que el control remoto queda desactivado.</string>
+    <string name="setup_a11y_find">Puede que Android no baje hasta ahí por ti. Si no lo ves, desplázate hasta el final, hasta “%1$s” (en algunos televisores, “%2$s”), y busca AirBridge.</string>
+    <string name="adv_sub">Consejos para televisores que cierran AirBridge en segundo plano</string>
+    <string name="this_phone_lc">este televisor</string>
+    <string name="accessibility_service_description">Permite que una computadora vinculada controle este televisor: muestra un puntero cuando tu mouse pasa al televisor, hace clic, arrastra, desplaza y realiza acciones del sistema (inicio, atrás, recientes, volumen, multimedia). Este servicio no puede leer lo que hay en tu pantalla. Para escribir desde la computadora se usa otro servicio, opcional: “Escritura y portapapeles de AirBridge”.</string>
+    <string name="a11y_keepalive">¿El servicio se desactiva solo? Algunos televisores cierran las apps en segundo plano y Android desactiva entonces sus servicios de accesibilidad. Si tu televisor lo permite, deja que AirBridge funcione en segundo plano sin restricciones.</string>
+    <string name="cg_title">Tu televisor, desde este teclado</string>
+    <string name="cg_settings_sub">Qué hacen en este televisor las teclas y el trackpad de una computadora</string>
+    <string name="pm_request_title">%1$s quiere mostrar la pantalla de este televisor</string>
+    <string name="pm_ask_title">¿Mostrar la pantalla de este televisor en %1$s?</string>
+    <string name="mt_sub_on">Tus computadoras muestran la pantalla de este televisor enseguida, sin la pregunta de Android. La notificación sigue apareciendo mientras dura.</string>
+    <string name="hub_turn_on_control">Activa “%1$s” en la configuración de Accesibilidad para que tu computadora pueda controlar este televisor</string>
+    <string name="files_empty_sub">Los archivos enviados a este televisor llegan aquí y a Descargas, en la carpeta AirBridge Transfers.</string>
+    <string name="files_delete_body">Se borra de este televisor para siempre.</string>
+    <string name="q_nearby_what">Permite que AirBridge encuentre tu computadora y teléfonos cercanos por Bluetooth y Wi-Fi.</string>
+    <string name="q_nearby_skip">No funcionará la vinculación por Bluetooth con un teléfono cercano.</string>
+    <string name="pair_again">%1$s ya no reconoce este televisor. Vincúlalo de nuevo.</string>
+    <string name="same_code_phones">Comprueba que el teléfono y este televisor muestren el mismo código.</string>
+    <string name="incoming_pair_body">Pide vincularse con este televisor. Confirma solo si muestra el mismo código y fuiste tú quien lo inició.</string>
+    <string name="looking_wifi_sub">Abre AirBridge en tu Mac, PC o teléfono. Los dos deben estar en la misma red Wi-Fi.</string>
+    <string name="by_address_mine">¿No lo ves? Escribe su dirección. Este televisor es %1$s</string>
+    <string name="find_nearby_sub">¿No están en la misma red Wi-Fi? Vincula por Bluetooth. Permítelo en el teléfono y en este televisor.</string>
+    <string name="qr_need_wifi">Conecta primero este televisor a Wi-Fi: el otro dispositivo llega a él por la red.</string>
+    <string name="qr_how">En tu teléfono: AirBridge › Agregar un dispositivo › Escanear QR.</string>
+    <string name="this_phone_named">Este televisor · %1$s</string>
+    <string name="no_devices_sub">Vincula tu Mac, PC o teléfono para compartir el portapapeles y los archivos.</string>
+    <string name="cant_control_yet">%1$s todavía no puede controlar este televisor</string>
+    <string name="cant_control_body">Activa “Control Universal de AirBridge” en la configuración de Accesibilidad para que aparezca el puntero y tus clics lleguen a este televisor. No puede leer tu pantalla.</string>
+    <string name="phone_name">Nombre del televisor</string>
+    <string name="this_phone">Este televisor</string>
+    <string name="rename_phone">Cambiar el nombre de este televisor</string>
+    <string name="visible_nearby_sub">Permite que los teléfonos Android cercanos encuentren este televisor y se vinculen con él</string>
+    <string name="language_system">Igual que el televisor</string>
+    <string name="connect_from_other">%1$s se conecta a este televisor. Abre AirBridge ahí y pulsa también Conectar.</string>
+    <string name="lk_api">Este televisor no puede unirse a enlaces Wi-Fi Direct (se necesita Android 10 o posterior)</string>
+    <string name="tk_tap_field">Selecciona un campo de texto del televisor para escribir en él</string>
+</resources>

@@ -190,6 +190,26 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
                     PeerBus.shared.send(to: peer.id, ["t": "ptr_btn", "b": b, "down": false])
                 }
             }
+            // airbridge://debug/mirror_drag?to=ID&x0=&y0=&x1=&y1=&pre=0&ms=250&hold=800 - what a drag in the mirror window
+            // sends (#30): press at (x0,y0), still for pre ms, moves at 120/s to (x1,y1) over ms, still for hold ms, release.
+            if url.path == "/mirror_drag", let peer {
+                let v = { (k: String, d: Double) in Double(q.first(where: { $0.name == k })?.value ?? "") ?? d }
+                let (x0, y0, x1, y1) = (v("x0", 0.5), v("y0", 0.995), v("x1", 0.5), v("y1", 0.7))
+                let (pre, ms, hold) = (v("pre", 0) / 1000, v("ms", 250), v("hold", 0))
+                let steps = max(1, Int(ms / 8.33))
+                PeerBus.shared.send(to: peer.id, ["t": "ptr_abs", "x": x0, "y": y0])
+                PeerBus.shared.send(to: peer.id, ["t": "ptr_btn", "b": 0, "down": true])
+                for i in 1...steps {
+                    let f = Double(i) / Double(steps)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + pre + Double(i) * 0.00833) {
+                        PeerBus.shared.send(to: peer.id, ["t": "ptr_abs", "x": x0 + (x1 - x0) * f, "y": y0 + (y1 - y0) * f])
+                    }
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + pre + Double(steps) * 0.00833 + hold / 1000) {
+                    PeerBus.shared.send(to: peer.id, ["t": "ptr_abs", "x": x1, "y": y1])
+                    PeerBus.shared.send(to: peer.id, ["t": "ptr_btn", "b": 0, "down": false])
+                }
+            }
             // airbridge://debug/mirror_snapshot?out=/path.png - save the frame the mirror window shows last.
             if url.path == "/mirror_snapshot", let out = q.first(where: { $0.name == "out" })?.value,
                let pb = MirrorRenderer.lastFrame {
@@ -407,7 +427,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
             window.title = tr("Send with AirBridge")
             window.isReleasedWhenClosed = false
             window.level = .floating
-            window.contentViewController = NSHostingController(rootView: TargetSelectionView(model: AppModel.shared))
+            window.contentViewController = NSHostingController(rootView: TargetSelectionView(model: AppModel.shared).wordsDirection())
             window.center()
             targetWindowController = NSWindowController(window: window)
         }
@@ -467,6 +487,7 @@ struct AirBridgeApp: App {
         Window("AirBridge Display Arrangement", id: "arrangement") {
             DisplayArrangementView()
                 .fixedSize()
+                .environment(\.layoutDirection, .leftToRight) // where the devices really sit: never mirrored
         }
         .windowResizability(.contentSize)
 
@@ -478,7 +499,25 @@ struct AirBridgeApp: App {
     }
 }
 
-func platformIcon(_ plat: String) -> String {
+/// Paired devices that said they are a TV (`hello.form` / mDNS `form` = "tv", protocol §3.1, #52), by id, so they show as a
+/// TV while offline too. `plat` stays "android" for them, so nothing else treats them differently.
+nonisolated enum DeviceForm {
+    private static let key = "tvPeers"
+    static func note(_ id: String, form: String?) {
+        let tv = form == "tv"
+        var s = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
+        guard s.contains(id) != tv else { return }
+        if tv { s.insert(id) } else { s.remove(id) }
+        UserDefaults.standard.set(Array(s), forKey: key)
+    }
+    static func isTV(_ id: String?) -> Bool {
+        guard let id, !id.isEmpty else { return false }
+        return (UserDefaults.standard.stringArray(forKey: key) ?? []).contains(id)
+    }
+}
+
+func platformIcon(_ plat: String, id: String? = nil) -> String {
+    if DeviceForm.isTV(id) { return "tv" }
     switch plat {
     case "android", "ios": return "iphone"
     case "macos": return "laptopcomputer"
@@ -487,7 +526,8 @@ func platformIcon(_ plat: String) -> String {
     }
 }
 
-func platformName(_ plat: String) -> String {
+func platformName(_ plat: String, id: String? = nil) -> String {
+    if DeviceForm.isTV(id) { return "Android TV" }
     switch plat {
     case "android": return "Android"
     case "ios": return "iOS"
@@ -744,7 +784,7 @@ struct MenuView: View {
             if showMirrorPick && connectedPhones.count > 1 {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(connectedPhones) { p in
-                        Button { showMirrorPick = false; mirror(p) } label: { Label(p.name, systemImage: "iphone.gen3") }
+                        Button { showMirrorPick = false; mirror(p) } label: { Label(p.name, systemImage: DeviceForm.isTV(p.id) ? "tv" : "iphone.gen3") }
                     }
                 }
                 .buttonStyle(MenuRowButtonStyle())
@@ -805,13 +845,15 @@ struct MenuView: View {
     private var actionBar: some View {
         HStack(spacing: Theme.sm) {
             let phones = connectedPhones
+            // Only TVs connected (#52): say TV.
+            let tvs = !phones.isEmpty && phones.allSatisfy { DeviceForm.isTV($0.id) }
             Button {
                 if phones.count == 1, let p = phones.first { mirror(p) } else { showMirrorPick.toggle() }
-            } label: { ActionTile(title: tr("Mirror phone"), icon: "iphone.gen3") }
+            } label: { ActionTile(title: tvs ? tr("Mirror TV") : tr("Mirror phone"), icon: tvs ? "tv" : "iphone.gen3") }
                 .buttonStyle(.plain)
                 .disabled(phones.isEmpty)
                 .opacity(phones.isEmpty ? 0.45 : 1)
-                .help(phones.isEmpty ? tr("Connect a phone to mirror it") : tr("Show your phone's screen in a window"))
+                .help(phones.isEmpty ? tr("Connect a phone to mirror it") : (tvs ? tr("Show the TV's screen in a window") : tr("Show your phone's screen in a window")))
             Button { AirWebWindow.shared.show() } label: { ActionTile(title: "AirWeb", icon: "qrcode.viewfinder") }
                 .buttonStyle(.plain)
                 .help(tr("Send files to a phone or computer without the app"))
@@ -997,7 +1039,7 @@ struct MenuView: View {
             : nil
         return HStack(spacing: 10) {
             ZStack(alignment: .bottomTrailing) {
-                Image(systemName: platformIcon(d.plat))
+                Image(systemName: platformIcon(d.plat, id: d.id))
                     .font(.system(size: 18))
                     .frame(width: 28, height: 28)
                     .foregroundStyle(d.connected ? .primary : .secondary)
@@ -1112,10 +1154,10 @@ struct MenuView: View {
             }
             ForEach(model.hosts) { h in
                 HStack(spacing: 10) {
-                    Image(systemName: platformIcon(h.plat)).frame(width: 28)
+                    Image(systemName: platformIcon(h.plat, id: h.id)).frame(width: 28)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(h.name).lineLimit(1)
-                        Text(h.status ?? platformName(h.plat)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                        Text(h.status ?? platformName(h.plat, id: h.id)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
                     }
                     Spacer()
                     Button(tr("Pair")) { PeerManager.shared.pairConfirm(hostId: h.id) }
@@ -1226,18 +1268,23 @@ struct MenuView: View {
 // MARK: - Confirm-mode pairing prompt
 
 /// Accept/Reject (incoming) or Confirm/Cancel (outgoing) card. Used in the menu and in the floating panel.
-/// The app's language, at once and whatever the Mac's own is.
+/// The app's language, at once and whatever the Mac's own is. Change opens the searchable list in place, under the row.
 struct LanguageRow: View {
     @ObservedObject private var language = Language.shared
+    @State private var open = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        HStack(spacing: Theme.sm) {
-            Image(systemName: "globe").frame(width: 20).foregroundStyle(.secondary)
-            Text(tr("Language")).font(.callout)
-            Spacer(minLength: Theme.sm)
-            Picker("", selection: $language.chosen) { ForEach(Language.choices, id: \.code) { Text(Language.name($0.code)).tag($0.code) } }
-                .labelsHidden().pickerStyle(.menu).fixedSize().accessibilityLabel(tr("Language"))
+        VStack(alignment: .leading, spacing: Theme.xs) {
+            SettingActionRow(icon: "globe", title: tr("Language"), hint: Language.name(language.chosen),
+                             action: open ? tr("Done") : tr("Change")) { open.toggle() }
+            if open {
+                LanguagePicker(onDone: { open = false })
+                    .padding(.horizontal, Theme.xs)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
         }
-        .padding(.vertical, 2)
+        .animation(reduceMotion ? nil : Theme.motion, value: open)
     }
 }
 
@@ -1384,7 +1431,7 @@ struct TargetSelectionView: View {
                 ForEach(targets) { peer in
                     let on = chosen.contains(peer.id)
                     HStack {
-                        Image(systemName: platformIcon(peer.platform))
+                        Image(systemName: platformIcon(peer.platform, id: peer.id))
                         Text(peer.name)
                         Spacer()
                         if picking {

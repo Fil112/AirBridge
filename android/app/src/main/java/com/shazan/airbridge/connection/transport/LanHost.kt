@@ -150,6 +150,7 @@ object LanHost {
             setAttribute("id", Identity.id)
             setAttribute("name", Identity.name.take(60))
             setAttribute("plat", Protocol.PLATFORM)
+            Protocol.form?.let { setAttribute("form", it) }
         }
         val l = object : NsdManager.RegistrationListener {
             override fun onServiceRegistered(si: NsdServiceInfo) { Log.i(TAG, "announced as ${si.serviceName}") }

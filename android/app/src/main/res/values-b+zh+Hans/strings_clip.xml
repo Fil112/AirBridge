@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clip_auto">自动将复制的内容发送到我的电脑</string>
+    <string name="clip_auto_sub">AirBridge 在后台运行时，你复制的任何内容都会发送到你的电脑。密码和其他标记为敏感的文本永远不会被自动发送。</string>
+    <string name="clip_shots">截屏</string>
+    <string name="clip_shots_on">截一张图，就能在电脑上直接粘贴</string>
+    <string name="clip_shots_off">请选择一次你的截屏文件夹。AirBridge 只会读取该文件夹。</string>
+    <string name="clip_needs_perm">需要权限</string>
+    <string name="clip_needs_perm_sub">自动复制同步需要“显示在其他应用的上层”权限</string>
+    <string name="clip_help">如果复制的内容无法自动发送，悬浮球上会显示一个圆点。点按它即可发送。有些手机只有在可选的“输入和剪贴板”服务开启时，才允许 AirBridge 察觉复制操作。如果自动同步不起作用，请在手机的应用权限中为 AirBridge 允许“后台弹出界面”。</string>
+    <string name="app_permissions">应用权限</string>
+</resources>

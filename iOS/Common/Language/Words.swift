@@ -20,6 +20,9 @@ final class Language: ObservableObject {
     nonisolated static let choices: [(code: String, name: String)] = [
         ("", ""), ("en", "English"), ("hi", "हिन्दी"), ("bn", "বাংলা"), ("ta", "தமிழ்"), ("te", "తెలుగు"),
         ("mr", "मराठी"), ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("ru", "Русский"), ("ko", "한국어"),
+        ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("ar", "العربية"),
+        // The spoken Arabics (ISO 639-3): only when picked here; a system set to Arabic in any country gets "ar".
+        ("arz", "العربية (مصري)"), ("apc", "العربية (شامي)"), ("ary", "العربية (الدارجة)"), ("afb", "العربية (خليجي)"), ("acm", "العربية (عراقي)"),
     ]
     @Published var chosen: String = Words.chosen {
         didSet {
@@ -44,10 +47,24 @@ nonisolated enum Words {
 
     static var chosen: String { SharedKeychain.string(service: chosenKey, account: "app") ?? "" }
 
+    /// Arabic, Modern Standard and spoken, reads right to left.
+    static let rightToLeft: Set<String> = ["ar", "arz", "apc", "ary", "afb", "acm"]
+    static var rtl: Bool { rightToLeft.contains(code) }
+
     static var code: String {
         let c = chosen
-        let want = c.isEmpty ? String((Locale.preferredLanguages.first ?? "en").prefix(2)) : c
+        let want = c.isEmpty ? system(Locale.preferredLanguages.first ?? "en") : c
         return Language.choices.contains { $0.code == want } ? want : "en"
+    }
+
+    /// The list for a system language: "de-IN" is "de"; Chinese goes by its script, or else its region ("zh-TW", "zh-HK" and
+    /// "zh-MO" are Traditional, the rest Simplified).
+    static func system(_ tag: String) -> String {
+        let parts = tag.split(separator: "-").map(String.init)
+        guard parts.first == "zh" else { return String(tag.prefix(2)) }
+        if parts.contains("Hant") { return "zh-Hant" }
+        if parts.contains("Hans") { return "zh-Hans" }
+        return parts.contains { ["TW", "HK", "MO"].contains($0) } ? "zh-Hant" : "zh-Hans"
     }
 
     static func reload() { lock.lock(); list = nil; lock.unlock() }
@@ -70,7 +87,7 @@ nonisolated enum Words {
 
     private static func bare(_ s: String) -> String {
         var t = s[...]
-        while let c = t.last, ".…।".contains(c) { t = t.dropLast() }
+        while let c = t.last, ".…।。".contains(c) { t = t.dropLast() }
         return String(t)
     }
 
@@ -82,7 +99,7 @@ nonisolated enum Words {
         for a in ["PC", "Mac", "iPhone"] { same = same.replacingOccurrences(of: "his \(a)", with: "his computer") }
         guard let t = d[bare(same).trimmingCharacters(in: .whitespaces).lowercased()] else { return english }
         if english.hasSuffix("…") { return bare(t) + "…" }
-        if english.hasSuffix(".") { return t != bare(t) && !t.hasSuffix("…") ? t : bare(t) + (code == "hi" || code == "bn" ? "।" : ".") }
+        if english.hasSuffix(".") { return t != bare(t) && !t.hasSuffix("…") ? t : bare(t) + (code == "hi" || code == "bn" ? "।" : code.hasPrefix("zh") ? "。" : ".") }
         return bare(t)
     }
 }
@@ -93,5 +110,11 @@ private extension String { nonisolated var capitalizedFirst: String { prefix(1).
 struct LanguageRoot<Content: View>: View {
     @ObservedObject private var language = Language.shared
     @ViewBuilder let content: () -> Content
-    var body: some View { content().id(language.chosen) }
+    var body: some View { content().id(language.chosen).wordsDirection() }
+}
+
+extension View {
+    /// Right to left in Arabic, left to right in the other languages, whatever the system is set to. What shows where things
+    /// physically are (the screen edges, a trackpad, keys) stays left to right: `.environment(\.layoutDirection, .leftToRight)`.
+    func wordsDirection() -> some View { environment(\.layoutDirection, Words.rtl ? .rightToLeft : .leftToRight) }
 }

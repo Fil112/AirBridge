@@ -467,7 +467,7 @@ namespace AirBridge.Phone
                     bmp.UriSource = new Uri(path);
                     bmp.DecodePixelWidth = (int)(size * 2);
                     bmp.EndInit();
-                    var img = new Image { Source = bmp, Width = size, Height = size };
+                    var img = new Image { Source = bmp, Width = size, Height = size, FlowDirection = FlowDirection.LeftToRight };
                     img.Clip = new RectangleGeometry(new Rect(0, 0, size, size), size * 0.24, size * 0.24);
                     return new Border { Child = img, Margin = new Thickness(0, 0, 10, 0) };
                 }

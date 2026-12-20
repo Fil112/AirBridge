@@ -16,6 +16,8 @@ export struct DeviceRow {
     name: string,
     kind: string,
     plat: string,
+    /// An Android TV (#52): its own icon, and "Mirror TV".
+    tv: bool,
     connected: bool,
     /// It shares its screen (a phone, a Mac, a PC): "Show Screen" opens it here.
     can-show: bool,
@@ -96,6 +98,9 @@ export struct PlacementRow {
 export struct LangRow {
     code: string,
     name: string,
+    /// Its name in the language the app is shown in now; empty when that is the same.
+    sub: string,
+    chosen: bool,
 }
 
 /// One phone notification: the app and when, the title and text, its buttons; click it to open it on the phone, × clears it there.
@@ -258,7 +263,7 @@ component DeviceLine inherits Rectangle {
         Rectangle {
             width: 24px;
             Image {
-                source: device.plat == "android" || device.plat == "ios" ? @image-url("../assets/phone.svg") : device.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg");
+                source: device.tv ? @image-url("../assets/tv.svg") : device.plat == "android" || device.plat == "ios" ? @image-url("../assets/phone.svg") : device.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg");
                 width: 20px;
                 height: 20px;
                 colorize: device.connected ? Ink.text : Ink.tertiary;
@@ -569,6 +574,8 @@ export component MainWindow inherits Window {
     /// A setup step is still undone ("Set Up AirBridge…" shows in Settings only then).
     in property <bool> setup-needed: true;
     in property <bool> phone-connected;
+    /// Every connected Android device is a TV (#52): "Mirror TV".
+    in property <bool> tv-only;
     in property <[NotifRow]> notifs;
     /// Ordinary notifications (the count on the tile).
     in property <int> unread;
@@ -648,6 +655,10 @@ export component MainWindow inherits Window {
     in property <string> language;
     in property <[LangRow]> languages;
     callback choose-language(string);
+    /// Settings › Language: what is typed in its search, the row ↑ ↓ are on, and a new search (src/langsearch.rs).
+    in-out property <string> language-query;
+    in-out property <int> language-highlight;
+    callback language-search(string);
     callback open-tips();
     public function show(p: string) { root.menu-id = ""; root.page = p; pages.top(); root.opened(p); }
 
@@ -836,7 +847,7 @@ export component MainWindow inherits Window {
                 Hairline { }
                 VerticalLayout {
                     spacing: 1px;
-                    NavRow { icon: @image-url("../assets/phone.svg"); label: W.t("Mirror phone"); enabled: root.phone-connected; clicked => { root.mirror-phone(); } }
+                    NavRow { icon: root.tv-only ? @image-url("../assets/tv.svg") : @image-url("../assets/phone.svg"); label: root.tv-only ? W.t("Mirror TV") : W.t("Mirror phone"); enabled: root.phone-connected; clicked => { root.mirror-phone(); } }
                     NavRow { icon: @image-url("../assets/send.svg"); label: W.t("Send files…"); on: root.page == "send"; clicked => { root.show("send"); } }
                     NavRow { icon: @image-url("../assets/bell.svg"); label: W.t("Notifications"); count: root.unread > 0 ? root.unread : ""; on: root.page == "notifs"; clicked => { root.reply-key = ""; root.show("notifs"); } }
                     NavRow { icon: @image-url("../assets/globe.svg"); label: "AirWeb"; count: root.aw-running ? W.t("On") : ""; on: root.page == "airweb"; clicked => { root.show("airweb"); root.aw-start(); } }
@@ -931,19 +942,49 @@ export component MainWindow inherits Window {
                     SettingRow { title: W.t("Capture keyboard in full screen"); hint: W.t("Every shortcut goes to the computer you're controlling. Ctrl+Alt gives it back"); checked <=> root.capture-keyboard; toggled(on) => { root.set-capture-keyboard(on); } }
                     SettingRow { title: W.t("Shortcuts like this computer"); hint: W.t("Ctrl+C copies on a Mac too (sent as ⌘C). Off: keys as printed"); checked <=> root.home-shortcuts; toggled(on) => { root.set-home-shortcuts(on); } }
                 }
+                // A search that knows every name a language goes by; ↑ ↓ move, Return takes it, Esc goes back.
                 if root.page == "language": VerticalLayout {
                     spacing: 2px;
-                    for l in root.languages: Rectangle {
-                        height: 40px;
+                    HorizontalLayout {
+                        padding-bottom: 8px;
+                        Field {
+                            search: true;
+                            focus-now: true;
+                            hint: W.t("Search languages");
+                            label: W.t("Search languages");
+                            text <=> root.language-query;
+                            edited(t) => { root.language-search(t); }
+                            moved(d) => { root.language-highlight = max(0, min(root.languages.length - 1, root.language-highlight + d)); }
+                            accepted => { if (root.languages.length > 0) { root.choose-language(root.languages[root.language-highlight].code); } }
+                            escaped => { root.show("settings"); }
+                        }
+                    }
+                    if root.languages.length == 0: Text {
+                        text: W.t1("No language matches “{0}”", root.language-query);
+                        color: Ink.secondary;
+                        font-size: 13px;
+                        horizontal-alignment: center;
+                        wrap: word-wrap;
+                        height: 56px;
+                        vertical-alignment: center;
+                    }
+                    for l[i] in root.languages: Rectangle {
+                        height: l.sub == "" ? 40px : 48px;
                         border-radius: 7px;
-                        background: pick.has-hover ? Ink.hover : transparent;
+                        background: i == root.language-highlight || pick.has-hover ? Ink.hover : transparent;
                         accessible-role: radio-button;
                         accessible-label: l.name;
-                        accessible-checked: l.name == root.language;
+                        accessible-checked: l.chosen;
                         accessible-action-default => { root.choose-language(l.code); }
                         pick := TouchArea { clicked => { root.choose-language(l.code); } }
-                        Text { x: 12px; height: 100%; text: l.name; color: Ink.text; font-size: 14px; font-weight: l.name == root.language ? 600 : 400; vertical-alignment: center; }
-                        if l.name == root.language: Image { x: parent.width - 30px; source: @image-url("../assets/check.svg"); width: 16px; height: 16px; colorize: Ink.text; }
+                        VerticalLayout {
+                            x: 12px;
+                            width: parent.width - 52px;
+                            alignment: center;
+                            Text { text: l.name; color: Ink.text; font-size: 14px; font-weight: l.chosen ? 600 : 400; overflow: elide; }
+                            if l.sub != "": Text { text: l.sub; color: Ink.secondary; font-size: 12px; overflow: elide; }
+                        }
+                        if l.chosen: Image { x: parent.width - 30px; source: @image-url("../assets/check.svg"); width: 16px; height: 16px; colorize: Ink.text; }
                     }
                 }
 
@@ -1001,7 +1042,7 @@ export component MainWindow inherits Window {
                                 padding-left: 14px;
                                 padding-right: 14px;
                                 spacing: 12px;
-                                Image { source: d.plat == "android" || d.plat == "ios" ? @image-url("../assets/phone.svg") : d.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg"); width: 18px; height: 18px; colorize: Ink.text; y: (parent.height - self.height) / 2; }
+                                Image { source: d.tv ? @image-url("../assets/tv.svg") : d.plat == "android" || d.plat == "ios" ? @image-url("../assets/phone.svg") : d.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg"); width: 18px; height: 18px; colorize: Ink.text; y: (parent.height - self.height) / 2; }
                                 Text { text: d.name; color: Ink.text; font-size: 13.5px; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
                                 Image { source: @image-url("../assets/chevron.svg"); width: 12px; height: 12px; colorize: Ink.secondary; y: (parent.height - self.height) / 2; }
                             }

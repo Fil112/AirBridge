@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_live">正在進行的傳輸</string>
+    <string name="xn_file_of">第 %1$d 個檔案，共 %2$d 個</string>
+    <string name="xn_sec_left">剩餘 %1$d 秒</string>
+    <string name="xn_min_left">剩餘 %1$d 分鐘</string>
+</resources>

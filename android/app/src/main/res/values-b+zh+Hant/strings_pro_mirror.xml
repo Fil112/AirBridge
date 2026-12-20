@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="promirror_notif_title">開啟無線偵錯</string>
+    <string name="promirror_notif_text">輕觸即可為 Pro 鏡像開啟開發人員選項</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="tile_sync_n">
+        <item quantity="other">同步 %1$d 台裝置</item>
+    </plurals>
+</resources>

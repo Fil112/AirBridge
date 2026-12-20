@@ -8,7 +8,7 @@ want to help.
 
 | | |
 |---|---|
-| `android/` | The Android app, Kotlin and Jetpack Compose. From 3.7 the same app runs on Android TV too. |
+| `android/` | The Android app, Kotlin and Jetpack Compose. From 3.6.2 the same app runs on Android TV too. |
 | `macOS/` | The Mac app, Swift and SwiftUI, with its widgets and share extension. |
 | `iOS/` | The iPhone and iPad app, Swift, with its widgets, keyboard and share extension. |
 | `windows/` | The Windows app, C# and WPF. |

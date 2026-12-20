@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="drag_items">
+        <item quantity="other">%d 項</item>
+    </plurals>
+    <string name="drag_and_more">%1$s 等</string>
+    <string name="drag_receiving_one">正在從 %2$s 接收 %1$s</string>
+    <plurals name="drag_receiving_many">
+        <item quantity="other">正在從 %2$s 接收 %1$d 項</item>
+    </plurals>
+</resources>

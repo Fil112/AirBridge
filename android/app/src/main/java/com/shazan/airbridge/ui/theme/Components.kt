@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.LaptopMac
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.PhoneIphone
+import androidx.compose.material.icons.outlined.Tv
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -81,7 +82,7 @@ val LocalBarRoom = androidx.compose.runtime.compositionLocalOf { 0.dp }
 /** False for a tab that is kept but not on screen: it must not take the Back key. */
 val LocalPageShown = androidx.compose.runtime.compositionLocalOf { true }
 
-fun platformIcon(plat: String): ImageVector = when (plat) {
+fun platformIcon(plat: String, form: String? = null): ImageVector = if (form == "tv") Icons.Outlined.Tv else when (plat) {
     "macos" -> Icons.Outlined.LaptopMac
     "windows" -> Icons.Outlined.DesktopWindows
     "linux" -> Icons.Outlined.Computer
@@ -90,7 +91,7 @@ fun platformIcon(plat: String): ImageVector = when (plat) {
     else -> Icons.Outlined.Devices
 }
 
-fun platformLabel(plat: String): String = com.shazan.airbridge.connection.ConnectionHub.app.getString(when (plat) {
+fun platformLabel(plat: String, form: String? = null): String = com.shazan.airbridge.connection.ConnectionHub.app.getString(if (form == "tv") com.shazan.airbridge.R.string.plat_android_tv else when (plat) {
     "macos" -> com.shazan.airbridge.R.string.plat_mac; "windows" -> com.shazan.airbridge.R.string.plat_windows
     "linux" -> com.shazan.airbridge.R.string.plat_linux; "android" -> com.shazan.airbridge.R.string.plat_android
     "ios" -> com.shazan.airbridge.R.string.plat_ios
@@ -179,12 +180,12 @@ fun RowDivider() = HorizontalDivider(Modifier.padding(start = Dimens.md), color 
 
 /** Platform glyph in a soft rounded tile. Decorative when the name is shown beside it. */
 @Composable
-fun PlatformAvatar(plat: String, tint: Color = MaterialTheme.colorScheme.onSurface) {
+fun PlatformAvatar(plat: String, tint: Color = MaterialTheme.colorScheme.onSurface, form: String? = null) {
     Box(
         Modifier.size(Dimens.avatar).background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.medium),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(platformIcon(plat), contentDescription = null, tint = tint, modifier = Modifier.size(Dimens.iconMd))
+        Icon(platformIcon(plat, form), contentDescription = null, tint = tint, modifier = Modifier.size(Dimens.iconMd))
     }
 }
 

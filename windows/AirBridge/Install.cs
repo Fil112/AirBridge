@@ -38,12 +38,19 @@ namespace AirBridge
         private static Version MyVersion => typeof(Install).Assembly.GetName().Version ?? new Version(0, 0);
 
         /// <summary>
+        /// No questions and no window: what winget, Scoop and scripts pass. "--quiet" is ours; "/S", "/quiet" and
+        /// "--silent" are what other installers use, so those work too.
+        /// </summary>
+        public static bool Quiet(string[] args) =>
+            args.Any(a => a is "--quiet" or "--silent" || a.Equals("/S", StringComparison.OrdinalIgnoreCase) || a.Equals("/quiet", StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>
         /// Runs before anything else. True when this process is done: it installed (or found) the installed copy and
         /// started it, or it uninstalled. False: carry on as AirBridge.
         /// </summary>
         public static bool Handle(string[] args)
         {
-            if (args.Contains("--uninstall")) { Uninstall(); return true; }
+            if (args.Contains("--uninstall")) { Uninstall(Quiet(args)); return true; }
             if (!IsOneFile) return false;
             string? me = Environment.ProcessPath;
             if (me == null) return false;
@@ -63,6 +70,8 @@ namespace AirBridge
                     RegisterUninstall();
                     Log.Info($"Installed {MyVersion} to {Dir}" + (installed != null ? $" (was {installed})" : ""));
                 }
+                // A quiet install (winget, Scoop) only installs; AirBridge starts the first time the user opens it.
+                if (Quiet(args)) return true;
                 string passOn = string.Join(" ", args.Where(a => a != "--reinstall").Select(a => $"\"{a}\""));
                 Process.Start(new ProcessStartInfo(Exe, passOn) { UseShellExecute = false, WorkingDirectory = Dir });
                 return true;
@@ -103,13 +112,18 @@ namespace AirBridge
             return new Version(v.FileMajorPart, v.FileMinorPart, v.FileBuildPart, v.FilePrivatePart);
         }
 
-        /// <summary>The installed copy is running (an update): ask it to close, then make sure.</summary>
+        /// <summary>
+        /// The installed copy is running (an update, an uninstall): ask it to close, then make sure. Never this process:
+        /// Uninstall runs from the installed exe, and it used to close itself here before removing anything (#39).
+        /// </summary>
         private static void StopInstalled()
         {
+            int me = Environment.ProcessId;
             foreach (var p in Process.GetProcessesByName("AirBridge").Concat(Process.GetProcessesByName("AirBridge.Widgets")))
             {
                 try
                 {
+                    if (p.Id == me) continue;
                     string? path = p.MainModule?.FileName;
                     if (path == null || !path.StartsWith(Dir, StringComparison.OrdinalIgnoreCase)) continue;
                     p.CloseMainWindow();
@@ -118,6 +132,8 @@ namespace AirBridge
                 catch { }
                 finally { p.Dispose(); }
             }
+            // Closed while it was controlling another device, AirBridge can leave the cursor blank; put it back.
+            Input.CursorHider.Restore(force: true);
         }
 
         private static void CopyWithRetry(string from, string to)
@@ -190,6 +206,7 @@ namespace AirBridge
             k.SetValue("DisplayIcon", Exe);
             k.SetValue("InstallLocation", Dir);
             k.SetValue("UninstallString", $"\"{Exe}\" --uninstall");
+            k.SetValue("QuietUninstallString", $"\"{Exe}\" --uninstall --quiet");
             k.SetValue("URLInfoAbout", "https://github.com/ShazanZaidii/AirBridge");
             k.SetValue("NoModify", 1, RegistryValueKind.DWord);
             k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
@@ -201,12 +218,19 @@ namespace AirBridge
             catch { }
         }
 
-        /// <summary>Installed apps › AirBridge › Uninstall. Your pairings and settings stay, so a reinstall finds them.</summary>
-        private static void Uninstall()
+        /// <summary>
+        /// Installed apps › AirBridge › Uninstall, or "--uninstall --quiet" from winget and Scoop. Your pairings and
+        /// settings stay, so a reinstall finds them.
+        /// </summary>
+        private static void Uninstall(bool quiet)
         {
-            var answer = MessageBox.Show(Words.T("Remove AirBridge from this PC?") + "\n\n" + Words.T("Your paired devices and settings are kept, in case you install it again."),
-                                         Words.T("Uninstall AirBridge"), MessageBoxButton.OKCancel, MessageBoxImage.Question);
-            if (answer != MessageBoxResult.OK) return;
+            if (!quiet)
+            {
+                var answer = MessageBox.Show(Words.T("Remove AirBridge from this PC?") + "\n\n" + Words.T("Your paired devices and settings are kept, in case you install it again."),
+                                             Words.T("Uninstall AirBridge"), MessageBoxButton.OKCancel, MessageBoxImage.Question);
+                if (answer != MessageBoxResult.OK) return;
+            }
+            Log.Info("Uninstalling" + (quiet ? " (quiet)" : ""));
             StopInstalled();
             Startup.Enabled = false;
             try

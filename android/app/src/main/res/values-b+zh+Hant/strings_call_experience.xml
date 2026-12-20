@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ce_calls_dialog_body">為了顯示來電並接聽或結束通話，AirBridge 需要「電話」權限。\n\n聯絡人：你的電腦會像手機一樣顯示來電者的姓名和照片。可選。\n\n鄰近裝置：只有當你在電腦前或手機就在附近時，電腦才會響鈴，否則保持安靜。可選。\n\n通話記錄：讓 AirBridge 看到正在響鈴的來電號碼，使電腦能立即顯示來電者。永遠不會讀取你的通話歷史。可選。\n\n通話詳情只會加密傳送到你自己已配對的裝置。</string>
+    <string name="ce_number_title">從第一聲鈴響就顯示來電者</string>
+    <string name="ce_number_sub">只有獲得「通話記錄」權限，手機才會把來電號碼提供給 AirBridge。它只用於正在響鈴或正在撥打的通話；永遠不會讀取你的通話歷史。</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/arz.json: change those. -->
+<resources>
+    <string name="files">الملفات</string>
+    <string name="files_received">المستلمة</string>
+    <string name="files_empty">لا توجد ملفات بعد</string>
+    <string name="files_empty_sub">الملفات المرسلة إلى هذا الهاتف تصل إلى هنا وإلى التنزيلات، في مجلد AirBridge Transfers.</string>
+    <string name="files_from">من %1$s</string>
+    <string name="files_more">المزيد لـ %1$s</string>
+    <string name="files_share">مشاركة</string>
+    <string name="files_open_folder">فتح المجلد</string>
+    <string name="files_delete">حذف</string>
+    <string name="files_delete_q">حذف %1$s؟</string>
+    <string name="files_delete_body">سيُزال من هذا الهاتف نهائيًا.</string>
+    <string name="files_delete_failed">تعذّر حذفه</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/arz.json: change those. -->
+<resources>
+    <string name="pizza_title">اعزمني على بيتزا</string>
+    <string name="pizza_sub">AirBridge ببلاش، من غير إعلانات ومن غير حساب. لو نفعك، تقدر تدعمه على GitHub.</string>
+    <string name="upi_title">في الهند؟ ادفع بـ UPI</string>
+    <string name="upi_sub">ابعت أي مبلغ بـ Google Pay أو PhonePe أو Paytm أو أي تطبيق UPI.</string>
+    <string name="upi_pay">دفع</string>
+    <string name="upi_copied">ملقيتش تطبيق UPI. اتنسخ معرّف UPI: %1$s</string>
+    <string name="donate_header">اتبرّع، عشان AirBridge يفضل ببلاش :)</string>
+</resources>

@@ -78,7 +78,8 @@ Not every system allows everything. [This table](docs/what-works-where.md) shows
 
 | | |
 |---|---|
-| **International** | English · Deutsch · Français · Español · Русский · 한국어 |
+| **International** | English · Deutsch · Français · Español · Русский · 한국어 · 简体中文 · 繁體中文 · العربية |
+| **Arabic, spoken** | مصري (Egyptian) · شامي (Levantine) · الدارجة (Maghrebi) · خليجي (Gulf) · عراقي (Iraqi) |
 | **Indian** | हिन्दी · বাংলা · தமிழ் · తెలుగు · मराठी · ગુજરાતી · ಕನ್ನಡ |
 
 Pick yours in AirBridge's settings, on any device. AirWeb goes by the browser of whoever opens it, so your visitor reads it in

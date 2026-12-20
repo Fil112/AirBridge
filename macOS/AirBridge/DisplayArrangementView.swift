@@ -65,6 +65,7 @@ struct DisplayArrangementView: View {
 
         var symbol: String {
             guard online else { return "wifi.slash" }
+            if DeviceForm.isTV(id) { return "tv" }
             switch platform {
             case "android", "ios": return "iphone"
             case "macos": return "laptopcomputer"

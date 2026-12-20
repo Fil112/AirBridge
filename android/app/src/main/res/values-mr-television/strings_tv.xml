@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">हा टीव्ही</string>
+    <string name="aw_join_wifi_sub">हा टीव्ही Wi-Fi शी कनेक्ट करा, आणि दुसरे डिव्हाइसही त्याच Wi-Fi शी.</string>
+    <string name="aw_files_to_send">या टीव्हीवरून शेअर केलेल्या फाइल्स</string>
+    <string name="aw_instructions">फोनवर, कॅमेऱ्याने हे स्कॅन करा आणि लिंक उघडा. तो या टीव्हीच्याच Wi-Fi वर असावा.</string>
+    <string name="setup_turn_on_long">ॲक्सेसिबिलिटी सेटिंग्जमध्ये “%1$s” चालू करा, म्हणजे कर्सर दिसेल आणि तुमचे क्लिक या टीव्हीपर्यंत पोहोचतील.</string>
+    <string name="setup_a11y_why">तुमच्या संगणकाला या टीव्हीवर पॉइंटर हलवू, क्लिक करू आणि टाइप करू देतो.</string>
+    <string name="setup_a11y_skip">तुमचा संगणक या टीव्हीवर पॉइंटर हलवू, क्लिक किंवा टाइप करू शकणार नाही, त्यामुळे रिमोट कंट्रोल बंद राहील.</string>
+    <string name="setup_a11y_find">Android कदाचित तुम्हाला थेट तिथे नेणार नाही. दिसले नाही तर अगदी खाली “%1$s” (काही टीव्हीमध्ये “%2$s”) पर्यंत स्क्रोल करा आणि AirBridge शोधा.</string>
+    <string name="adv_sub">AirBridge ला बॅकग्राउंडमध्ये बंद करणाऱ्या टीव्हीसाठी सूचना</string>
+    <string name="this_phone_lc">हा टीव्ही</string>
+    <string name="accessibility_service_description">पेअर केलेल्या कॉंप्युटरला हा टीव्ही नियंत्रित करू देते: तुमचा माउस टीव्हीवर आल्यावर कर्सर दाखवते, क्लिक, ड्रॅग, स्क्रोल करते आणि सिस्टम क्रिया (होम, मागे, अलीकडील, आवाज, मीडिया) करते. ही सेवा तुमच्या स्क्रीनवरील मजकूर वाचू शकत नाही. कॉंप्युटरवरून टायपिंगसाठी वेगळी, पर्यायी “एअरब्रिज टायपिंग आणि क्लिपबोर्ड” सेवा वापरली जाते.</string>
+    <string name="a11y_keepalive">सेवा सतत बंद होते? काही टीव्ही बॅकग्राउंड ॲप्स बंद करतात आणि मग Android त्यांच्या ॲक्सेसिबिलिटी सेवा बंद करते. तुमच्या टीव्हीमध्ये पर्याय असल्यास एअरब्रिजला बॅकग्राउंडमध्ये निर्बंधाशिवाय चालू द्या.</string>
+    <string name="cg_title">तुमचा टीव्ही, या कीबोर्डवरून</string>
+    <string name="cg_settings_sub">संगणकाच्या की आणि ट्रॅकपॅड या टीव्हीवर काय करतात</string>
+    <string name="pm_request_title">%1$s ला या टीव्हीची स्क्रीन दाखवायची आहे</string>
+    <string name="pm_ask_title">या टीव्हीची स्क्रीन %1$s वर दाखवायची?</string>
+    <string name="mt_sub_on">तुमचे कॉम्प्युटर Android च्या प्रश्नाशिवाय लगेच या टीव्हीची स्क्रीन दाखवतात. चालू असेपर्यंत सूचना दिसते.</string>
+    <string name="hub_turn_on_control">तुमचा कॉंप्युटर हा टीव्ही नियंत्रित करू शकेल यासाठी ॲक्सेसिबिलिटी सेटिंग्जमध्ये “%1$s” चालू करा</string>
+    <string name="files_empty_sub">या टीव्हीवर पाठवलेल्या फाइल्स इथे आणि डाउनलोडमधील AirBridge Transfers फोल्डरमध्ये येतात.</string>
+    <string name="files_delete_body">ती या टीव्हीमधून कायमची काढली जाईल.</string>
+    <string name="q_nearby_what">AirBridge ब्लूटूथ आणि Wi-Fi द्वारे तुमच्या जवळचा संगणक आणि फोन शोधते.</string>
+    <string name="q_nearby_skip">जवळच्या फोनशी ब्लूटूथने जोडणे चालणार नाही.</string>
+    <string name="pair_again">%1$s आता हा टीव्ही ओळखत नाही. पुन्हा पेअर करा.</string>
+    <string name="same_code_phones">फोन आणि या टीव्हीवर एकच कोड दिसत असल्याची खात्री करा.</string>
+    <string name="incoming_pair_body">ते या टीव्हीशी पेअर करण्यास सांगत आहे. त्यावर हाच कोड दिसत असेल आणि तुम्हीच हे सुरू केले असेल तरच कन्फर्म करा.</string>
+    <string name="looking_wifi_sub">तुमच्या Mac, PC किंवा फोनवर एअरब्रिज उघडा. दोन्ही एकाच Wi-Fi वर असणे आवश्यक आहे.</string>
+    <string name="by_address_mine">दिसत नाही? त्याचा पत्ता टाका. या टीव्हीचा पत्ता %1$s आहे</string>
+    <string name="find_nearby_sub">एकाच Wi-Fi वर नाही? त्याऐवजी Bluetooth ने पेअर करा. फोन आणि या टीव्हीवर अनुमती द्या.</string>
+    <string name="qr_need_wifi">आधी हा टीव्ही Wi-Fi शी कनेक्ट करा: दुसरे डिव्हाइस नेटवर्कवरून याच्यापर्यंत पोहोचते.</string>
+    <string name="qr_how">तुमच्या फोनवर: एअरब्रिज › डिव्हाइस जोडा › QR कोड स्कॅन करा.</string>
+    <string name="this_phone_named">हा टीव्ही · %1$s</string>
+    <string name="no_devices_sub">क्लिपबोर्ड आणि फाइल शेअर करण्यासाठी तुमचा Mac, PC किंवा फोन पेअर करा.</string>
+    <string name="cant_control_yet">%1$s अजून हा टीव्ही नियंत्रित करू शकत नाही</string>
+    <string name="cant_control_body">ॲक्सेसिबिलिटी सेटिंग्जमध्ये “एअरब्रिज युनिव्हर्सल कंट्रोल” चालू करा, म्हणजे कर्सर दिसेल आणि तुमचे क्लिक या टीव्हीपर्यंत पोहोचतील. ते तुमची स्क्रीन वाचू शकत नाही.</string>
+    <string name="phone_name">टीव्हीचे नाव</string>
+    <string name="this_phone">हा टीव्ही</string>
+    <string name="rename_phone">या टीव्हीचे नाव बदला</string>
+    <string name="visible_nearby_sub">जवळच्या Android फोनना हा टीव्ही शोधू आणि पेअर करू देते</string>
+    <string name="language_system">टीव्ही प्रमाणे</string>
+    <string name="connect_from_other">%1$s या टीव्हीशी जोडतो. तिथे AirBridge उघडून Connect दाबा.</string>
+    <string name="lk_api">हा टीव्ही Wi-Fi Direct लिंकशी कनेक्ट होऊ शकत नाही (Android 10 किंवा नंतरचे आवश्यक)</string>
+    <string name="tk_tap_field">टाइप करण्यासाठी टीव्हीवरील मजकूर फील्ड निवडा</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/acm.json: change those. -->
+<resources>
+    <string name="sc_phone_no_share">لا تستطيع الهواتف مشاركة شاشتها بعد</string>
+    <string name="sc_phone_no_share_body">يعمل وضع الشاشة مع جهاز Mac أو كمبيوتر. استخدم لوحة التتبع أو لوحة المفاتيح للتحكم في %1$s.</string>
+    <string name="sc_cant_share">لا يستطيع %1$s مشاركة شاشته</string>
+    <string name="sc_cant_share_body">حدّث AirBridge على الكمبيوتر واسمح بتسجيل الشاشة في إعدادات نظامه.</string>
+    <string name="sc_connecting">جارٍ الاتصال بشاشة %1$s…</string>
+    <string name="sc_stopped">توقفت مشاركة الشاشة</string>
+</resources>

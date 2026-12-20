@@ -48,10 +48,10 @@ def main():
                 if re.search(r'[a-z]{2}', k) and not re.fullmatch(r"[\w⌘⌥⌫←↑↓|/ −+]*(Ctrl|Super|Esc|Alt|Shift|esc|tab|space|right⌘|Vol|F1)[\w⌘⌥⌫←↑↓|/ −+]*", k): add(lit(k))
     used = {k: v for k, v in used.items() if k}
     json.dump(sorted(used.values(), key=str.lower), io.open('i18n/keys.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    for f in sorted(glob.glob('i18n/??.json')):
+    for f in sorted(f for f in glob.glob('i18n/*.json') if re.fullmatch(r'[a-z]{2}(-[A-Z][a-z]{3})?', os.path.basename(f)[:-5])):
         d = {norm(k): v for k, v in json.load(io.open(f, encoding='utf-8')).items()}
         out = {v: d[k] for k, v in sorted(used.items()) if k in d}
         json.dump(out, io.open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        print(os.path.basename(f)[:2], len(out), 'of', len(used))
+        print(os.path.basename(f)[:-5], len(out), 'of', len(used))
 
 if __name__ == '__main__': main()

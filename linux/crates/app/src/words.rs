@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use std::sync::RwLock;
 
 /// Code and own name, in the order the list shows them; "" = as the system is set.
-pub const CHOICES: [(&str, &str); 14] = [
+pub const CHOICES: [(&str, &str); 22] = [
     ("", ""),
     ("en", "English"),
     ("hi", "हिन्दी"),
@@ -20,13 +20,33 @@ pub const CHOICES: [(&str, &str); 14] = [
     ("es", "Español"),
     ("ru", "Русский"),
     ("ko", "한국어"),
+    ("zh-Hans", "简体中文"),
+    ("zh-Hant", "繁體中文"),
+    ("ar", "العربية"),
+    // The spoken Arabics (ISO 639-3): only when picked here; a desktop set to Arabic in any country gets "ar".
+    ("arz", "العربية (مصري)"),
+    ("apc", "العربية (شامي)"),
+    ("ary", "العربية (الدارجة)"),
+    ("afb", "العربية (خليجي)"),
+    ("acm", "العربية (عراقي)"),
 ];
 
 static LIST: RwLock<Option<HashMap<String, String>>> = RwLock::new(None);
 
 /// The language of the desktop, from the usual variables.
 fn system() -> String {
-    ["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(|k| std::env::var(k).ok().filter(|v| !v.is_empty())).map(|v| v.chars().take(2).collect()).unwrap_or_default()
+    ["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(|k| std::env::var(k).ok().filter(|v| !v.is_empty())).map(|v| list_for(&v)).unwrap_or_default()
+}
+
+/// The list for a locale such as "de_DE.UTF-8": its language, and for Chinese its script ("zh_TW", "zh_HK" and "zh_MO" are
+/// Traditional, the rest Simplified; "@Hant" or "@Hans" after it decide too).
+fn list_for(locale: &str) -> String {
+    let lang: String = locale.chars().take(2).collect();
+    if lang != "zh" {
+        return lang;
+    }
+    let traditional = locale.contains("Hant") || ["zh_TW", "zh_HK", "zh_MO", "zh-TW", "zh-HK", "zh-MO"].iter().any(|r| locale.starts_with(r));
+    (if traditional && !locale.contains("Hans") { "zh-Hant" } else { "zh-Hans" }).into()
 }
 
 fn load(code: &str) -> HashMap<String, String> {
@@ -53,14 +73,20 @@ pub fn find(english: &str) -> String {
     let list = LIST.read().unwrap();
     let Some(d) = list.as_ref().filter(|d| !d.is_empty()) else { return english.into() };
     // One translation for "this PC" and "this Mac", for "Send Files…" and "Send files".
-    const ENDS: [char; 3] = ['.', '…', '।'];
+    const ENDS: [char; 4] = ['.', '…', '।', '。'];
     let same = ["PC", "Mac", "iPhone"].iter().fold(english.to_string(), |s, a| s.replace(&format!("his {a}"), "his computer"));
     let Some(t) = d.get(&same.trim_end_matches(ENDS).trim().to_lowercase()) else { return english.into() };
     let bare = t.trim_end_matches(ENDS);
     if english.ends_with('…') {
         format!("{bare}…")
     } else if english.ends_with('.') {
-        if t.len() > bare.len() && !t.ends_with('…') { t.clone() } else { format!("{bare}.") }
+        if t.len() > bare.len() && !t.ends_with('…') {
+            t.clone()
+        } else if bare.chars().last().is_some_and(|c| ('\u{4e00}'..='\u{9fff}').contains(&c)) {
+            format!("{bare}。")
+        } else {
+            format!("{bare}.")
+        }
     } else {
         bare.into()
     }
@@ -233,6 +259,31 @@ mod tests {
         assert_eq!((said("Pixel 9 is locked"), said("report.pdf")), ("Pixel 9 ist gesperrt".into(), "report.pdf".into()));
         super::choose("en");
         assert_eq!((f("Send files"), said("Pixel 9 is locked")), ("Send files".into(), "Pixel 9 is locked".into()));
+    }
+
+    #[test]
+    fn spoken_arabic_says_the_rest_in_modern_standard_arabic() {
+        let ar = super::load("ar");
+        let own = "nothing here yet. when {0} or anyone else adds a file, it shows up for you";
+        for code in ["arz", "apc", "ary", "afb", "acm"] {
+            let d = super::load(code);
+            assert_eq!(d.len(), ar.len(), "{code} has a text for every one Modern Standard Arabic has");
+            assert_ne!(d[own], ar[own], "{code} says this its own way");
+            // Not said differently there: the Modern Standard text, never the English.
+            assert_eq!(d["settings"], ar["settings"], "{code}");
+            assert_ne!(d["settings"], "Settings", "{code}");
+        }
+        // A desktop set to Arabic in any country gets Modern Standard Arabic; a spoken one is only ever picked by hand.
+        for locale in ["ar_EG.UTF-8", "ar_SA.UTF-8", "ar_MA", "ar_IQ.UTF-8", "ar_LB.UTF-8"] {
+            assert_eq!(super::list_for(locale), "ar", "{locale}");
+        }
+    }
+
+    #[test]
+    fn chinese_goes_by_its_script() {
+        for (locale, list) in [("zh_CN.UTF-8", "zh-Hans"), ("zh_SG.UTF-8", "zh-Hans"), ("zh_TW.UTF-8", "zh-Hant"), ("zh_HK.UTF-8", "zh-Hant"), ("zh_MO", "zh-Hant"), ("zh", "zh-Hans"), ("de_DE.UTF-8", "de")] {
+            assert_eq!(super::list_for(locale), list, "{locale}");
+        }
     }
 
     #[test]

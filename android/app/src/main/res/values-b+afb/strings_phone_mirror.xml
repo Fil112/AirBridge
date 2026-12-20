@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/afb.json: change those. -->
+<resources>
+    <string name="pm_channel_request">طلبات مشاركة الشاشة</string>
+    <string name="pm_channel_ongoing">مشاركة الشاشة</string>
+    <string name="pm_request_title">%1$s يريد عرض شاشة هذا الهاتف</string>
+    <string name="pm_request_text">انقر للسماح</string>
+    <string name="pm_request_decline">ليس الآن</string>
+    <string name="pm_ongoing_title">تُعرض شاشتك على %1$s</string>
+    <string name="pm_ongoing_text">كل ما على شاشتك مرئي هناك</string>
+    <string name="pm_stop">إيقاف</string>
+    <string name="pm_sink_allow">انقر على السماح على %1$s</string>
+    <string name="pm_sink_denied">لم يسمح %1$s بمشاركة الشاشة</string>
+    <string name="pm_sink_stopped">أوقف %1$s مشاركة شاشته</string>
+    <string name="pm_ask_title">عرض شاشة هذا الهاتف على %1$s؟</string>
+    <string name="pm_ask_allow">السماح</string>
+    <string name="mt_section">انعكاس الشاشة</string>
+    <string name="mt_title">الانعكاس بدون سؤال</string>
+    <string name="mt_sub_on">تعرض أجهزة الكمبيوتر شاشة هذا الهاتف فورًا، دون طلب Android. يظل الإشعار ظاهرًا أثناء تشغيله.</string>
+    <string name="mt_sub_off">يسأل Android قبل كل مشاركة للشاشة. شغّل هذا لتخطي ذلك مع أجهزة الكمبيوتر.</string>
+    <string name="mt_needs_computer">يحتاج تشغيله إلى جهاز Mac، أو كمبيوتر عليه adb، مرة واحدة: اربطه، ثم حاول مرة أخرى. أو شغّل هذا من أي كمبيوتر عليه adb:</string>
+    <string name="mt_asking">جارٍ سؤال %1$s…</string>
+    <string name="mt_setup">أكمل إعداد الانعكاس الاحترافي على %1$s. يصبح الانعكاس موثوقًا بعدها مباشرة.</string>
+    <string name="mt_failed">تعذّر تشغيله.</string>
+    <string name="mt_retry">حاول مرة أخرى</string>
+</resources>

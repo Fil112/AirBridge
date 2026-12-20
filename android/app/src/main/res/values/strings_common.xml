@@ -5,6 +5,8 @@
     <string name="plat_windows">Windows PC</string>
     <string name="plat_linux">Linux</string>
     <string name="plat_android">Android</string>
+    <!-- A paired Android TV (#52): the product's own name. -->
+    <string name="plat_android_tv" translatable="false">Android TV</string>
     <string name="plat_ios">iPhone or iPad</string>
     <string name="plat_device">Device</string>
     <string name="noun_mac">Mac</string>

@@ -66,6 +66,7 @@ internal fun DevicesScreen(
     val myName by Identity.nameFlow.collectAsState()
     // The lease holder as the input half reports it: cleared the moment its session ends (§8.6).
     val controller by InputRouter.controlledBy.collectAsState()
+    val showingTo by com.shazan.airbridge.mirror.PhoneMirror.streaming.collectAsState()
     var forgetting by remember { mutableStateOf<PairedPeer?>(null) }
     val devices = remember(paired, status) { DeviceOrder.sort(paired, status) }
     val airWeb by AirWebSession.current.collectAsState()
@@ -130,6 +131,7 @@ internal fun DevicesScreen(
                     caps = readyPeers.firstOrNull { it.id == peer.id }?.caps.orEmpty(),
                     status = st,
                     controllingYou = st == PeerStatus.CONNECTED && controller == peer.id,
+                    showingScreen = showingTo == peer.id,
                     onForget = { forgetting = peer },
                     onTrackpad = { mode ->
                         ctx.startActivity(

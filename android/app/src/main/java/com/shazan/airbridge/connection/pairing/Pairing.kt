@@ -65,6 +65,8 @@ data class PairedPeer(
     val disconnectedBy: DisconnectBy? = null,
     /** The device's hardware fingerprint (`hello.hw`): the same physical device under an older install shares it. */
     val hw: String? = null,
+    /** `hello.form`: "tv" for an Android TV (#52), null for anything else. Only for how it is shown. */
+    val form: String? = null,
 )
 
 /**
@@ -119,11 +121,11 @@ object PairStore : PauseStore {
     }
 
     @Synchronized
-    fun updateMeta(id: String, name: String? = null, plat: String? = null, host: String? = null, port: Int? = null, hw: String? = null) {
+    fun updateMeta(id: String, name: String? = null, plat: String? = null, host: String? = null, port: Int? = null, hw: String? = null, form: String? = null) {
         val j = record(id) ?: return
         var changed = false
         fun set(k: String, v: Any?) { if (v != null && j.opt(k) != v) { j.put(k, v); changed = true } }
-        set("name", name?.takeIf { it.isNotBlank() }); set("plat", plat); set("host", host); set("port", port); set("hw", hw?.takeIf { it.isNotBlank() })
+        set("name", name?.takeIf { it.isNotBlank() }); set("plat", plat); set("host", host); set("port", port); set("hw", hw?.takeIf { it.isNotBlank() }); set("form", form)
         if (changed) { prefs.edit().putString(id, j.toString()).apply(); publish() }
     }
 
@@ -161,6 +163,7 @@ object PairStore : PauseStore {
                 lastPort = j.optInt("port", 0),
                 disconnectedBy = when (j.optString("pause")) { "self" -> DisconnectBy.SELF; "peer" -> DisconnectBy.PEER; else -> null },
                 hw = j.optString("hw").takeIf { it.isNotBlank() },
+                form = j.optString("form").takeIf { it.isNotBlank() },
             ) to j.optLong("added")
         }.sortedBy { it.second }.map { it.first }
     }

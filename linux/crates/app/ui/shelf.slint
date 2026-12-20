@@ -7,6 +7,7 @@ export struct ShelfTarget {
     id: string,
     name: string,
     plat: string,
+    tv: bool,
 }
 
 export component ShelfWindow inherits Window {
@@ -64,7 +65,7 @@ export component ShelfWindow inherits Window {
                     padding-left: 9px;
                     padding-right: 9px;
                     spacing: 11px;
-                    Image { source: t.plat == "android" || t.plat == "ios" ? @image-url("../assets/phone.svg") : t.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg"); width: 17px; height: 17px; colorize: Ink.text; y: (parent.height - self.height) / 2; }
+                    Image { source: t.tv ? @image-url("../assets/tv.svg") : t.plat == "android" || t.plat == "ios" ? @image-url("../assets/phone.svg") : t.plat == "macos" ? @image-url("../assets/laptop.svg") : @image-url("../assets/desktop.svg"); width: 17px; height: 17px; colorize: Ink.text; y: (parent.height - self.height) / 2; }
                     Text { text: t.name; color: Ink.text; font-size: 13px; vertical-alignment: center; overflow: elide; }
                 }
             }

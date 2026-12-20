@@ -51,6 +51,7 @@ v2 is **not** backward compatible with the old colon-delimited v1 protocol. All 
 | `id`       | UUID v4, lowercase, generated on first run, persisted forever (survives renames and IP changes). |
 | `name`     | User-visible name. Default: computer name / `Build.MODEL`. May change. |
 | `plat`     | `android` · `macos` · `windows` · `linux` · `ios` |
+| `form`     | Optional, `tv` on Android TV (§3.1). |
 | `app`      | App version string, e.g. `"2.0.0"`. Informational. |
 
 Peers are always remembered and looked up **by `id`**, never by IP or port.
@@ -74,7 +75,7 @@ multicast, an emulator behind NAT) can still be paired by entering its address o
 Service type **`_airbridge._tcp`**, domain `local.`. Instance name = the device `name` (the OS may append
 ` (2)` on collision - that is fine, clients use the TXT record).
 
-TXT record (all keys required):
+TXT record (all keys required, except `form`):
 
 | Key    | Value |
 |--------|-------|
@@ -82,6 +83,7 @@ TXT record (all keys required):
 | `id`   | device id |
 | `name` | device name |
 | `plat` | platform |
+| `form` | optional: `tv` on Android TV (§3.1); absent otherwise |
 
 Clients browse continuously while the app is running and resolve `id → (ip, port)` from TXT + SRV/A records.
 A paired peer is reconnected to **whatever address mDNS currently reports for its `id`**; the last known
@@ -137,8 +139,14 @@ Client                                   Host
  "pk":"<base64 65-byte uncompressed P-256 public key>",
  "screen":{"w":1080,"h":2400},
  "paired":true,
- "hw":"<32 hex chars>"}
+ "hw":"<32 hex chars>",
+ "form":"tv"}
 ```
+
+- `form` (optional) - what kind of device it is beyond `plat`, only for how peers show it: `"tv"` for Android TV / Google TV.
+  Absent means the usual device of that platform (a phone or tablet for `android`). `plat` stays `android` on a TV, and
+  everything a peer does with an `android` device (capabilities, control, mirroring) is unchanged; peers that don't know
+  `form`, or a value of it, ignore it. Also sent as the mDNS TXT key `form` (§2.3), so discovery lists can show it.
 
 - `hw` (optional) - a fingerprint of the physical device that survives reinstalling the app: a hash of the hardware id
   (Android: the per-device `ANDROID_ID`; Mac: the platform UUID; Windows: the machine GUID), never the id itself. `id` is new
@@ -830,8 +838,8 @@ source→sink   {"t":"mirror_stop","reason":"user"}                // reason opt
   phone px / window pt ÷ 1.6 (the phone's scroll gain) so content follows the fingers, mouse wheel → `px:false`;
   right-click/Esc → Back (`action back` / `key` Esc), and `action home`/`recents` from the window's buttons or
   shortcuts (Mac ⌘1/⌘2, Windows Ctrl+1/Ctrl+2). The phone hides its own virtual cursor for the peer it streams to
-  (the sink draws a local pointer). While a mirror window has focus, its computer does not capture its pointer into
-  the same phone through a screen edge.
+  (the sink draws a local pointer), except while that computer controls it through a screen edge (§8.1): the pointer
+  crosses into a mirrored phone as into any other, and the phone shows its cursor again.
 
 ### 8.8 Drag and drop across devices ("carry")
 

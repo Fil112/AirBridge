@@ -57,6 +57,8 @@ internal fun DeviceCard(
     onDisconnect: () -> Unit,
     onConnect: () -> Unit,
     modifier: Modifier = Modifier,
+    /** This phone's screen is showing on that device right now (§8.7). */
+    showingScreen: Boolean = false,
 ) {
     var menu by remember { mutableStateOf(false) }
     val disconnected = status == PeerStatus.DISCONNECTED
@@ -70,6 +72,8 @@ internal fun DeviceCard(
         else -> stringResource(R.string.st_offline) to ChipTone.NEUTRAL
     }
     val desktop = peer.plat == "macos" || peer.plat == "windows" || peer.plat == "linux"
+    // A TV (#52) is the device being driven, never a trackpad for another one.
+    val tv = androidx.compose.runtime.remember { com.shazan.airbridge.app.Tv.isTv(com.shazan.airbridge.connection.ConnectionHub.app) }
     // Every device gets the same choices, whichever way it is reached (this phone dials it, it dials this
     // phone, or Nearby): a menu with only "Forget" looked broken.
     val canDisconnect = status == PeerStatus.CONNECTED || status == PeerStatus.CONNECTING || status == PeerStatus.RECONNECTING
@@ -79,11 +83,11 @@ internal fun DeviceCard(
             Modifier.fillMaxWidth().padding(start = Dimens.md, top = Dimens.md, bottom = Dimens.md, end = Dimens.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PlatformAvatar(peer.plat)
+            PlatformAvatar(peer.plat, form = peer.form)
             Spacer(Modifier.width(Dimens.md))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.xs)) {
                 Text(peer.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${platformLabel(peer.plat)} · ${if (peer.via == "nearby") "Nearby" else "Wi-Fi"}",
+                Text("${platformLabel(peer.plat, peer.form)} · ${if (peer.via == "nearby") "Nearby" else "Wi-Fi"}",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     StatusChip(label, tone, modifier = Modifier.weight(1f, fill = false))
@@ -96,7 +100,7 @@ internal fun DeviceCard(
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_options_for, peer.name)) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    if ((desktop || (peer.plat == "android" && com.shazan.airbridge.connection.session.Protocol.CAP_TARGET in caps)) && status == PeerStatus.CONNECTED) DropdownMenuItem(
+                    if (!tv && (desktop || (peer.plat == "android" && com.shazan.airbridge.connection.session.Protocol.CAP_TARGET in caps)) && status == PeerStatus.CONNECTED) DropdownMenuItem(
                         text = { Text(stringResource(R.string.use_as_trackpad)) },
                         onClick = { menu = false; onTrackpad(TrackpadActivity.Mode.Trackpad) },
                     )
@@ -115,12 +119,29 @@ internal fun DeviceCard(
                 }
             }
         }
+        // Stop showing this phone's screen there, also once its notification was swiped away (#35).
+        if (showingScreen) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = Dimens.md, end = Dimens.xs, bottom = Dimens.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.pm_ongoing_title, peer.name),
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f),
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                )
+                TextButton(
+                    onClick = { com.shazan.airbridge.mirror.PhoneMirror.stopFromUser() },
+                    modifier = Modifier.height(Dimens.touch),
+                ) { Text(stringResource(R.string.pm_stop), color = AbTheme.status.danger) }
+            }
+        }
         // A connected computer or phone: the ways to control it, one tap away. A phone is controllable
         // once its AirBridge Universal Control service is on (it then advertises ctl_target); Screen mode
         // needs it to advertise mirror_source as well (its user then allows each session there).
         val phone = peer.plat == "android"
         val drivable = desktop || (phone && com.shazan.airbridge.connection.session.Protocol.CAP_TARGET in caps)
-        if (status == PeerStatus.CONNECTED && !controllingYou && drivable) {
+        if (!tv && status == PeerStatus.CONNECTED && !controllingYou && drivable) {
             Row(
                 Modifier.fillMaxWidth().padding(start = Dimens.md, end = Dimens.md, bottom = Dimens.md),
                 horizontalArrangement = Arrangement.spacedBy(Dimens.sm),
@@ -130,7 +151,7 @@ internal fun DeviceCard(
                     CardAction(stringResource(m.labelRes), m.icon, Modifier.weight(1f)) { onTrackpad(m) }
                 }
             }
-        } else if (status == PeerStatus.CONNECTED && phone && !controllingYou) {
+        } else if (!tv && status == PeerStatus.CONNECTED && phone && !controllingYou) {
             Text(
                 stringResource(R.string.to_control_phone, peer.name),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

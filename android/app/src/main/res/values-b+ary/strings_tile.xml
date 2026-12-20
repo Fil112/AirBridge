@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <plurals name="tile_sync_n">
+        <item quantity="zero">مزامنة</item>
+        <item quantity="one">مزامنة جهاز واحد</item>
+        <item quantity="two">مزامنة جهازين</item>
+        <item quantity="few">مزامنة %1$d أجهزة</item>
+        <item quantity="many">مزامنة %1$d جهازًا</item>
+        <item quantity="other">مزامنة %1$d جهاز</item>
+    </plurals>
+</resources>

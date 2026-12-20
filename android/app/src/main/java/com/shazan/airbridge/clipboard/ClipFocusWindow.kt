@@ -52,7 +52,8 @@ internal class ClipFocusWindow(private val ctx: Context) {
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
+            // x is a screen position: LEFT, not START, so it stays the same when the app reads right to left.
+            gravity = Gravity.TOP or Gravity.LEFT
             // Not alpha = 0: input treats fully transparent layers as invisible and never delivers focus.
             softInputMode = WindowManager.LayoutParams.SOFT_INPUT_STATE_UNCHANGED
             title = "AirBridge clipboard"

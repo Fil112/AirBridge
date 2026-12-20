@@ -15,6 +15,12 @@ object Protocol {
     const val SERVICE_TYPE = "_airbridge._tcp."
     const val WS_PATH = "/v2"
     const val PLATFORM = "android"
+
+    /**
+     * What kind of Android device this is, beyond `plat`: "tv" on Android TV / Google TV (#52), null on a phone or tablet.
+     * Sent as the optional `form` in `hello` and the mDNS record (§3.1); peers that don't know it ignore it. Set once at start.
+     */
+    @Volatile var form: String? = null
     val APP_VERSION: String = BuildConfig.VERSION_NAME
     const val CAP_TARGET = "ctl_target"
     const val CAP_TYPE = "type_target"
@@ -146,6 +152,7 @@ object Protocol {
             if (screenW > 0 && screenH > 0) put("screen", JSONObject().put("w", screenW).put("h", screenH))
             if (paired != null) put("paired", paired)
             if (!hw.isNullOrBlank()) put("hw", hw)
+            form?.let { put("form", it) }
         }
 
     fun withReason(t: String, reason: String): JSONObject = msg(t).put("reason", reason)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kind_android">هاتف Android</string>
+    <string name="kind_linux">كمبيوتر Linux</string>
+    <string name="kind_unknown">جهاز غير معروف</string>
+</resources>

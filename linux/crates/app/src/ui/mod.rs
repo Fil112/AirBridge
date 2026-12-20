@@ -203,7 +203,7 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
                 if !SWITCHES.with(|s| s.borrow().drop_dock) {
                     return vec![];
                 }
-                w.upgrade().map_or(vec![], |w| w.get_devices().iter().filter(|d| d.connected && d.can_send).map(|d| ShelfTarget { id: d.id, name: d.name, plat: d.plat }).collect())
+                w.upgrade().map_or(vec![], |w| w.get_devices().iter().filter(|d| d.connected && d.can_send).map(|d| ShelfTarget { id: d.id, name: d.name, plat: d.plat, tv: d.tv }).collect())
             },
             move |peer, paths| {
                 let _ = c.send(Command::SendPaths { peer: peer.into(), paths });
@@ -261,13 +261,21 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
                     draw_screen_time(&w, &now);
                 }
                 "settings" | "displays" | "clipboard" => w.invoke_open_settings(),
+                "language" => {
+                    w.set_language_query("".into());
+                    fill_languages(&w);
+                }
                 _ => {}
             }
         });
         // The app's language: at once, in every window.
-        let names: Vec<LangRow> = crate::words::CHOICES.iter().map(|(c, n)| LangRow { code: (*c).into(), name: if c.is_empty() { crate::tr!("Same as the system") } else { n.to_string() }.into() }).collect();
-        window.set_languages(ModelRc::new(VecModel::from(names)));
         show_language(&window);
+        let w = window.as_weak();
+        window.on_language_search(move |_| {
+            if let Some(w) = w.upgrade() {
+                fill_languages(&w);
+            }
+        });
         let (w, s2) = (window.as_weak(), state.clone());
         window.on_choose_language(move |code| {
             let dir = net::store::default_dir();
@@ -927,6 +935,8 @@ fn draw(w: &MainWindow, s: &AppState) {
     }
     w.set_address(local_address(s.port).into());
     w.set_phone_connected(s.devices.iter().any(|d| d.connected && d.plat == "android"));
+    let androids: Vec<_> = s.devices.iter().filter(|d| d.connected && d.plat == "android").collect();
+    w.set_tv_only(!androids.is_empty() && androids.iter().all(|d| crate::settings::is_tv(&d.id)));
     w.set_has_iphone(s.devices.iter().any(|d| d.plat == "ios"));
     w.set_device_name(SharedString::from(s.name.as_str()));
     w.set_status(SharedString::from(s.status()));
@@ -936,8 +946,9 @@ fn draw(w: &MainWindow, s: &AppState) {
         .map(|d| DeviceRow {
             id: d.id.as_str().into(),
             name: d.name.as_str().into(),
-            kind: plat_label(&d.plat).into(),
+            kind: if crate::settings::is_tv(&d.id) { "Android TV" } else { plat_label(&d.plat) }.into(),
             plat: d.plat.as_str().into(),
+            tv: crate::settings::is_tv(&d.id),
             connected: d.connected,
             can_show: d.can_show,
             can_send: d.can_send,
@@ -1078,9 +1089,29 @@ fn show_language(w: &MainWindow) {
     let code = crate::settings::load(&net::store::default_dir()).language;
     let name = crate::words::CHOICES.iter().find(|(c, _)| *c == code).map_or("", |x| x.1);
     let first = crate::tr!("Same as the system");
-    w.set_language(if name.is_empty() { first.clone() } else { name.to_string() }.into());
-    use slint::Model;
-    w.get_languages().set_row_data(0, LangRow { code: "".into(), name: first.into() });
+    w.set_language(if name.is_empty() { first } else { name.to_string() }.into());
+    fill_languages(w);
+}
+
+/// Settings › Language's list for what is typed in its search: each language's own name, and under it its name in the language
+/// the app is shown in now (src/langsearch.rs). ↑ ↓ start on the chosen one, or on the best match.
+fn fill_languages(w: &MainWindow) {
+    let chosen = crate::settings::load(&net::store::default_dir()).language;
+    let query = w.get_language_query().to_string();
+    let first = crate::tr!("Same as the system");
+    let ui = crate::langsearch::ui_code(&chosen);
+    let codes: Vec<&str> = crate::words::CHOICES.iter().map(|(c, _)| *c).collect();
+    let rows: Vec<LangRow> = crate::langsearch::filter(&codes, &query, &first)
+        .into_iter()
+        .map(|c| {
+            let own = if c.is_empty() { first.clone() } else { crate::words::CHOICES.iter().find(|(x, _)| *x == c).map_or(c.clone(), |x| x.1.to_string()) };
+            let sub = if c.is_empty() { None } else { crate::langsearch::name_in(&c, &ui) }.filter(|s| crate::langsearch::fold(s) != crate::langsearch::fold(&own));
+            LangRow { chosen: c == chosen, code: c.into(), name: own.into(), sub: sub.unwrap_or_default().into() }
+        })
+        .collect();
+    let at = if query.trim().is_empty() { rows.iter().position(|r| r.chosen).unwrap_or(0) } else { 0 };
+    w.set_language_highlight(at as i32);
+    w.set_languages(ModelRc::new(VecModel::from(rows)));
 }
 
 /// A transfer as the Transfers list shows it: "12 MB of 40 MB · from Pixel", "Saved · from Pixel · Show", "Declined".

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/acm.json: change those. -->
+<resources>
+    <string name="time_now">الآن</string>
+    <plurals name="time_sec_ago">
+        <item quantity="zero">الآن</item>
+        <item quantity="one">منذ ثانية</item>
+        <item quantity="two">منذ ثانيتين</item>
+        <item quantity="few">منذ %1$d ثوانٍ</item>
+        <item quantity="many">منذ %1$d ثانية</item>
+        <item quantity="other">منذ %1$d ثانية</item>
+    </plurals>
+    <plurals name="time_min_ago">
+        <item quantity="zero">الآن</item>
+        <item quantity="one">منذ دقيقة</item>
+        <item quantity="two">منذ دقيقتين</item>
+        <item quantity="few">منذ %1$d دقائق</item>
+        <item quantity="many">منذ %1$d دقيقة</item>
+        <item quantity="other">منذ %1$d دقيقة</item>
+    </plurals>
+    <plurals name="time_hr_ago">
+        <item quantity="zero">الآن</item>
+        <item quantity="one">منذ ساعة</item>
+        <item quantity="two">منذ ساعتين</item>
+        <item quantity="few">منذ %1$d ساعات</item>
+        <item quantity="many">منذ %1$d ساعة</item>
+        <item quantity="other">منذ %1$d ساعة</item>
+    </plurals>
+</resources>

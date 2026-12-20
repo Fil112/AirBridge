@@ -1,0 +1,5 @@
+"NSBluetoothAlwaysUsageDescription" = "حتى تتمكن أجهزة الكمبيوتر من إيقاظ AirBridge لحظة عندما يكون هناك شيء بانتظار جهاز iPhone هذا.";
+"NSCameraUsageDescription" = "فقط لقراءة رمز الإقران على شاشة الكمبيوتر. لا يُسجَّل أو يُحفظ أي شيء.";
+"NSFaceIDUsageDescription" = "لفتح قفل هاتف Android من هنا، بعد التحقق من أنك أنت.";
+"NSLocalNetworkUsageDescription" = "يعثر AirBridge على أجهزة الكمبيوتر والهواتف لديك على هذه الشبكة ويتحدث إليها مباشرة.";
+"NSPhotoLibraryAddUsageDescription" = "يحفظ AirBridge الصور ومقاطع الفيديو التي تستلمها في مكتبتك عندما تطلب منه ذلك.";

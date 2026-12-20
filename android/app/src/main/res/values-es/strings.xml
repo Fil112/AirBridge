@@ -457,6 +457,8 @@
     </plurals>
     <string name="language">Idioma</string>
     <string name="language_system">Igual que el teléfono</string>
+    <string name="language_search">Buscar idiomas</string>
+    <string name="language_none">Ningún idioma coincide con «%1$s»</string>
     <string name="change">Cambiar</string>
     <string name="connect_from_other">%1$s se conecta a este teléfono. Abre AirBridge ahí y toca también Conectar.</string>
     <string name="qr_none_found">No se encontró ningún código QR en esa imagen</string>

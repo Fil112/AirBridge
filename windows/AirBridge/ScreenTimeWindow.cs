@@ -349,7 +349,7 @@ namespace AirBridge
                 {
                     var bmp = new BitmapImage();
                     bmp.BeginInit(); bmp.CacheOption = BitmapCacheOption.OnLoad; bmp.UriSource = new Uri(path); bmp.DecodePixelWidth = 56; bmp.EndInit();
-                    var img = new Image { Source = bmp, Width = 28, Height = 28, Clip = new RectangleGeometry(new Rect(0, 0, 28, 28), 7, 7) };
+                    var img = new Image { Source = bmp, Width = 28, Height = 28, FlowDirection = FlowDirection.LeftToRight, Clip = new RectangleGeometry(new Rect(0, 0, 28, 28), 7, 7) };
                     return new Border { Child = img, Margin = new Thickness(0, 0, 12, 0) };
                 }
                 catch { }

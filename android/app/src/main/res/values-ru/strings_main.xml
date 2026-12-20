@@ -147,6 +147,8 @@
     <string name="allow">Разрешить</string>
     <string name="language">Язык</string>
     <string name="language_system">Как на телефоне</string>
+    <string name="language_search">Поиск языка</string>
+    <string name="language_none">Нет языка по запросу «%1$s»</string>
     <string name="change">Изменить</string>
     <string name="connect_from_other">%1$s подключается к этому телефону. Откройте там AirBridge и тоже нажмите «Подключить».</string>
     <string name="qr_none_found">На этом изображении нет QR-кода</string>

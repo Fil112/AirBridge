@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tk_turn_on_typing">開啟「%1$s」即可從電腦輸入文字</string>
+    <string name="tk_tap_field">輕觸手機上的文字框即可在其中輸入</string>
+</resources>

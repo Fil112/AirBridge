@@ -1,0 +1,5 @@
+"NSBluetoothAlwaysUsageDescription" = "這樣當有內容等待這台 iPhone 時，你的電腦可以短暫喚醒 AirBridge。";
+"NSCameraUsageDescription" = "只用於讀取電腦螢幕上的配對碼。不會錄製或儲存任何內容。";
+"NSFaceIDUsageDescription" = "在確認是你本人後，從這裡解鎖你的 Android 手機。";
+"NSLocalNetworkUsageDescription" = "AirBridge 會尋找此網路上的電腦和手機，並直接與它們通訊。";
+"NSPhotoLibraryAddUsageDescription" = "在你要求時，AirBridge 會將收到的照片和影片儲存到你的圖庫。";

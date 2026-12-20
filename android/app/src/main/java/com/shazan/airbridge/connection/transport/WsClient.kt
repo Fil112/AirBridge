@@ -79,6 +79,23 @@ object WsClient {
         retryAllNow(unpause = true)
     }
 
+    /**
+     * #43: the user swiped "Waiting for devices" away. No more retrying old addresses on a timer; a computer that
+     * announces itself on the network (mDNS, [onDiscovered]) is still dialled at once. Ends when anything connects,
+     * the app is opened, or Connect is tapped.
+     */
+    @Volatile var quiet = false
+        private set
+
+    fun setQuiet(on: Boolean) {
+        if (quiet == on) return
+        quiet = on
+        Log.i(TAG, if (on) "quiet: no timed retries until something connects or the app opens" else "quiet ended")
+        if (on) dialers.values.forEach { d -> synchronized(d) { d.retry?.cancel(false); d.retry = null } }
+        NearbyTransport.refresh()
+        ConnectionHub.recomputeStatus()
+    }
+
     fun stop() {
         running = false
         dialers.values.forEach { d ->
@@ -112,6 +129,8 @@ object WsClient {
      */
     fun retryAllNow(unpause: Boolean = false, networkChanged: Boolean = false) {
         if (!running) return
+        if (unpause) setQuiet(false) // the app opened or the service started: look again
+        else if (quiet) return
         PairStore.all().filter { it.via == "lan" }.forEach { p ->
             val d = dialers.getOrPut(p.id) { Dialer(p.id) }
             synchronized(d) {
@@ -254,6 +273,7 @@ object WsClient {
      */
     fun connect(peerId: String): Boolean {
         if (PairStore.get(peerId)?.via != "lan") return false
+        setQuiet(false)
         val d = dialers.getOrPut(peerId) { Dialer(peerId) }
         synchronized(d) {
             d.pause.apply(DialPause.Trigger.USER_CONNECT)
@@ -280,6 +300,7 @@ object WsClient {
                 !running || dialers[d.peerId] !== d -> return
             }
             if (s.everReady) d.backoffMs = 1000L
+            if (quiet) return
             val delay = d.backoffMs
             d.backoffMs = (d.backoffMs * 2).coerceAtMost(60_000L)
             d.retry = ConnectionHub.scheduler.schedule({

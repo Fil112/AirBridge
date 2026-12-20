@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
+<resources>
+    <string name="ch_service">حالة الاتصال</string>
+    <string name="ch_background">الاتصال في الخلفية</string>
+    <string name="ch_xfer">تقدم نقل الملفات</string>
+    <string name="ch_result">نتائج نقل الملفات</string>
+    <string name="ch_pair">طلبات الإقران</string>
+    <string name="ch_control">إعداد التحكم عن بُعد</string>
+</resources>

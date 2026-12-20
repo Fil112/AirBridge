@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On a TV (#52): the same texts, saying TV where they mean this device. Android picks these by itself on a TV. -->
+<resources>
+    <string name="aw_this_phone">இந்த டிவி</string>
+    <string name="aw_join_wifi_sub">இந்த டிவியை Wi-Fi உடன் இணைக்கவும், மற்ற சாதனத்தையும் அதே Wi-Fi உடன் இணைக்கவும்.</string>
+    <string name="aw_files_to_send">இந்த டிவி பகிர்ந்த கோப்புகள்</string>
+    <string name="aw_instructions">ஃபோனின் கேமராவில் இதை ஸ்கேன் செய்து லிங்க்கைத் திறக்கவும். அது இந்த டிவி உள்ள அதே Wi-Fi-ல் இருக்க வேண்டும்.</string>
+    <string name="setup_turn_on_long">கர்சர் தோன்றவும் உங்கள் கிளிக்குகள் இந்த டிவியை அடையவும், அணுகல்தன்மை அமைப்புகளில் “%1$s” என்பதை இயக்கவும்.</string>
+    <string name="setup_a11y_why">உங்கள் கணினி இந்த டிவியில் பாயிண்டரை நகர்த்த, கிளிக் செய்ய, தட்டச்சு செய்ய அனுமதிக்கும்.</string>
+    <string name="setup_a11y_skip">இந்த டிவியில் உங்கள் கணினி பாயிண்டரை நகர்த்தவோ கிளிக் செய்யவோ தட்டச்சு செய்யவோ முடியாது, எனவே ரிமோட் கட்டுப்பாடு அணைந்தே இருக்கும்.</string>
+    <string name="setup_a11y_find">Android தானாக அங்கே செல்லாமல் இருக்கலாம். தெரியவில்லை என்றால் கடைசி வரை “%1$s” (சில டிவிகளில் “%2$s”) வரை ஸ்க்ரோல் செய்து AirBridge-ஐத் தேடுங்கள்.</string>
+    <string name="adv_sub">AirBridge-ஐ பின்னணியில் மூடிவிடும் டிவிகளுக்கான குறிப்புகள்</string>
+    <string name="this_phone_lc">இந்த டிவி</string>
+    <string name="accessibility_service_description">இணைத்த கம்ப்யூட்டர் இந்த டிவியைக் கட்டுப்படுத்த உதவும்: மவுஸை டிவிக்கு நகர்த்தும்போது கர்சரைக் காட்டும், கிளிக் செய்யும், இழுக்கும், ஸ்க்ரோல் செய்யும், சிஸ்டம் செயல்களைச் (முகப்பு, பின்செல், சமீபத்தியவை, ஒலியளவு, மீடியா) செய்யும். உங்கள் திரையில் உள்ளதை இந்தச் சேவையால் படிக்க முடியாது. கம்ப்யூட்டரில் இருந்து டைப் செய்ய, தனி விருப்பச் சேவையான “ஏர்பிரிட்ஜ் தட்டச்சு &amp; கிளிப்போர்டு” தேவை.</string>
+    <string name="a11y_keepalive">சேவை தானாக முடங்குகிறதா? சில டிவிகள் பின்னணி ஆப்ஸை மூடுவதால், Android அவற்றின் அணுகல்தன்மைச் சேவைகளை முடக்குகிறது. உங்கள் டிவியில் வசதி இருந்தால், ஏர்பிரிட்ஜை பின்னணியில் கட்டுப்பாடின்றி இயங்க விடுங்கள்.</string>
+    <string name="cg_title">உங்கள் டிவி, இந்த விசைப்பலகையிலிருந்து</string>
+    <string name="cg_settings_sub">கணினியின் விசைகளும் டிராக்பேடும் இந்த டிவியில் என்ன செய்யும்</string>
+    <string name="pm_request_title">%1$s இந்த டிவியின் திரையைக் காட்ட விரும்புகிறது</string>
+    <string name="pm_ask_title">இந்த டிவியின் திரையை %1$s இல் காட்டவா?</string>
+    <string name="mt_sub_on">உங்கள் கணினிகள் Android கேள்வி இல்லாமல் உடனே இந்த டிவியின் திரையைக் காட்டும். இயங்கும் வரை அறிவிப்பு தெரியும்.</string>
+    <string name="hub_turn_on_control">கம்ப்யூட்டர் இந்த டிவியைக் கட்டுப்படுத்த, அணுகல்தன்மை அமைப்புகளில் “%1$s” என்பதை இயக்கவும்</string>
+    <string name="files_empty_sub">இந்த டிவிக்கு அனுப்பப்படும் கோப்புகள் இங்கும், பதிவிறக்கங்களில் AirBridge Transfers கோப்புறையிலும் வரும்.</string>
+    <string name="files_delete_body">இது இந்த டிவியிலிருந்து நிரந்தரமாக அகற்றப்படும்.</string>
+    <string name="q_nearby_what">புளூடூத் மற்றும் Wi-Fi மூலம் உங்கள் அருகிலுள்ள கணினியையும் ஃபோன்களையும் AirBridge கண்டறியும்.</string>
+    <string name="q_nearby_skip">அருகிலுள்ள ஃபோனுடன் புளூடூத்தில் இணைப்பது வேலை செய்யாது.</string>
+    <string name="pair_again">%1$s இந்த டிவியை இனி அடையாளம் காணவில்லை. மீண்டும் இணைக்கவும்.</string>
+    <string name="same_code_phones">ஃபோனிலும் இந்த டிவியிலும் ஒரே குறியீடு உள்ளதை உறுதிசெய்யவும்.</string>
+    <string name="incoming_pair_body">இது இந்த டிவியுடன் இணைக்கக் கேட்கிறது. அதில் இதே குறியீடு தெரிந்து, நீங்களே இதைத் தொடங்கியிருந்தால் மட்டும் உறுதிசெய்யவும்.</string>
+    <string name="looking_wifi_sub">உங்கள் Mac, PC அல்லது ஃபோனில் ஏர்பிரிட்ஜைத் திறக்கவும். இரண்டும் ஒரே Wi-Fi-ல் இருக்க வேண்டும்.</string>
+    <string name="by_address_mine">காணவில்லையா? அதன் முகவரியை உள்ளிடவும். இந்த டிவியின் முகவரி %1$s</string>
+    <string name="find_nearby_sub">ஒரே Wi-Fi-ல் இல்லையா? Bluetooth மூலம் இணைக்கலாம். ஃபோனிலும் இந்த டிவியிலும் அனுமதிக்கவும்.</string>
+    <string name="qr_need_wifi">முதலில் இந்த டிவியை Wi-Fi உடன் இணைக்கவும்: மற்ற சாதனம் நெட்வொர்க் வழியாகவே இதை அடையும்.</string>
+    <string name="qr_how">உங்கள் ஃபோனில்: ஏர்பிரிட்ஜ் › சாதனத்தைச் சேர் › QR குறியீட்டை ஸ்கேன் செய்.</string>
+    <string name="this_phone_named">இந்த டிவி · %1$s</string>
+    <string name="no_devices_sub">கிளிப்போர்டையும் ஃபைல்களையும் பகிர, உங்கள் Mac, PC அல்லது ஃபோனை இணைக்கவும்.</string>
+    <string name="cant_control_yet">%1$s இந்த டிவியை இன்னும் கட்டுப்படுத்த முடியாது</string>
+    <string name="cant_control_body">கர்சர் தோன்றவும் உங்கள் கிளிக்குகள் இந்த டிவியை அடையவும், அணுகல்தன்மை அமைப்புகளில் “ஏர்பிரிட்ஜ் யுனிவர்சல் கண்ட்ரோல்” என்பதை இயக்கவும். இதனால் உங்கள் திரையைப் படிக்க முடியாது.</string>
+    <string name="phone_name">டிவியின் பெயர்</string>
+    <string name="this_phone">இந்த டிவி</string>
+    <string name="rename_phone">இந்த டிவியின் பெயரை மாற்று</string>
+    <string name="visible_nearby_sub">அருகிலுள்ள Android ஃபோன்கள் இந்த டிவியைக் கண்டறிந்து இணைக்க அனுமதிக்கும்</string>
+    <string name="language_system">டிவியின் மொழி</string>
+    <string name="connect_from_other">%1$s இந்த டிவியுடன் இணைகிறது. அங்கே AirBridge திறந்து Connect அழுத்தவும்.</string>
+    <string name="lk_api">இந்த டிவியால் Wi-Fi Direct இணைப்பில் சேர முடியாது (Android 10 அல்லது அதற்குப் பிந்தையது தேவை)</string>
+    <string name="tk_tap_field">டைப் செய்ய, டிவியில் உரைப் புலத்தைத் தேர்ந்தெடுக்கவும்</string>
+</resources>

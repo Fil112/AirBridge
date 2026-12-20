@@ -42,7 +42,7 @@ struct HomeView: View {
         }
         .sheet(isPresented: $airWeb) { AirWebView() }
         .sheet(isPresented: $pairing) { PairSheet().presentationBackground(.ultraThinMaterial) }
-        .fullScreenCover(item: $remote) { r in RemoteView(peer: r.peer, mode: r.mode) }
+        .fullScreenCover(item: $remote) { r in RemoteView(peer: r.peer, mode: r.mode).environment(\.layoutDirection, .leftToRight) } // a trackpad and keys: never mirrored
         .onChange(of: model.openRemote) { _, _ in serveRemote() }
         .onChange(of: model.readyPeers) { _, _ in serveRemote() }
         .onAppear { serveRemote() }
@@ -182,7 +182,7 @@ struct HomeView: View {
         Card(padding: 14) {
           VStack(spacing: 12) {
             HStack(spacing: 14) {
-                Image(systemName: Platform.symbol(d.plat)).font(.system(size: 22, weight: .light)).foregroundStyle(d.connected ? Ink.text : Ink.tertiary)
+                Image(systemName: Platform.symbol(d.plat, id: d.id)).font(.system(size: 22, weight: .light)).foregroundStyle(d.connected ? Ink.text : Ink.tertiary)
                     .frame(width: 34)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(d.name).font(.system(size: 16, weight: .semibold)).foregroundStyle(Ink.text).lineLimit(1)
@@ -242,7 +242,7 @@ struct HomeView: View {
                 Button { PeerManager.shared.pairConfirm(hostId: h.id) } label: {
                     Card(padding: 14) {
                         HStack(spacing: 14) {
-                            Image(systemName: Platform.symbol(h.plat)).font(.system(size: 22, weight: .light)).foregroundStyle(Ink.secondary).frame(width: 34)
+                            Image(systemName: Platform.symbol(h.plat, id: h.id)).font(.system(size: 22, weight: .light)).foregroundStyle(Ink.secondary).frame(width: 34)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(h.name).font(.system(size: 16, weight: .semibold)).foregroundStyle(Ink.text)
                                 Text(h.status ?? tr("Tap to pair")).font(.system(size: 13)).foregroundStyle(Ink.secondary)

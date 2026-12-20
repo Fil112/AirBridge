@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="promirror_notif_title">开启无线调试</string>
+    <string name="promirror_notif_text">点按即可为 Pro 镜像打开开发者选项</string>
+</resources>

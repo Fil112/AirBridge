@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ss_keyboard">لوحة المفاتيح</string>
+    <string name="ss_show_or_hide_the_keyboard_d">إظهار لوحة المفاتيح أو إخفاؤها</string>
+    <string name="ss_back">رجوع</string>
+    <string name="ss_home">الرئيسية</string>
+    <string name="ss_recents">الأخيرة</string>
+    <string name="ss_recent_apps_d">التطبيقات الأخيرة</string>
+    <string name="ss_apps">التطبيقات</string>
+    <string name="ss_all_apps_d">كل التطبيقات</string>
+    <string name="ss_task_view">عرض المهام</string>
+    <string name="ss_switch">تبديل</string>
+    <string name="ss_switch_windows_d">التبديل بين النوافذ</string>
+    <string name="ss_desktop">سطح المكتب</string>
+    <string name="ss_previous_desktop_d">سطح المكتب السابق</string>
+    <string name="ss_next_desktop_d">سطح المكتب التالي</string>
+    <string name="ss_start">ابدأ</string>
+    <string name="ss_start_menu_d">قائمة ابدأ</string>
+    <string name="ss_mission">Mission</string>
+    <string name="ss_mission_control_d">Mission Control</string>
+    <string name="ss_windows">النوافذ</string>
+    <string name="ss_app_expos_d">App Exposé</string>
+    <string name="ss_space">Space</string>
+    <string name="ss_space_on_the_left_d">المساحة على اليسار</string>
+    <string name="ss_space_on_the_right_d">المساحة على اليمين</string>
+    <string name="ss_launchpad_d">Launchpad</string>
+    <string name="ss_alerts">التنبيهات</string>
+    <string name="ss_notifications_d">الإشعارات</string>
+    <string name="ss_settings">الإعدادات</string>
+    <string name="ss_quick_settings_d">الإعدادات السريعة</string>
+    <string name="ss_vol_up">الصوت +</string>
+    <string name="ss_vol_down">الصوت −</string>
+    <string name="ss_volume_up_d">رفع الصوت</string>
+    <string name="ss_volume_down_d">خفض الصوت</string>
+    <string name="ss_lock">قفل</string>
+    <string name="ss_lock_screen_d">قفل الشاشة</string>
+    <string name="ss_search">بحث</string>
+    <string name="ss_capture">التقاط</string>
+    <string name="ss_screenshot_d">لقطة شاشة</string>
+    <string name="ss_spotlight">Spotlight</string>
+    <string name="ss_dock">Dock</string>
+    <string name="ss_show_or_hide_the_dock_d">إظهار Dock أو إخفاؤه</string>
+    <string name="ss_menu_bar">شريط القائمة</string>
+    <string name="ss_show_or_hide_the_menu_bar_d">إظهار شريط القائمة أو إخفاؤه</string>
+    <string name="ss_notification_center_d">مركز الإشعارات</string>
+</resources>

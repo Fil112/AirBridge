@@ -26,7 +26,7 @@ import UserNotifications
         AppWindows.closeMenuPanel()
         if NSApp.activationPolicy() != .regular { NSApp.setActivationPolicy(.regular) }
         if window == nil {
-            let host = NSHostingView(rootView: SetupGuideView(model: SetupModel(), close: { [weak self] in self?.window?.performClose(nil) }))
+            let host = NSHostingView(rootView: SetupGuideView(model: SetupModel(), close: { [weak self] in self?.window?.performClose(nil) }).wordsDirection())
             host.sizingOptions = []
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 560),
                              styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)

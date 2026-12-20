@@ -123,6 +123,8 @@ class AirBridgeService : Service() {
 
         scope.launch {
             combine(PairStore.peers, ConnectionHub.status) { p, s -> p to s }.collect { (peers, status) ->
+                // Swiped away to stop looking (#43): it stays away until something connects.
+                if (WsClient.quiet && status.values.none { it == PeerStatus.CONNECTED }) return@collect
                 Notifs.notify(Notifs.ID_SERVICE, buildNotification(peers, status))
             }
         }
@@ -208,7 +210,8 @@ class AirBridgeService : Service() {
     /** Show the bubble only if the user wants it and nothing suppresses it (lease, trackpad, mirror - §5). */
     private fun refreshBubble() {
         val b = bubble ?: return
-        val enabled = getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(FloatingBubble.PREF_ENABLED, true)
+        // Never on a TV (#52): the bubble is something to tap on a phone's screen.
+        val enabled = !Tv.isTv(this) && getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(FloatingBubble.PREF_ENABLED, true)
         if (enabled && !BubbleController.isSuppressed && Settings.canDrawOverlays(this)) b.show() else b.hide()
     }
 
@@ -234,8 +237,20 @@ class AirBridgeService : Service() {
             .setSilent(true)
             .setPriority(NotificationCompat.PRIORITY_MIN)
             .setContentIntent(Notifs.openAppIntent(this))
+            .setDeleteIntent(PendingIntent.getBroadcast(this, 3, Intent(this, Dismissed::class.java), PendingIntent.FLAG_IMMUTABLE))
             .apply { if (connected.isNotEmpty()) addAction(0, getString(R.string.bubble_send), push) }
             .build()
+    }
+
+    /**
+     * #43: "Waiting for devices" swiped away (Android 14+ lets you). With nothing connected that means stop looking:
+     * no more retrying on a timer and no Nearby scan ([WsClient.setQuiet]). A computer that shows up on the network
+     * still connects, and so does anything that dials this phone; opening the app or Connect looks again.
+     */
+    class Dismissed : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (ConnectionHub.status.value.values.none { it == PeerStatus.CONNECTED }) WsClient.setQuiet(true)
+        }
     }
 
     /** Android 15+ FGS timeout; connectedDevice has none today, but never get killed for ignoring it. */

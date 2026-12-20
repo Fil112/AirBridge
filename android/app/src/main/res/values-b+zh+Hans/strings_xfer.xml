@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xf_device">设备</string>
+    <string name="xf_failed_detail">失败：%1$s</string>
+    <string name="xf_cant_read">无法读取文件（%1$s）</string>
+    <string name="xf_wfd_setup">正在建立 Wi-Fi 直连…</string>
+    <string name="xf_no_answer">%1$s 没有应答</string>
+    <string name="xf_no_space">%1$s 没有空间</string>
+    <string name="xf_rejected">被拒绝（%1$s）</string>
+    <string name="xf_changed">%1$s 在发送时发生了变化</string>
+    <string name="xf_stopped">%1$s 停止响应</string>
+    <string name="xf_no_confirm">%1$s 没有确认</string>
+    <string name="xf_cant_save">%1$s 无法保存文件</string>
+    <string name="xf_failed_word">失败</string>
+    <string name="xf_send_failed">发送到 %1$s 失败</string>
+    <string name="xf_no_space_in">空间不足，无法接收来自 %1$s 的文件</string>
+    <string name="xf_ended_early">传输提前结束</string>
+    <string name="xf_interrupted">已中断：%1$s 已断开连接</string>
+    <string name="xf_cancelled_by">已被 %1$s 取消</string>
+    <string name="xf_in_failed">来自 %1$s 的传输失败</string>
+    <string name="xf_received_from">已从 %1$s 接收</string>
+    <string name="xfer_tap_open">点按即可打开</string>
+</resources>
