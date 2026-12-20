@@ -594,10 +594,12 @@ final class MirrorWindow: NSWindow {
 
     func windowDidBecomeKey(_ notification: Notification) {
         root.screen.window?.makeFirstResponder(root.screen)
+        MirrorMediaKeys.shared.start(for: root.screen)
         updateCapture()
     }
 
     func windowDidResignKey(_ notification: Notification) {
+        MirrorMediaKeys.shared.stop(for: root.screen)
         root.screen.releaseAll()
         updateCapture()
     }
@@ -620,6 +622,7 @@ final class MirrorWindow: NSWindow {
     func windowWillClose(_ notification: Notification) {
         if let o = defaultsObserver { NotificationCenter.default.removeObserver(o) }
         if KeyboardCapture.shared.active { KeyboardCapture.shared.stop() }
+        MirrorMediaKeys.shared.stop(for: root.screen)
         session.stop()
         pro?.end()
         PhoneMirrorHub.shared.unregister(session)
