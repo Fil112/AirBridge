@@ -190,22 +190,22 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
                     PeerBus.shared.send(to: peer.id, ["t": "ptr_btn", "b": b, "down": false])
                 }
             }
-            // airbridge://debug/mirror_drag?to=ID&x0=&y0=&x1=&y1=&ms=250&hold=800 - what a drag in the mirror window
-            // sends (#30): press at (x0,y0), moves at 120/s to (x1,y1) over ms, still for hold ms, release.
+            // airbridge://debug/mirror_drag?to=ID&x0=&y0=&x1=&y1=&pre=0&ms=250&hold=800 - what a drag in the mirror window
+            // sends (#30): press at (x0,y0), still for pre ms, moves at 120/s to (x1,y1) over ms, still for hold ms, release.
             if url.path == "/mirror_drag", let peer {
                 let v = { (k: String, d: Double) in Double(q.first(where: { $0.name == k })?.value ?? "") ?? d }
                 let (x0, y0, x1, y1) = (v("x0", 0.5), v("y0", 0.995), v("x1", 0.5), v("y1", 0.7))
-                let (ms, hold) = (v("ms", 250), v("hold", 0))
+                let (pre, ms, hold) = (v("pre", 0) / 1000, v("ms", 250), v("hold", 0))
                 let steps = max(1, Int(ms / 8.33))
                 PeerBus.shared.send(to: peer.id, ["t": "ptr_abs", "x": x0, "y": y0])
                 PeerBus.shared.send(to: peer.id, ["t": "ptr_btn", "b": 0, "down": true])
                 for i in 1...steps {
                     let f = Double(i) / Double(steps)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.00833) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + pre + Double(i) * 0.00833) {
                         PeerBus.shared.send(to: peer.id, ["t": "ptr_abs", "x": x0 + (x1 - x0) * f, "y": y0 + (y1 - y0) * f])
                     }
                 }
-                DispatchQueue.main.asyncAfter(deadline: .now() + Double(steps) * 0.00833 + hold / 1000) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + pre + Double(steps) * 0.00833 + hold / 1000) {
                     PeerBus.shared.send(to: peer.id, ["t": "ptr_abs", "x": x1, "y": y1])
                     PeerBus.shared.send(to: peer.id, ["t": "ptr_btn", "b": 0, "down": false])
                 }
