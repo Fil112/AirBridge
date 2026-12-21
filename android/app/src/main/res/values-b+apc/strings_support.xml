@@ -3,7 +3,7 @@
 <resources>
     <string name="pizza_title">عزمني على بيتزا</string>
     <string name="pizza_sub">AirBridge ببلاش، بلا إعلانات وبلا حساب. إذا فادك، فيك تدعمو على GitHub.</string>
-    <string name="upi_title">بالهند؟ ادفع بـ UPI</string>
+    <string name="upi_title">بالهند؟ تبرّع بـ UPI</string>
     <string name="upi_sub">ابعت أي مبلغ بـ Google Pay أو PhonePe أو Paytm أو أي تطبيق UPI.</string>
     <string name="upi_pay">دفع</string>
     <string name="upi_copied">ما لقيت تطبيق UPI. انسخ معرّف UPI: %1$s</string>

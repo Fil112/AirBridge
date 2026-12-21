@@ -2,7 +2,7 @@
 <resources>
     <string name="pizza_title">请我吃个披萨</string>
     <string name="pizza_sub">AirBridge 免费，没有广告，也不需要账户。如果它对你有用，你可以在 GitHub 上赞助它。</string>
-    <string name="upi_title">在印度？用 UPI 付款</string>
+    <string name="upi_title">在印度？用 UPI 捐款</string>
     <string name="upi_sub">用 Google Pay、PhonePe、Paytm 或任意 UPI 应用发送任意金额。</string>
     <string name="upi_pay">付款</string>
     <string name="upi_copied">未找到 UPI 应用。已复制 UPI ID：%1$s</string>
