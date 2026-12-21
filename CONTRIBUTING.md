@@ -2,15 +2,15 @@
 
 Thanks for wanting to help. A translation, a fix, a feature, testing on a device I don't have: all of it is welcome.
 
-## Start from `v3(all-os)`, not `main`
+## Start from `dev`, not `main`
 
-`main` only has what's already released. The work happens on `v3(all-os)`, so start from there and open your pull request
-against it. When you open the pull request on GitHub, set **base** to `v3(all-os)`.
+`main` only has what's already released. The work happens on `dev`, so start from there and open your pull request
+against it. When you open the pull request on GitHub, set **base** to `dev`.
 
 ```
 git clone https://github.com/<you>/AirBridge
 cd AirBridge
-git checkout 'v3(all-os)'
+git checkout dev
 git checkout -b my-change
 ```
 
@@ -21,7 +21,7 @@ Already started from `main`? Move your work over before opening the pull request
 ```
 git remote add upstream https://github.com/ShazanZaidii/AirBridge
 git fetch upstream
-git rebase --onto 'upstream/v3(all-os)' upstream/main my-change
+git rebase --onto upstream/dev upstream/main my-change
 ```
 
 If the only conflicts are in the generated word lists (`Words.json`, `words.json`, `airweb.html`), take either side and run
