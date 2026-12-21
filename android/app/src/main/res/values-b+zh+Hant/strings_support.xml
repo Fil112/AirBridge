@@ -4,7 +4,7 @@
     <string name="pizza_sub">AirBridge 免費，沒有廣告，也不需要帳號。如果它對你有用，你可以在 GitHub 上贊助它。</string>
     <string name="upi_title">在印度？用 UPI 捐款</string>
     <string name="upi_sub">用 Google Pay、PhonePe、Paytm 或任意 UPI 應用程式傳送任意金額。</string>
-    <string name="upi_pay">付款</string>
+    <string name="upi_pay">捐款</string>
     <string name="upi_copied">未找到 UPI 應用程式。已複製 UPI ID：%1$s</string>
     <string name="donate_header">捐贈，幫助 AirBridge 保持免費 :)</string>
 </resources>

@@ -7,7 +7,7 @@
     <string name="upi_uri" translatable="false">upi://pay?pa=shazan.hussain@ptaxis&amp;pn=Shazan%20Zaidi&amp;cu=INR</string>
     <string name="upi_title">In India? Donate with UPI</string>
     <string name="upi_sub">Send any amount with Google Pay, PhonePe, Paytm or any UPI app.</string>
-    <string name="upi_pay">Pay</string>
+    <string name="upi_pay">Donate</string>
     <string name="upi_copied">No UPI app found. UPI ID copied: %1$s</string>
     <string name="donate_header">Donate, to help keep AirBridge free :)</string>
 </resources>

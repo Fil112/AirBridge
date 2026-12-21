@@ -5,7 +5,7 @@
     <string name="pizza_sub">AirBridge ببلاش، بدون إعلانات وبدون حساب. إذا فادك، تقدر تدعمه على GitHub.</string>
     <string name="upi_title">في الهند؟ تبرّع بـ UPI</string>
     <string name="upi_sub">أرسل أي مبلغ بـ Google Pay أو PhonePe أو Paytm أو أي تطبيق UPI.</string>
-    <string name="upi_pay">دفع</string>
+    <string name="upi_pay">تبرّع</string>
     <string name="upi_copied">ما لقيت تطبيق UPI. انتسخ معرّف UPI: %1$s</string>
     <string name="donate_header">تبرّع، عشان AirBridge يظل ببلاش :)</string>
 </resources>

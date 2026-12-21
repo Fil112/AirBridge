@@ -4,7 +4,7 @@
     <string name="pizza_sub">AirBridge ఉచితం, ప్రకటనలు లేవు, అకౌంట్ అవసరం లేదు. మీకు ఉపయోగపడితే GitHub‌లో దీనికి స్పాన్సర్ చేయవచ్చు.</string>
     <string name="upi_title">భారతదేశంలో ఉన్నారా? UPI తో విరాళం ఇవ్వండి</string>
     <string name="upi_sub">Google Pay, PhonePe, Paytm లేదా ఏ UPI యాప్‌తోనైనా ఎంత మొత్తమైనా పంపండి.</string>
-    <string name="upi_pay">పంపండి</string>
+    <string name="upi_pay">విరాళం ఇవ్వండి</string>
     <string name="upi_copied">UPI యాప్ ఏదీ కనిపించలేదు. UPI ID కాపీ అయింది: %1$s</string>
     <string name="donate_header">విరాళం ఇవ్వండి, AirBridge ఉచితంగానే ఉండేందుకు :)</string>
 </resources>

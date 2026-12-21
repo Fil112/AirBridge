@@ -4,7 +4,7 @@
     <string name="pizza_sub">AirBridge ist kostenlos, ohne Werbung und ohne Konto. Wenn es dir hilft, kannst du es auf GitHub unterstützen.</string>
     <string name="upi_title">In Indien? Mit UPI spenden</string>
     <string name="upi_sub">Schick einen beliebigen Betrag mit Google Pay, PhonePe, Paytm oder einer anderen UPI-App.</string>
-    <string name="upi_pay">Bezahlen</string>
+    <string name="upi_pay">Spenden</string>
     <string name="upi_copied">Keine UPI-App gefunden. UPI-ID kopiert: %1$s</string>
     <string name="donate_header">Spenden, damit AirBridge kostenlos bleibt :)</string>
 </resources>
