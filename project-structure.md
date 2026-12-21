@@ -22,15 +22,15 @@ Plus the README, [SECURITY.md](SECURITY.md) for reporting a vulnerability, and t
 
 ## The branches
 
-**`main`** is what you can download today. It gets one commit per round, when a release goes out: everything from that round,
-squashed into one. In between, only small things that are true for the version that's out already go in, like a README fix.
+**`main`** is what you can download today. When a release goes out, `dev` is merged into it with every commit of that round
+(up to 3.6.1 a round was squashed into one commit). In between, only small things that are true for the version that's out already go in, like a README fix.
 That way main never promises something the apps people download can't do yet.
 
-**`v3(all-os)`** is where the work happens. Every commit, of every app, in detail. If you want to know how something came to
+**`dev`** is where the work happens. Every commit, of every app, in detail. If you want to know how something came to
 be, or what changed since the last release, look here.
 
 **`android`, `macos`, `ios`, `windows`, `linux`** have the same history, but each one holds only its own folder and only
-the commits that touched it. Handy if you only care about one app. They catch up with `v3(all-os)` at the end of each round.
+the commits that touched it. Handy if you only care about one app. They catch up with `dev` at the end of each round.
 
 **`updates`** holds two files and nothing else: `updates.json` and its signature. The apps read them to find out about a new
 version. Only the release pipeline writes them.
@@ -41,7 +41,7 @@ The tags (`v3.0` up to `v3.6.1`) mark each release.
 
 ## Commits
 
-- Every commit on `v3(all-os)` starts with the folder it touches: `android:`, `macOS:`, `iOS:`, `windows:` or `linux:`.
+- Every commit on `dev` starts with the folder it touches: `android:`, `macOS:`, `iOS:`, `windows:` or `linux:`.
   `repo:` is for the root and for things that go across apps, like translations, docs and the README.
 - One app per commit, so the prefix tells the truth.
 - The message says what changed for the person using it, in a plain sentence. Not "refactor X".
@@ -57,7 +57,7 @@ How to start, and what makes a good one: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 I read every pull request fully before it goes in, and nothing gets merged on its own. When it goes in, your commits stay
 exactly as you made them, so GitHub shows it as merged and you're in Contributors. On top of them comes one merge commit,
-`[by @you] your message`, on `main` and on `v3(all-os)`. Russian (@DaniilMorozov) and Korean (@heyroocoke) came in like
+`[by @you] your message`, on `main` and on `dev`. Russian (@DaniilMorozov) and Korean (@heyroocoke) came in like
 that.
 
 For a translation, edit `i18n/<language>.json` and run `python3 tools/i18n/build.py`. It fills in every app, AirWeb and
@@ -65,11 +65,11 @@ Android's own texts, and tells you what's still missing.
 
 ## A round, start to finish
 
-1. Work goes into `v3(all-os)`, commit by commit.
+1. Work goes into `dev`, commit by commit.
 2. I test it on real devices: my phone, my Mac, a Windows PC and Linux in a VM. Not just "it builds".
 3. `tools/release/set_version.sh 3.7.0` puts the version in every app. The number inside every app is the release number,
    always.
-4. `v3(all-os)` gets squashed into `main` as one commit, and its files are exactly `v3(all-os)`'s.
+4. `dev` gets merged into `main` with all its commits, so `main`'s files are exactly `dev`'s.
 5. The app branches catch up.
 6. The release goes out (below).
 
