@@ -141,18 +141,29 @@ object UnlockDriver {
 
     // --- steps ---
 
-    private fun wake(app: Context) {
+    /**
+     * Screen on. A wake lock that wakes the device, held while the lock screen comes up (it lets go by itself). From
+     * Android 15 that wake-up needs "Turn screen on" (TURN_SCREEN_ON, in the manifest); where the phone still refuses,
+     * a see-through activity turns the screen on and closes again ([WakeActivity], #56).
+     */
+    private suspend fun wake(app: Context) {
+        val pm = app.getSystemService(PowerManager::class.java) ?: return
+        if (pm.isInteractive) return
         try {
-            val pm = app.getSystemService(PowerManager::class.java) ?: return
-            if (pm.isInteractive) return
             @Suppress("DEPRECATION")
-            val wl = pm.newWakeLock(
+            pm.newWakeLock(
                 PowerManager.FULL_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE,
                 "airbridge:unlock"
-            )
-            wl.acquire(3_000)
-            try { wl.release() } catch (_: Throwable) {}
+            ).acquire(5_000)
         } catch (t: Throwable) { Log.w(TAG, "wake", t) }
+        var waited = 0
+        while (!pm.isInteractive && waited < 300) { delay(50); waited += 50 }
+        if (pm.isInteractive) return
+        Log.i(TAG, "the wake lock didn't turn the screen on: waking with an activity")
+        WakeActivity.start(app)
+        waited = 0
+        while (!pm.isInteractive && waited < 1500) { delay(50); waited += 50 }
+        Log.i(TAG, "screen ${if (pm.isInteractive) "on" else "still off"} after the activity")
     }
 
     private suspend fun swipeUp(app: Context) {
