@@ -156,6 +156,17 @@ class ClipAutoPolicy(
         pending = false
     }
 
+    /**
+     * Automatic sync stopped (the service stopped): its timer and any read are gone, so forget them, or every
+     * change after the next start would be folded into a timer that never fires. A copy they were about to send
+     * becomes [pending].
+     */
+    fun reset() {
+        if (timerArmed || inFlight) pending = true
+        timerArmed = false
+        inFlight = false
+    }
+
     /** Clears the bubble hint without sending (the user pushed and there was nothing to send). */
     fun clearPending() { pending = false }
 
