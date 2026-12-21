@@ -50,32 +50,39 @@ object Updater {
     val state: StateFlow<State> = _state
     private var found: UpdateList.Release? = null
     private var job: Job? = null
-    private var looked = false
+    /** When it last looked (elapsed time; 0 = not yet, or the last try failed). */
+    @Volatile private var lastLook = 0L
+    /** "Not now" for this version: not offered again until the next start. */
+    private var dismissed: String? = null
+    /** The service keeps the app running for days: it looks again when the app is opened, at most this often. */
+    private const val AGAIN_MS = 3 * 60 * 60 * 1000L
 
     var on: Boolean
         get() = prefs.getBoolean(PREF, true)
-        set(v) { prefs.edit().putBoolean(PREF, v).apply(); if (!v) _state.value = State.None else { looked = false; look() } }
+        set(v) { prefs.edit().putBoolean(PREF, v).apply(); if (!v) _state.value = State.None else { lastLook = 0L; look() } }
 
     /** Test builds carry another signature, so a release can't be installed over them: they look only where a test says. */
     private val home: String? get() = if (BuildConfig.DEBUG) prefs.getString("UPDATE_TEST_URL", null) else HOME
 
-    /** Once per start of the app. Quiet when there is nothing new or no internet. */
+    /** When the app is opened, at most every few hours. Quiet when there is nothing new or no internet. */
     fun look() {
         val from = home ?: return
-        if (looked || !on) return
-        looked = true
+        if (!on) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (lastLook != 0L && now - lastLook < AGAIN_MS) return
+        lastLook = now
         scope.launch {
             try {
                 val list = read(from + "updates.json"); val signature = String(read(from + "updates.json.sig"))
                 if (!UpdateList.genuine(list, signature)) { Log.w(TAG, "the list of versions is not signed by AirBridge: ignored"); return@launch }
                 found = UpdateList.newer(list, "android", BuildConfig.VERSION_NAME)
-                found?.let { _state.value = State.Ready(it.version, it.notes, it.size) }
-            } catch (e: Exception) { looked = false; Log.i(TAG, "no answer: ${e.javaClass.simpleName}") }
+                found?.takeIf { it.version != dismissed }?.let { r -> if (_state.value !is State.Loading && _state.value !is State.Installing) _state.value = State.Ready(r.version, r.notes, r.size) }
+            } catch (e: Exception) { lastLook = 0L; Log.i(TAG, "no answer: ${e.javaClass.simpleName}") }
         }
     }
 
     /** Until the next start. */
-    fun later() { job?.cancel(); _state.value = State.None }
+    fun later() { job?.cancel(); dismissed = found?.version; _state.value = State.None }
 
     fun update() {
         val r = found ?: return

@@ -36,7 +36,13 @@ import com.shazan.airbridge.ui.theme.SwitchRow
 /** "AirBridge 3.5 is ready", on top of the devices; nothing at all when there is nothing new. */
 @Composable
 internal fun UpdateCard() {
-    LaunchedEffect(Unit) { Updater.look() }
+    // Each time the app comes to the front (it can run for days in the background); Updater keeps it to every few hours.
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(owner) {
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) Updater.look() }
+        owner.lifecycle.addObserver(o)
+        onDispose { owner.lifecycle.removeObserver(o) }
+    }
     val ctx = LocalContext.current
     val state by Updater.state.collectAsState()
     var last by remember { mutableStateOf(state) }
