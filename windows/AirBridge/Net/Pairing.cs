@@ -217,6 +217,9 @@ namespace AirBridge.Net
         public long PairedAt { get; set; }
         /// <summary>The device's hardware fingerprint (<c>hello.hw</c>): the same physical device under an older install shares it.</summary>
         public string? Hw { get; set; }
+        /// <summary>Set while the user disconnected this host on purpose (§4.1): "self" (our Disconnect) or "peer" (its
+        /// <c>bye user</c>). We do not dial it, also after a restart, until the user presses Connect or pairs again.</summary>
+        public string? PausedBy { get; set; }
     }
 
     /// <summary>Paired peers in %LOCALAPPDATA%\AirBridge\peers.json; keys protected with DPAPI.</summary>
@@ -311,7 +314,7 @@ namespace AirBridge.Net
 
         private static PeerRecord Clone(PeerRecord p) => new()
         {
-            Id = p.Id, Name = p.Name, Plat = p.Plat, Key = p.Key, Dial = p.Dial, Addr = p.Addr, Port = p.Port, PairedAt = p.PairedAt, Hw = p.Hw,
+            Id = p.Id, Name = p.Name, Plat = p.Plat, Key = p.Key, Dial = p.Dial, Addr = p.Addr, Port = p.Port, PairedAt = p.PairedAt, Hw = p.Hw, PausedBy = p.PausedBy,
         };
     }
 }
