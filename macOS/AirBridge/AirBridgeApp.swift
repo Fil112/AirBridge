@@ -721,6 +721,7 @@ struct MenuView: View {
             ActiveCallsMenuSection()
 
             if let status = model.controlStatus { controlBanner(status) }
+            if model.inputNotAllowed && !model.devices.isEmpty { accessibilityBanner }
 
             ForEach(model.pairPrompts) { PairPromptCard(prompt: $0, model: model, compact: true) }
 
@@ -977,6 +978,34 @@ struct MenuView: View {
         let n = draftName.trimmingCharacters(in: .whitespaces)
         if !n.isEmpty, n != model.deviceName { PeerManager.shared.rename(to: n) }
         renaming = false
+    }
+
+    /// The pointer can't cross until Accessibility is allowed (Controller.noteRefused). The button asks macOS (which adds
+    /// AirBridge to the list) and opens the right page of System Settings.
+    private var accessibilityBanner: some View {
+        VStack(alignment: .leading, spacing: Theme.sm) {
+            HStack(alignment: .top, spacing: Theme.sm) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.title3)
+                    .foregroundStyle(.orange)
+                    .frame(width: 24)
+                Text(tr("Allow AirBridge in Accessibility, or the pointer can't go to your other devices."))
+                    .font(.callout.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            Button(tr("Open Accessibility Settings")) {
+                _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
+                if let u = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") { NSWorkspace.shared.open(u) }
+            }
+            .controlSize(.small)
+            .padding(.leading, 24 + Theme.sm)
+        }
+        .padding(Theme.sm + 2)
+        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.orange.opacity(0.12)))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Color.orange.opacity(0.35)))
+        .accessibilityElement(children: .contain)
+        .transition(.opacity)
     }
 
     private func controlBanner(_ text: String) -> some View {

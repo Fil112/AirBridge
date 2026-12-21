@@ -34,6 +34,9 @@ import UserNotifications
     /// Optional keys: `"peer"` (peer id, String) and `"role"` (`"controlling"` | `"controlled"`) let the menu
     /// mark that device's row; without them only the banner is shown.
     @Published var controlStatus: String?
+    /// macOS refuses AirBridge's event tap: Accessibility isn't allowed for this copy (a new install or an update signed
+    /// differently counts as a new app). Nothing crosses to other devices until it is; the panel says so.
+    @Published var inputNotAllowed = false
     @Published var controlPeer: String?
     @Published var controlRole: String?
 

@@ -157,7 +157,8 @@ nonisolated final class Controller: @unchecked Sendable {
         }
         guard let t = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap,
                                         eventsOfInterest: mask, callback: callback,
-                                        userInfo: Unmanaged.passUnretained(self).toOpaque()) else { return }
+                                        userInfo: Unmanaged.passUnretained(self).toOpaque()) else { noteRefused(true); return }
+        noteRefused(false)
         tap = t
         let src = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, t, 0)
         tapSource = src
@@ -212,6 +213,17 @@ nonisolated final class Controller: @unchecked Sendable {
     private var lastTapEvent: CFAbsoluteTime = 0
     private var tapTimeouts: [CFAbsoluteTime] = []
     private var trustSeen = ""
+    /// Whether macOS refused the tap the last time it was asked (nil: not asked yet).
+    private var refused: Bool?
+
+    /// Says it once in the log and in the panel when macOS refuses the tap, and clears it once allowed. Without this,
+    /// a missing Accessibility permission only showed as a cursor that never crossed.
+    private func noteRefused(_ now: Bool) {
+        guard refused != now else { return }
+        refused = now
+        if now { InputLog.shared.log("event tap refused: Accessibility isn't allowed for this copy of AirBridge") }
+        DispatchQueue.main.async { AppModel.shared.inputNotAllowed = now }
+    }
     private var lastProbe: CFAbsoluteTime = 0
 
     /// Logs the cached and the live answer whenever either changes.
