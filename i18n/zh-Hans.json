@@ -105,6 +105,7 @@
 "Allow": "允许",
 "Allow AirBridge": "允许 AirBridge",
 "Allow AirBridge below. This is the most common reason a phone can't find this PC.": "请在下方允许 AirBridge。这是手机找不到这台 PC 最常见的原因。",
+"Allow AirBridge in Accessibility, or the pointer can't go to your other devices.": "请在“辅助功能”中允许 AirBridge，否则指针无法移到你的其他设备上。",
 "Allow AirBridge in System Settings › Privacy & Security › Accessibility to capture the keyboard.": "在“系统设置” › “隐私与安全性” › “辅助功能”中允许 AirBridge，以捕获键盘。",
 "Allow AirBridge to add photos in Settings": "在“设置”中允许 AirBridge 添加照片",
 "Allow AirBridge to add photos in Settings first": "请先在“设置”中允许 AirBridge 添加照片",

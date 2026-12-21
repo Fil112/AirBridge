@@ -105,6 +105,7 @@
 "Allow": "允許",
 "Allow AirBridge": "允許 AirBridge",
 "Allow AirBridge below. This is the most common reason a phone can't find this PC.": "請在下方允許 AirBridge。這是手機找不到這台 PC 最常見的原因。",
+"Allow AirBridge in Accessibility, or the pointer can't go to your other devices.": "請在「輔助使用」中允許 AirBridge，否則指標無法移到你的其他裝置上。",
 "Allow AirBridge in System Settings › Privacy & Security › Accessibility to capture the keyboard.": "在「系統設定」 › 「隱私權與安全性」 › 「輔助使用」中允許 AirBridge，以擷取鍵盤。",
 "Allow AirBridge to add photos in Settings": "在「設定」中允許 AirBridge 新增照片",
 "Allow AirBridge to add photos in Settings first": "請先在「設定」中允許 AirBridge 新增照片",

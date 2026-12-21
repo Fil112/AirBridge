@@ -105,6 +105,7 @@
 "Allow": "허용",
 "Allow AirBridge": "AirBridge 허용",
 "Allow AirBridge below. This is the most common reason a phone can't find this PC.": "아래에서 AirBridge를 허용하세요. 휴대폰이 이 PC를 찾지 못하는 가장 흔한 원인이에요.",
+"Allow AirBridge in Accessibility, or the pointer can't go to your other devices.": "손쉬운 사용에서 AirBridge를 허용해야 포인터가 다른 기기로 넘어갈 수 있습니다.",
 "Allow AirBridge in System Settings › Privacy & Security › Accessibility to capture the keyboard.": "키보드를 캡처하려면 시스템 설정 › 개인정보 보호 및 보안 › 손쉬운 사용에서 AirBridge를 허용하세요.",
 "Allow AirBridge to add photos in Settings": "설정에서 AirBridge가 사진을 추가하도록 허용하세요",
 "Allow AirBridge to add photos in Settings first": "먼저 설정에서 AirBridge가 사진을 추가하도록 허용하세요",
