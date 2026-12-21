@@ -355,6 +355,9 @@ namespace AirBridge.Net
                     changed = true;
                 }
             }
+            // §4.1: the host's user chose Disconnect - do not dial it again, also after a restart, until Connect here.
+            // Only a connected session counts: a cancelled pairing also ends with bye "user".
+            if (changed && s.ByeReason == "user") SetUserPause(s.PeerId!, "peer");
             try { Links.OnSessionEnded(s); }
             catch (Exception ex) { Log.Error("LinkManager.OnSessionEnded threw", ex); }
             if (changed)
@@ -568,10 +571,10 @@ namespace AirBridge.Net
         }
 
         /// <summary>User clicked Disconnect: close the session with bye "user" (the peer stops redialling) and do not
-        /// redial it ourselves until the user presses Connect. The pairing is kept.</summary>
+        /// redial it ourselves until the user presses Connect, also after a restart. The pairing is kept.</summary>
         public void Disconnect(string peerId)
         {
-            _client.PauseByUser(peerId);
+            SetUserPause(peerId, "self");
             ReadySession(peerId)?.Close("user", terminal: true);
             Log.Info($"Disconnected peer {peerId} (user)");
         }
@@ -579,8 +582,9 @@ namespace AirBridge.Net
         /// <summary>Retry a paired host now (clears backoff, "replaced" suspension and a user Disconnect).</summary>
         public void ConnectNow(string peerId)
         {
+            SetUserPause(peerId, null);
             var rec = Store.Get(peerId);
-            if (rec?.Dial == true) { _client.EnsureLoop(peerId, userAction: true); return; }
+            if (rec?.Dial == true) { _client.EnsureLoop(peerId); return; }
             if (rec == null) return;
             // A phone normally calls this PC. It also listens, so Connect here can call it.
             _ = System.Threading.Tasks.Task.Run(async () =>
@@ -593,6 +597,16 @@ namespace AirBridge.Net
                 }
                 if (!HasReadySession(peerId)) App.Notify("AirBridge", Words.T("Couldn't reach {0}. Open AirBridge on it and tap Connect there.", rec.Name));
             });
+        }
+
+        /// <summary>Saves who disconnected a host we dial (<see cref="PeerRecord.PausedBy"/>; null = Connect lifts it).
+        /// Devices that dial this PC keep their own pause, so nothing is saved for them.</summary>
+        private void SetUserPause(string peerId, string? by)
+        {
+            var rec = Store.Get(peerId);
+            if (rec == null || !rec.Dial || rec.PausedBy == by) return;
+            Store.Update(peerId, r => r.PausedBy = by);
+            Log.Info(by == null ? $"Dialing {rec.Name} again (user Connect)" : $"Not dialing {rec.Name} until Connect (disconnected by {by})");
         }
 
         /// <summary>
