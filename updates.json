@@ -1,12 +1,37 @@
 {
  "v": 1,
- "version": "3.6.1",
- "notes": "A quiet background notification, setup that says Done the moment your computer gives the permission, a copy button on every command, AirBridge resting when you've disconnected everything, and Buy me a pizza.",
+ "version": "3.6.2",
+ "notes": "21 languages with a language search, Android TV, the Mac freeze fixed, and fixes for mirroring, Touch ID unlock, uninstalling on Windows and KDE on Linux.",
  "files": {
   "android": {
-   "url": "https://github.com/ShazanZaidii/AirBridge/releases/download/v3.6.1/AirBridge-Android.apk",
-   "size": 11054666,
-   "sha256": "2262030bdf04a355aa8fb779922764cc5e698fec3bb59b5b6604358799500797"
+   "url": "https://github.com/ShazanZaidii/AirBridge/releases/download/v3.6.2/AirBridge-Android.apk",
+   "size": 11815661,
+   "sha256": "b9006a496340cb149025c8b27abdcf092f6c7264629cc217de08705ab9e4b8ed"
+  },
+  "macos": {
+   "url": "https://github.com/ShazanZaidii/AirBridge/releases/download/v3.6.2/AirBridge-macOS.dmg",
+   "size": 22897361,
+   "sha256": "e741e5bef4c6a3fdde805d9923e48fb6760ab8fda9c545ebc4d36ce47ef6615c"
+  },
+  "windows-x64": {
+   "url": "https://github.com/ShazanZaidii/AirBridge/releases/download/v3.6.2/AirBridge-Windows-x64.exe",
+   "size": 184508167,
+   "sha256": "ceea644d59a4222e149ba53da7c307fb5202c0e0d5c84ca5bcf3ea2aee14ab73"
+  },
+  "windows-arm64": {
+   "url": "https://github.com/ShazanZaidii/AirBridge/releases/download/v3.6.2/AirBridge-Windows-ARM64.exe",
+   "size": 198667919,
+   "sha256": "3557972b6b8625bd983b9b32715db033701800e1e4749ac6d7adf7173d1797a7"
+  },
+  "linux-x86_64": {
+   "url": "https://github.com/ShazanZaidii/AirBridge/releases/download/v3.6.2/AirBridge-Linux-x86_64.AppImage",
+   "size": 22346232,
+   "sha256": "ccf896c940e16e7bff516d4f47b7604fb726988fecf75581253eee6684aa647b"
+  },
+  "linux-aarch64": {
+   "url": "https://github.com/ShazanZaidii/AirBridge/releases/download/v3.6.2/AirBridge-Linux-aarch64.AppImage",
+   "size": 22858248,
+   "sha256": "39f365c8e659344386b757646aaa2113aa8522c7ce870463ec06c954be66e76c"
   }
  }
 }
