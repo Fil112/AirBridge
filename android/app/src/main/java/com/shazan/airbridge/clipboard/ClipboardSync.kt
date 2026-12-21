@@ -96,6 +96,9 @@ object ClipboardSync {
         if (listening) { cm.removePrimaryClipChangedListener(listener); listening = false }
         pictures.stop()
         ConnectionHub.main.removeCallbacks(timer)
+        readToken++ // a focused read still waiting for focus gives up quietly
+        again = 0
+        policy.reset(); syncPending()
         focusWindow?.hide()
     }
 

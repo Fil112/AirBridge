@@ -185,4 +185,24 @@ class ClipAutoPolicyTest {
         assertFalse(p.inFlight)
         assertFalse(p.pending)
     }
+
+    @Test fun stopDuringDebounceDoesNotWedgeTheNextStart() {
+        val p = policy()
+        assertEquals(Decision.Wait(400), p.onChange(0, null, true, true))
+        // The service stops before the timer fires: its callback is removed, so onTimer never comes.
+        p.reset()
+        assertTrue(p.pending) // that copy was not sent: the bubble offers it
+        // After the next start a copy arms a new timer instead of being folded into the lost one.
+        assertEquals(Decision.Wait(400), p.onChange(60_000, null, true, true))
+        assertEquals(Decision.Read, p.onTimer(60_400, true, true))
+    }
+
+    @Test fun stopDuringReadEndsIt() {
+        val p = policy()
+        assertEquals(Decision.Read, p.changeAndFire(0))
+        p.reset()
+        assertFalse(p.inFlight)
+        assertTrue(p.pending)
+        assertEquals(Decision.Wait(400), p.onChange(1_000, null, true, true))
+    }
 }
