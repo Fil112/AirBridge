@@ -105,6 +105,7 @@
 "Allow": "Разрешить",
 "Allow AirBridge": "Разрешить AirBridge",
 "Allow AirBridge below. This is the most common reason a phone can't find this PC.": "Разрешите AirBridge ниже. Чаще всего телефон не может найти этот ПК именно из-за этого.",
+"Allow AirBridge in Accessibility, or the pointer can't go to your other devices.": "Разрешите AirBridge в разделе «Универсальный доступ», иначе указатель не сможет переходить на другие устройства.",
 "Allow AirBridge in System Settings › Privacy & Security › Accessibility to capture the keyboard.": "Разрешите AirBridge доступ в Системных настройках › Конфиденциальность и безопасность › Универсальный доступ, чтобы перехватывать клавиатуру.",
 "Allow AirBridge to add photos in Settings": "Разрешите AirBridge добавлять фото в Настройках",
 "Allow AirBridge to add photos in Settings first": "Сначала разрешите AirBridge добавлять фото в Настройках",
