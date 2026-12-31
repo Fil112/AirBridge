@@ -20,6 +20,14 @@ DEFAULT_XFER_WINDOW = 8 * 1024 * 1024
 
 VALID_STATUS_LEVELS = {"ok", "warn", "err"}
 
+MAX_U32 = 0xFFFFFFFF
+MAX_U64 = 0xFFFFFFFFFFFFFFFF
+
+
+def _is_int(value: object) -> bool:
+    """Return True only for strict ints (excludes bool, which subclasses int)."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
 
 def b64e(data: bytes) -> str:
     return base64.b64encode(data).decode("ascii")
@@ -76,6 +84,12 @@ def confirm_code(ecdh_z: bytes, transcript: bytes) -> str:
 
 def encode_file_chunk(xfer_id: int, file_index: int, offset: int, payload: bytes) -> bytes:
     """Pack binary kind 0x01 file chunk frame (protocol.md §6.2)."""
+    if not (_is_int(xfer_id) and 0 <= xfer_id <= MAX_U32):
+        raise ValueError("xfer_id must be a u32 integer")
+    if not (_is_int(file_index) and 0 <= file_index <= MAX_U32):
+        raise ValueError("file_index must be a u32 integer")
+    if not (_is_int(offset) and 0 <= offset <= MAX_U64):
+        raise ValueError("offset must be a u64 integer")
     if len(payload) > MAX_CHUNK_BYTES:
         raise ValueError(f"Chunk payload too large: {len(payload)} > {MAX_CHUNK_BYTES}")
     header = struct.pack(">BIIQ", KIND_FILE_CHUNK, xfer_id, file_index, offset)
@@ -94,7 +108,11 @@ def decode_file_chunk(frame: bytes) -> tuple[int, int, int, bytes]:
 
 def encode_video_frame(pts_us: int, flags: int, annex_b: bytes) -> bytes:
     """Pack binary kind 0x03 video frame (protocol.md §8.7)."""
-    header = struct.pack(">BQB", KIND_VIDEO_FRAME, pts_us, flags & 0xFF)
+    if not (_is_int(pts_us) and 0 <= pts_us <= MAX_U64):
+        raise ValueError("pts_us must be a u64 integer")
+    if not (_is_int(flags) and 0 <= flags <= 0xFF):
+        raise ValueError("flags must be a u8 integer")
+    header = struct.pack(">BQB", KIND_VIDEO_FRAME, pts_us, flags)
     return header + annex_b
 
 
@@ -117,7 +135,8 @@ def validate_message(msg: dict) -> tuple[bool, str | None]:
         return False, "missing or invalid 't' field"
 
     if t == "hello":
-        if msg.get("v") != 2:
+        v = msg.get("v")
+        if not _is_int(v) or v != 2:
             return False, "hello.v must be 2"
         for field in ("id", "name", "plat", "caps", "nonce", "pk"):
             if field not in msg:
@@ -144,10 +163,14 @@ def validate_message(msg: dict) -> tuple[bool, str | None]:
         return True, None
 
     if t == "xfer_offer":
-        if not isinstance(msg.get("id"), int) or not isinstance(msg.get("files"), list):
-            return False, "xfer_offer requires int 'id' and list 'files'"
+        xfer_id = msg.get("id")
+        if not _is_int(xfer_id) or not (0 <= xfer_id <= MAX_U32):
+            return False, "xfer_offer requires u32 integer 'id'"
+        if not isinstance(msg.get("files"), list):
+            return False, "xfer_offer requires list 'files'"
         return True, None
 
+    # Proposed extension (not yet in docs/protocol.md v2; see API_SPEC.md §5)
     if t == "status_update":
         if not isinstance(msg.get("app_id"), str) or not msg["app_id"]:
             return False, "status_update requires non-empty 'app_id'"
@@ -156,7 +179,7 @@ def validate_message(msg: dict) -> tuple[bool, str | None]:
         if msg.get("level") not in VALID_STATUS_LEVELS:
             return False, f"status_update.level must be one of {sorted(VALID_STATUS_LEVELS)}"
         ttl = msg.get("ttl")
-        if not isinstance(ttl, int) or ttl <= 0:
+        if not _is_int(ttl) or ttl <= 0:
             return False, "status_update.ttl must be a positive integer"
         return True, None
 
